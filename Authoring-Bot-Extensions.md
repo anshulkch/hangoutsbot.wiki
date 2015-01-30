@@ -32,9 +32,8 @@ def _initialise(command):
 
 @asyncio.coroutine
 def _custom_handler(bot, event, command):
-    """handle @mention"""
     if "somethinghappened" in event.text
-            yield from command.run(bot, event, *["custom_command"])
+        yield from command.run(bot, event, *["custom_command"])
 
 
 def custom_command(bot, event, *args):
