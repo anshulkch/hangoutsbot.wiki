@@ -1,5 +1,5 @@
 # Nomenclature
-* **plugins** extend bot commands (i.e. `/bot <command>`) and triggers (i.e. `/me <command>`)
+* **plugins** extend bot commands (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
 * **sinks** (a.k.a. *receivers/listeners*), are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
 * **hooks** provide low-level access to bot events such as when a chat is received, renamed, etc.
 
