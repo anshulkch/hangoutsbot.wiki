@@ -23,6 +23,8 @@
 # Plugin Authoring
 ## Standard Pattern
 ```
+import asyncio
+
 def _initialise(command):
     command.register_handler(_custom_handler)
     return ["custom_command"]
