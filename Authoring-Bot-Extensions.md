@@ -1,0 +1,52 @@
+# Nomenclature
+* **plugins** extend bot commands (i.e. `/bot <command>`) and triggers (i.e. `/me <command>`)
+* **sinks** (a.k.a. *receivers/listeners*), are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
+* **hooks** provide low-level access to bot events such as when a chat is received, renamed, etc.
+
+# Quick-References/Examples
+* **plugins** - creating new bot commands and triggers for hangouts users
+  * `/bot diceroll`, `/bot coinflip`, `/me rolls dice` and `/me flips a coin` - 
+    https://github.com/nylonee/hangupsbot/blob/plugins/hangupsbot/plugins/chance.py
+  * `/bot easteregg <parameters ...>` - 
+    https://github.com/nylonee/hangupsbot/blob/plugins/hangupsbot/plugins/easteregg.py - 
+* **hooks** - reacting to internal events
+  * log all chat events into file -
+    https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py
+  * advanced: interbot-messaging (sends chats to Hubot) -
+    https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/hooks/hubotsend/post.py
+* **sinks** - receiving external events
+  * receive and post push events into a hangout from github webhook -
+    https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/github/simplepush.py
+  * advanced: interbot-messaging (receive replies from Hubot) -
+    https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py         
+
+# Plugin Authoring
+## Standard Pattern
+```
+def _initialise(command):
+    command.register_handler(_custom_handler)
+    return ["custom_command"]
+
+
+@asyncio.coroutine
+def _custom_handler(bot, event, command):
+    """handle @mention"""
+    if "somethinghappened" in event.text
+            yield from command.run(bot, event, *["custom_command"])
+
+
+def custom_command(bot, event, *args):
+    print "something happened!"
+```
+
+* `_initialise`/`_initialize` is called automatically when the plugin is loaded
+  * optionally, it can return a list of `<commands>` that `/bot` recognises
+  * returning `None` (or not `return`-ing at all) will make all functions defined 
+    in the plugin to be available as a `/bot` command EXCEPT 
+    `_initialise`/`_initialize` and functions beginning with underscores (`_`)
+* `_custom_handler` (or whatever function name you desire) is only required when 
+  implementing something that does not use the syntax `/bot <command>` e.g. 
+  responding to a specific keyword, or custom trigger `/xyz`, etc.
+* In the above pattern, `custom_command` will be available as a `/bot` command: 
+  `/bot custom_command`. It will also be executed every time somebody says 
+  "somethinghappened" in the chat.
