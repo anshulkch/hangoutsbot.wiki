@@ -1,7 +1,10 @@
 # Nomenclature
 * **plugins** extend bot commands (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
+  * now also supports functionality previously reserved for *hooks*, adding specialised handlers 
+    for message receiving, chat renaming, membership changes and message sending 
 * **sinks** (a.k.a. *receivers/listeners*), are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
-* **hooks** provide low-level access to bot events such as when a chat is received, renamed, etc.
+* (deprecated) **hooks** provide low-level access to bot events such as when a chat is received, renamed, etc.
+  * functionality overlaps with *plugins*
 
 # Quick-References/Examples
 * **plugins** - creating new bot commands and triggers for hangouts users
@@ -26,6 +29,10 @@
 import asyncio
 
 def _initialise(command):
+    """
+    first, initialise stuff here... 
+    then, register handler(s) last
+    """
     command.register_handler(_custom_handler)
     return ["custom_command"]
 
@@ -63,6 +70,8 @@ def custom_command(bot, event, *args):
       * handler prototype: `def on_send(bot, broadcast_list, context)`
       * standard function i.e. **not** decorated with `@asyncio.coroutine`
       * `broadcast_list` is a tuple consisting of `(conversation_id, chat_segments)`
+* `register_handler` last just before `return`-ing so that any exceptions in preceding code 
+  will ensure a handler won't be erroneously registered 
 * `_custom_handler` (or whatever function name you desire) is only required when 
   implementing something that does not use the syntax `/bot <command>` e.g. 
   responding to a specific keyword, or custom trigger `/xyz`, etc.
