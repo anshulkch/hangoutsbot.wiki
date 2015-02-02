@@ -61,7 +61,7 @@ def custom_command(bot, event, *args):
     * decorate with `@asyncio.coroutine`
   * other experimental handlers: 
     * `rename` - watch and respond to chat rename events
-      * handler prototype: `def on_membership(bot, event, command)`
+      * handler prototype: `def on_rename(bot, event, command)`
       * decorate with `@asyncio.coroutine`
     * `membership` - watch and respond when users join or leave the chat
       * handler prototype: `def on_membership(bot, event, command)`
