@@ -44,7 +44,7 @@ def _custom_handler(bot, event, command):
 
 
 def custom_command(bot, event, *args):
-    print "something happened!"
+    print("something happened!")
 ```
 
 * `_initialise`/`_initialize` is called automatically when the plugin is loaded
