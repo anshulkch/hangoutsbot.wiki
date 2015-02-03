@@ -50,10 +50,11 @@ def custom_command(bot, event, *args):
 * `_initialise`/`_initialize` is called automatically when the plugin is loaded
   * optionally, it can return a list of `<command>`s that will be available as 
     `/bot <command>` (manual introspection)
-  * returning `None` (or not `return`-ing at all) will make all functions defined 
-    in the plugin to be available as a `/bot` command EXCEPT 
-    `_initialise`/`_initialize` and functions beginning with underscores (`_`)
-    (automatic introspection)
+  * returning `None` (or not `return`-ing at all) will make all defined functions 
+    available as a `/bot` command (via automatic introspection) EXCEPT:
+    * the reserved function names: `_initialise` and `_initialize`; 
+    * plugin file names beginning with an underscore or dot; and,
+    * plugin file names not ending with extension `.py`
 * `register_handler(function, type="message")` registers custom handlers for 
   specific bot events:
   * default handler is for received messages: `type=message`
