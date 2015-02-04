@@ -57,14 +57,14 @@ def custom_command(bot, event, *args):
     * plugin file names not ending with extension `.py`
 * `register_handler(function, type="message")` registers custom handlers for 
   specific bot events:
-  * `message` - respond when message received
+  * `message` - fires on message received
     * default handler if `type` not specified
     * handler prototype: `def on_receive(bot, event, command)`
     * decorate with `@asyncio.coroutine`
-  * `rename` - watch and respond to chat rename events
+  * `rename` - fires on chat rename event
     * handler prototype: `def on_rename(bot, event, command)`
     * decorate with `@asyncio.coroutine
-  * `membership` - watch and respond when users join or leave the chat
+  * `membership` - fires when users join or leave the chat
     * handler prototype: `def on_membership(bot, event, command)`
     * decorate with `@asyncio.coroutine`
   * `sending` - **low-level** modification of bot messages
