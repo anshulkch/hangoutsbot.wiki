@@ -57,20 +57,20 @@ def custom_command(bot, event, *args):
     * plugin file names not ending with extension `.py`
 * `register_handler(function, type="message")` registers custom handlers for 
   specific bot events:
-  * default handler is for received messages: `type=message`
+  * `message` - respond when message received
+    * default handler if `type` not specified
     * handler prototype: `def on_receive(bot, event, command)`
     * decorate with `@asyncio.coroutine`
-  * other experimental handlers: 
-    * `rename` - watch and respond to chat rename events
-      * handler prototype: `def on_rename(bot, event, command)`
-      * decorate with `@asyncio.coroutine`
-    * `membership` - watch and respond when users join or leave the chat
-      * handler prototype: `def on_membership(bot, event, command)`
-      * decorate with `@asyncio.coroutine`
-    * `sending` - **low-level** modification of bot messages
-      * handler prototype: `def on_send(bot, broadcast_list, context)`
-      * standard function i.e. **not** decorated with `@asyncio.coroutine`
-      * `broadcast_list` is a tuple consisting of `(conversation_id, chat_segments)`
+  * `rename` - watch and respond to chat rename events
+    * handler prototype: `def on_rename(bot, event, command)`
+    * decorate with `@asyncio.coroutine
+  * `membership` - watch and respond when users join or leave the chat
+    * handler prototype: `def on_membership(bot, event, command)`
+    * decorate with `@asyncio.coroutine`
+  * `sending` - **low-level** modification of bot messages
+    * handler prototype: `def on_send(bot, broadcast_list, context)`
+    * standard function i.e. **not** decorated with `@asyncio.coroutine`
+    * `broadcast_list` is a tuple consisting of `(conversation_id, chat_segments)`
 * `register_handler` last just before `return`-ing so that any exceptions in preceding code 
   will ensure a handler won't be erroneously registered 
 * `_custom_handler` (or whatever function name you desire) is only required when 
