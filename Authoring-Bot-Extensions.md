@@ -79,3 +79,7 @@ def custom_command(bot, event, *args):
 * In the above pattern, `custom_command` will be available as a `/bot` command: 
   `/bot custom_command`. It will also be executed every time somebody says 
   "somethinghappened" in the chat.
+
+## Plugin Debugging
+* Only basic exception information is output to console.
+* To get the full stack trace, you need to [see the bot log](https://github.com/nylonee/hangupsbot#developers-debugging)
