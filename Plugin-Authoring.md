@@ -67,6 +67,14 @@ This section outlines the availability of these functions and general usage inst
 * automatically initialises the user memory in `memory.json`
 * returns value stored in `<keyname>` or `None` if unset or null
 
+`bot.conversation_memory_set(event.conv_id, '<keyname>', <keyvalue>)`
+* automatically initialises the conversation memory in `memory.json`
+* stores `<keyvalue>` in `<keyname>` 
+
+`bot.conversation_memory_get(event.conv_id, '<keyname>')`
+* automatically initialises the conversation memory in `memory.json`
+* returns value stored in `<keyname>` or `None` if unset or null
+
 `bot.memory.exists(["<keyname>", "<keyname>", ...])`
 * checks whether `memory["<keyname>"]["<keyname>"][...]` exists
 * returns `None` if the key path cannot be found
