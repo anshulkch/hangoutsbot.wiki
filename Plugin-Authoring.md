@@ -78,8 +78,8 @@ The type of exceptions raised will be listed as part of the documentation here.
 `bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
 * raises `TypeError` if it cannot create the path
 * can only create a new key if all the preceding keys are available
-* highly recommended to use `bot.memory.exists(["<keyname>", "<keyname>", ...])` to check
-  availability of the path before executing this command
+* use `bot.memory.exists(["<keyname>", "<keyname>", ...])` to check
+  availability of the key path before executing this command
 
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
 * raises `KeyError` or `TypeError` if keys don't exist
