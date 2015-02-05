@@ -79,6 +79,10 @@ This section outlines the availability of these functions and general usage inst
 * checks whether `memory["<keyname>"]["<keyname>"][...]` exists
 * returns `None` if the key path cannot be found
 
+`bot.config.exists(["<keyname>", "<keyname>", ...])`
+* checks whether `config["<keyname>"]["<keyname>"][...]` exists
+* returns `None` if the key path cannot be found
+
 ## Low-level
 Low-level functions require exception handling.
 The type of exceptions raised will be listed as part of the documentation here.
@@ -92,9 +96,13 @@ The type of exceptions raised will be listed as part of the documentation here.
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
 * raises `KeyError` or `TypeError` if keys don't exist
 
+`bot.config.get_by_path(["<keyname>", "<keyname>", ...])`
+* raises `KeyError` or `TypeError` if keys don't exist
+
 ## Legacy
 Functionality in this tier is not recommended for general usage.
-They remain in the `bot` object chiefly for backward-compatibility.
+They remain in the `bot` object chiefly for backward-compatibility
+and consistency.
 
 `bot.get_config_option("<keyname>")`
 * gets value stored in `config["<keyname>"]`
@@ -105,6 +113,12 @@ They remain in the `bot` object chiefly for backward-compatibility.
 * if `<keyname>` cannot be found, retrieve `config["<keyname>"]` 
   (fallback to `bot.get_config_option("<keyname>")`)
 * returns `None` if `<keyname>` cannot be found in either location
+
+`bot.config.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
+* raises `TypeError` if it cannot create the path
+* can only create a new key if all the preceding keys are available
+* avoid dynamically changing `config.json` during bot execution - this file
+  should be treated as **READ-ONLY**
 
 # Debugging
 * Only basic exception information is output to console.
