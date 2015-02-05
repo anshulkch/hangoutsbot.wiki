@@ -1,4 +1,5 @@
-# Nomenclature
+The bot supports three kinds of "extensions": plugins, sinks and hooks (deprecated):
+
 * [**plugins**](https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring) extend bot commands 
   (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
