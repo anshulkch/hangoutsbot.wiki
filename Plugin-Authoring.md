@@ -67,11 +67,16 @@ def custom_command(bot, event, *args):
 * returns `None` if `<keyname>` cannot be found in either location
 
 `bot.memory.exists(["<keyname>", "<keyname>", ...])`
+* checks whether `memory["<keyname>"]["<keyname>"][...]` exists
+* returns `None` if the key path cannot be found
 
-`bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>`
+`bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
 * common usage:
   * `bot.memory.set_by_path(["user_data", event.user.id_.chat_id, "<somekey>"], <somevalue>)`
+    * **IMPORTANT:** call `bot.initialise_memory(event.user.id_.chat_id, "user_data")`
+    * sets a key for a specific *user memory*
   * `bot.memory.set_by_path(["conv_data", event.conv_id, "<somekey>"], <somevalue>)`
+    * sets a key for a specific *conversation memory*
 
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
 * low-level: raises `KeyError` or `TypeError` if keys don't exist
