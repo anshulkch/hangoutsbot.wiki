@@ -54,7 +54,10 @@ def custom_command(bot, event, *args):
   `/bot custom_command`. It will also be executed every time somebody says 
   "somethinghappened" in the chat.
 
-# Available Functions
+# Available `bot` Functions
+A reference to the bot object is frequently provided to commands and handlers.
+This section outlines the availability of these functions and general usage instructions.
+
 ## Recommended
 `bot.user_memory_set(event.user.id_.chat_id, '<keyname>', <keyvalue>)`
 * automatically initialises the user memory in `memory.json`
@@ -68,7 +71,10 @@ def custom_command(bot, event, *args):
 * checks whether `memory["<keyname>"]["<keyname>"][...]` exists
 * returns `None` if the key path cannot be found
 
-## Low-level (requires exception handling)
+## Low-level
+Low-level functions require exception handling.
+The type of exceptions raised will be listed as part of the documentation here.
+
 `bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
 * common usage:
   * `bot.memory.set_by_path(["user_data", event.user.id_.chat_id, "<somekey>"], <somevalue>)`
@@ -81,6 +87,9 @@ def custom_command(bot, event, *args):
 * low-level: raises `KeyError` or `TypeError` if keys don't exist
 
 ## Legacy
+Functionality in this tier is not recommended for general usage.
+They remain in the `bot` object chiefly for backward-compatibility.
+
 `bot.get_config_option("<keyname>")`
 * gets value stored in `config["<keyname>"]`
 * returns `None` if `<keyname>` cannot be found
