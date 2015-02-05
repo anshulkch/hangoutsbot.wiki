@@ -76,15 +76,13 @@ Low-level functions require exception handling.
 The type of exceptions raised will be listed as part of the documentation here.
 
 `bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
-* common usage:
-  * `bot.memory.set_by_path(["user_data", event.user.id_.chat_id, "<somekey>"], <somevalue>)`
-    * **IMPORTANT:** call `bot.initialise_memory(event.user.id_.chat_id, "user_data")`
-    * sets a key for a specific *user memory*
-  * `bot.memory.set_by_path(["conv_data", event.conv_id, "<somekey>"], <somevalue>)`
-    * sets a key for a specific *conversation memory*
+* raises `TypeError` if it cannot create the path
+* can only create a new key if all the preceding keys are available
+* highly recommended to use `bot.memory.exists(["<keyname>", "<keyname>", ...])` to check
+  availability of the path before executing this command
 
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
-* low-level: raises `KeyError` or `TypeError` if keys don't exist
+* raises `KeyError` or `TypeError` if keys don't exist
 
 ## Legacy
 Functionality in this tier is not recommended for general usage.
