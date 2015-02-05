@@ -8,12 +8,16 @@
 
 # Quick-References/Examples
 * **plugins** - creating new bot commands and triggers for hangouts users
-  * `/bot diceroll`, `/bot coinflip`, `/me rolls dice` and `/me flips a coin` - 
-    https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/chance.py
-  * `/bot easteregg <parameters ...>` - 
-    https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/easteregg.py - 
-  * reading and writing user and conversation memory - 
-    https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py
+  * [adding simple commands and custom triggers] 
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/chance.py)
+    : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
+  * [adding commands with parameters]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/easteregg.py)
+    : `/bot easteregg <parameters ...>`
+  * [reading and writing user and conversation memory]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py)
+  * [watching group chat renames]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_printrenames.py)
 * **hooks** - reacting to internal events
   * log all chat events into file -
     https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py
