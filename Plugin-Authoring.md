@@ -2,12 +2,12 @@
 ```
 import asyncio
 
-def _initialise(command):
+def _initialise(Handlers, bot=None):
     """
     first, initialise stuff here... 
     then, register handler(s) last
     """
-    command.register_handler(_custom_handler)
+    Handlers.register_handler(_custom_handler)
     return ["custom_command"]
 
 
