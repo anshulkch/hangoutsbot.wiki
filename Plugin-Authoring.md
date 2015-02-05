@@ -54,22 +54,21 @@ def custom_command(bot, event, *args):
   `/bot custom_command`. It will also be executed every time somebody says 
   "somethinghappened" in the chat.
 
-# Useful Functionality
+# Available Functions
+## Recommended
+`bot.user_memory_set(event.user.id_.chat_id, '<keyname>', <keyvalue>)`
+* automatically initialises the user memory in `memory.json`
+* stores `<keyvalue>` in `<keyname>` 
 
-`bot.get_config_option("<keyname>")`
-* gets value stored in `config["<keyname>"]`
-* returns `None` if `<keyname>` cannot be found
-
-`bot.get_config_suboption("<conversation id>", "<keyname>")`
-* gets value stored in `config["conversations"]["<conversation id>"]["<keyname>"]`
-* if `<keyname>` cannot be found, retrieve `config["<keyname>"]` 
-  (fallback to `bot.get_config_option("<keyname>")`)
-* returns `None` if `<keyname>` cannot be found in either location
+`bot.user_memory_get(event.user.id_.chat_id, '<keyname>')`
+* automatically initialises the user memory in `memory.json`
+* returns value stored in `<keyname>` or `None` if unset or null
 
 `bot.memory.exists(["<keyname>", "<keyname>", ...])`
 * checks whether `memory["<keyname>"]["<keyname>"][...]` exists
 * returns `None` if the key path cannot be found
 
+## Low-level (requires exception handling)
 `bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
 * common usage:
   * `bot.memory.set_by_path(["user_data", event.user.id_.chat_id, "<somekey>"], <somevalue>)`
@@ -80,6 +79,17 @@ def custom_command(bot, event, *args):
 
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
 * low-level: raises `KeyError` or `TypeError` if keys don't exist
+
+## Legacy
+`bot.get_config_option("<keyname>")`
+* gets value stored in `config["<keyname>"]`
+* returns `None` if `<keyname>` cannot be found
+
+`bot.get_config_suboption("<conversation id>", "<keyname>")`
+* gets value stored in `config["conversations"]["<conversation id>"]["<keyname>"]`
+* if `<keyname>` cannot be found, retrieve `config["<keyname>"]` 
+  (fallback to `bot.get_config_option("<keyname>")`)
+* returns `None` if `<keyname>` cannot be found in either location
 
 # Debugging
 * Only basic exception information is output to console.
