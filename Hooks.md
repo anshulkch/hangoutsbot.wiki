@@ -1,3 +1,5 @@
+**Hooks are DEPRECATED - please see [plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring)**
+
 Hooks allow extension of bot functionality by adding modular packages which
 contain class methods. These methods are called on common chat events:
 * `init`, called when the hook is first loaded (one-time per run)
