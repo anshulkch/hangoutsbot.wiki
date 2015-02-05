@@ -9,9 +9,9 @@
 # Quick-References/Examples
 * **plugins** - creating new bot commands and triggers for hangouts users
   * `/bot diceroll`, `/bot coinflip`, `/me rolls dice` and `/me flips a coin` - 
-    https://github.com/nylonee/hangupsbot/blob/plugins/hangupsbot/plugins/chance.py
+    https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/chance.py
   * `/bot easteregg <parameters ...>` - 
-    https://github.com/nylonee/hangupsbot/blob/plugins/hangupsbot/plugins/easteregg.py - 
+    https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/easteregg.py - 
   * reading and writing user and conversation memory - 
     https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py
 * **hooks** - reacting to internal events
