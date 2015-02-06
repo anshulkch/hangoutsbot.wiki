@@ -11,6 +11,10 @@ Some recommendations:
 * Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only
   allow connections from localhost - use this to debug potentially unsafe sinks.
 
+For documentation on available functions for sink authors, please see:
+[available `bot` functions]
+(https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers).
+
 The rest of this page documents how to setup integration with GitLab and Google Apps Script.
 
 # GitLab Users: Web Hook Sink/Receiver
