@@ -56,7 +56,9 @@ def custom_command(bot, event, *args):
 
 # Available `bot` Functions
 
-Please see https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers
+Please see:
+[available `bot` functions]
+(https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers).
 
 # Debugging
 * Only basic exception information is output to console.
