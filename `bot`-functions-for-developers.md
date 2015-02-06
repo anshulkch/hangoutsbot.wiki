@@ -69,6 +69,14 @@ Functionality in this tier is not recommended for general usage.
 They remain in the `bot` object chiefly for backward-compatibility
 and consistency.
 
+### Sending messages
+```
+external_send_message(conversation_id, text)
+external_send_message_parsed(conversation_id, html)
+```
+* legacy functionality to send messages to a conversation
+* used by some sinks/hooks 
+
 ### Retrieving configuration
 
 `bot.get_config_option("<keyname>")`
