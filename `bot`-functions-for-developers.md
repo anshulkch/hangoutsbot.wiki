@@ -39,14 +39,15 @@ This section outlines the availability of these functions and general usage inst
 * returns `None` if the key path cannot be found
 
 #### Memory Examples
+
 * An [annotated structure](https://gist.github.com/endofline/dd7f67adb4943d59c25d)
-  of `memory.json` is available to demonstrate the general structure and how some 
-  of the above functions interact with the file.
+  of `memory.json` is available to demonstrate the composition of `memory.json` and
+  how the above functions interact with it.
 * There is also an [example of manually iterating/searching conversation memory]
   (https://gist.github.com/endofline/6b73591b69557ddc514d)
-* [example plugin]
+* Also available: an [example plugin]
   (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py)
-  demonstrating user and conversation memory
+  demonstrating setting, retrieving and removing user and conversation memory
 
 ### Retrieving configuration
 
