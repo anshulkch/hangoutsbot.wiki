@@ -11,9 +11,12 @@ Some recommendations:
 * Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only
   allow connections from localhost - use this to debug potentially unsafe sinks.
 
-For documentation on available functions for sink authors, please see:
-[available `bot` functions]
-(https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers).
+For documentation on available functions for sink authors, 
+  please see: [available `bot` functions]
+    (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
+
+**Important:** When debugging sinks, please note that due to the threading model, exceptions
+  will not be logged in the bot log. You will have to handle your own exceptions.
 
 The rest of this page documents how to setup integration with GitLab and Google Apps Script.
 
