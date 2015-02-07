@@ -41,11 +41,10 @@ This section outlines the availability of these functions and general usage inst
 #### Memory Examples
 
 * An [annotated structure](https://gist.github.com/endofline/dd7f67adb4943d59c25d)
-  of `memory.json` is available to demonstrate the composition of `memory.json` and
-  how the above functions interact with it.
+  of `memory.json` with some comments on how the above functions interact with it.
 * There is also an [example of manually iterating/searching conversation memory]
   (https://gist.github.com/endofline/6b73591b69557ddc514d)
-* Also available: an [example plugin]
+* An [example plugin]
   (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py)
   demonstrating setting, retrieving and removing user and conversation memory
 
