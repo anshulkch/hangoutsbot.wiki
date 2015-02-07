@@ -18,10 +18,6 @@ This section outlines the availability of these functions and general usage inst
 
 ### Setting/retrieving memory
 
-A [gist](https://gist.github.com/endofline/dd7f67adb4943d59c25d) is available 
-  to demonstrate the general structure of `memory.json` and how these 
-  functions interact with the file.
-
 `bot.user_memory_set(event.user.id_.chat_id, <keyname>, <keyvalue>)`
 * automatically initialises the user memory in `memory.json`
 * stores `<keyvalue>` in `<keyname>` 
@@ -41,6 +37,16 @@ A [gist](https://gist.github.com/endofline/dd7f67adb4943d59c25d) is available
 `bot.memory.exists(["<keyname>", "<keyname>", ...])`
 * checks whether `memory["<keyname>"]["<keyname>"][...]` exists
 * returns `None` if the key path cannot be found
+
+#### Memory Examples
+* An [annotated structure](https://gist.github.com/endofline/dd7f67adb4943d59c25d)
+  of `memory.json` is available to demonstrate the general structure and how some 
+  of the above functions interact with the file.
+* There is also an [example of manually iterating/searching conversation memory]
+  (https://gist.github.com/endofline/6b73591b69557ddc514d)
+* [example plugin]
+  (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py)
+  demonstrating user and conversation memory
 
 ### Retrieving configuration
 
