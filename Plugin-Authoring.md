@@ -25,6 +25,17 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
   `/bot custom_command`. It will also be executed every time somebody says 
   "somethinghappened" in the chat.
 
+## Plugin filename
+
+* If the bot's `plugin` key in `config.json` is `null`, it will attempt to load all valid
+  plugins inside the `plugins/` directory.
+* A valid plugin should have a file name with the following specifications:
+  * must end with extension `.py`
+  * does **NOT** start with an underscore (`_`) 
+  * does **NOT** start with a dot (`.`)
+  * file name (excluding extension) must only contain standard 
+    ASCII alphabets, numbers, and underscores (`_`)
+
 ## Defining custom commands
 
 * Just a standard Python function with parameters `(bot, event, *args)`
@@ -46,14 +57,13 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
       `return ["command_a", "command_b", "command_c"]`
   * returning `None` (or not `return`-ing at all) will make all defined functions 
     available as a `/bot` command (via automatic introspection) EXCEPT:
-    * the reserved function names: `_initialise` and `_initialize`; 
-    * plugin file names beginning with an underscore or dot; and,
-    * plugin file names not ending with extension `.py`
+    * the reserved function names: `_initialise` and `_initialize`; and
+    * function names beginning with an underscore.
 
-## Registering custom handlers (optional)
+### Registering custom handlers
 
-* `register_handler(function, type="message")` registers custom handlers for 
-  specific bot events:
+* `register_handler(function, type="message")` called during plugin initialisation to 
+  register custom handlers for specific bot events:
   * `message` - fires on message received
     * default handler if `type` not specified
     * handler prototype: `def on_receive(bot, event, command)`
