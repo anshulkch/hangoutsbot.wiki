@@ -38,7 +38,7 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
 * Function names starting with an underscore will not be added as a `/bot` command - this is by
   design, and allows "hidden" internal-only functions inside the plugin.
 
-## Special tasks during plugin initialisation (optional)
+## Plugin initialisation (optional)
 
 * `_initialise` / `_initialize` is called automatically when the plugin is loaded
   * optionally, developers can return a list of `<command>`s that will be available as 
