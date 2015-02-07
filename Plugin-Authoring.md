@@ -53,6 +53,12 @@ def custom_command(bot, event, *args):
 * In the above pattern, `custom_command` will be available as a `/bot` command: 
   `/bot custom_command`. It will also be executed every time somebody says 
   "somethinghappened" in the chat.
+* To implement custom triggers e.g. `/abc`, '/xyz <command> <parameters>', etc with 
+  custom handlers, you must manually parse and split `event.text` then `yield.from` 
+  appropriately to your desired function (as demonstrated in the "somethinghappened"
+  implementation in the pattern above). Helpful Python(3) references: 
+  [split](http://stackoverflow.com/a/743824), 
+  [startswith](https://docs.python.org/3/library/stdtypes.html#str.startswith)
 
 # Available `bot` Functions
 
