@@ -94,10 +94,13 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
 
 # Available `bot` Functions
 
-Please see:
-[available `bot` functions]
-(https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers).
+Please see: [available `bot` functions]
+  (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
 
 # Debugging
-* Only basic exception information (single-line starting with "`EXCEPTION`") is output to console.
-* To get the full stack trace, you need to [see the bot log](https://github.com/nylonee/hangupsbot#developers-debugging)
+
+* Only basic exception information output to console. The information amounts to 
+  a single line starting with "`EXCEPTION`", with some basic information on the 
+  exception - either a line number or the name of the exception.
+* To get the full stack trace for the exception, you need to [see the bot log]
+  (https://github.com/nylonee/hangupsbot#developers-debugging)
