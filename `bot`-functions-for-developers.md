@@ -19,8 +19,8 @@ This section outlines the availability of these functions and general usage inst
 ### Setting/retrieving memory
 
 A [gist](https://gist.github.com/endofline/dd7f67adb4943d59c25d) is available 
-  to demonstrate the general structure of `memory.json` and how the functions 
-  interact with the file.
+  to demonstrate the general structure of `memory.json` and how these 
+  functions interact with the file.
 
 `bot.user_memory_set(event.user.id_.chat_id, <keyname>, <keyvalue>)`
 * automatically initialises the user memory in `memory.json`
