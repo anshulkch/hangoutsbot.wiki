@@ -7,16 +7,19 @@ The bot supports three kinds of "extensions": plugins, sinks and hooks (deprecat
   * examples/references:
     * [plugin authoring for developers]
       (https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring)
-    * source code: [adding simple commands and custom triggers] 
-      (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/chance.py)
+    * plugin: [adding simple commands and custom triggers] 
+      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
-    * source code: [adding commands with parameters]
-      (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/easteregg.py)
+    * plugin: [adding commands with parameters]
+      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/easteregg.py)
       : `/bot easteregg <parameters ...>`
-    * source code: [reading and writing user and conversation memory]
-      (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_memory.py)
-    * source code: [watching group chat renames]
-      (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/example_printrenames.py)
+    * example plugin: [reading and writing user and conversation memory]
+      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/example_memory.py)
+    * example plugin: [watching group chat renames]
+      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/example_printrenames.py)
+    * see `_handle_syncrooms_membership_change` in [syncrooms plugin] 
+      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/syncrooms.py)
+      for how to watch for users joining and leaving a group chat
 * [**sinks**](https://github.com/nylonee/hangupsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
