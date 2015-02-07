@@ -59,6 +59,8 @@ def custom_command(bot, event, *args):
   implementation in the pattern above). Helpful Python(3) references: 
   [split](http://stackoverflow.com/a/743824), 
   [startswith](https://docs.python.org/3/library/stdtypes.html#str.startswith)
+  * You can pass additional arguments in the `yield.from` syntax as follows:
+    yield from command.run(bot, event, *["custom_command", arg1, arg2, arg3, ...])
 
 # Available `bot` Functions
 
