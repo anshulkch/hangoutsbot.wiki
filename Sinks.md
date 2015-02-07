@@ -16,7 +16,8 @@ For documentation on available functions for sink authors,
     (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
 
 **Important:** When debugging sinks, please note that due to the threading model, exceptions
-  will not be logged in the bot log. You will have to handle your own exceptions.
+  cannot be caught by the bot nor can they be logged directly. You will have to handle your 
+  own exceptions and any debug output manually.
 
 The rest of this page documents how to setup integration with GitLab and Google Apps Script.
 
