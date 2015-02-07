@@ -21,7 +21,19 @@ def custom_command(bot, event, *args):
     print("something happened!")
 ```
 
-* `_initialise`/`_initialize` is called automatically when the plugin is loaded
+In the above pattern, `custom_command` will be available as a `/bot` command: 
+  `/bot custom_command`. It will also be executed every time somebody says 
+  "somethinghappened" in the chat.
+
+## Custom commands
+
+* Simply defining the custom_command function will implement new command `/bot custom_command`
+  regardless of anything else in the plugin file.
+* Can be directly called from events and custom triggers using syntax:
+    `yield from command.run(bot, event, *["custom_command"])`
+
+## `_initialise` / `_initialize`
+* called automatically when the plugin is loaded
   * optionally, it can return a list of `<command>`s that will be available as 
     `/bot <command>` (manual introspection)
   * returning `None` (or not `return`-ing at all) will make all defined functions 
@@ -29,6 +41,9 @@ def custom_command(bot, event, *args):
     * the reserved function names: `_initialise` and `_initialize`; 
     * plugin file names beginning with an underscore or dot; and,
     * plugin file names not ending with extension `.py`
+
+## Registering custom handlers 
+
 * `register_handler(function, type="message")` registers custom handlers for 
   specific bot events:
   * `message` - fires on message received
@@ -49,10 +64,7 @@ def custom_command(bot, event, *args):
   will ensure a handler won't be erroneously registered 
 * `_custom_handler` (or whatever function name you desire) is only required when 
   implementing something that does not use the syntax `/bot <command>` e.g. 
-  responding to a specific keyword, or custom trigger `/xyz`, etc.
-* In the above pattern, `custom_command` will be available as a `/bot` command: 
-  `/bot custom_command`. It will also be executed every time somebody says 
-  "somethinghappened" in the chat.
+    responding to a specific keyword, or custom trigger `/xyz`, etc.
 * To implement custom triggers e.g. `/abc`, '/xyz <command> <parameters>', etc with 
   custom handlers, you must manually parse and split `event.text` then `yield.from` 
   appropriately to your desired function (as demonstrated in the "somethinghappened"
