@@ -1,15 +1,34 @@
 Sinks allow the bot to receive external events in the form of JSON-based web
 requests. Presently the bot comes pre-packaged with several sinks:
-* GitLab-compatible web hook sink that post git pushes in a hangout
-* GitHub-compatible web hook sink that post git pushes in a hangout
-* demo implementation that works with `hangupsbot/tests/send.py`
+* [GitLab webhook sink]
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/gitlab) 
+    that posts `git push` information in a hangout,
+    setup information available below.
+* [GitHub webhook sink] 
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/github) 
+    that posts `git push` information in a hangout,
+    setup is similar to the GitLab webhook sink
+* [Google Apps Script sink]
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/google)
+    that works with some custom javascript in Google Apps, 
+    setup information is available below.
+* [Hubot Message Receiver]
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/hubotreceive)
+    more information available on the the dedicated page for
+    [hubot integration]
+    (https://github.com/nylonee/hangupsbot/wiki/Hubot-Integration)
+* [demo sink]
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/generic)
+    that works with `hangupsbot/tests/send.py`
 
-The sink/receiver is based on `BaseHTTPRequestHandler` -
-`hangoutsbot/sinks/generic/simpledemo.py` is a very basic example.
+All sinks/receivers are based on `BaseHTTPRequestHandler` - the [demo sink]
+  (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/generic) 
+  is a very basic example.
+
 Some recommendations:
 * Always use SSL/TLS, a self-signed certificate is better than nothing
 * Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only
-  allow connections from localhost - use this to debug potentially unsafe sinks.
+  allow connections from `localhost` - use this to debug potentially unsafe sinks.
 
 For documentation on available functions for sink authors, 
   please see: [available `bot` functions]
