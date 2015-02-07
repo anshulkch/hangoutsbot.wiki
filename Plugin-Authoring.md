@@ -83,7 +83,7 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
 * `_custom_handler` (or whatever function name you desire) is only required when 
   implementing something that does not use the syntax `/bot <command>` e.g. 
     responding to a specific keyword, or custom trigger `/xyz`, etc.
-* To implement custom triggers e.g. `/abc`, '/xyz <command> <parameters>', etc with 
+* To implement custom triggers e.g. `/abc`, `/xyz <command> <parameters>`, etc with 
   custom handlers, you must manually parse and split `event.text` then `yield.from` 
   appropriately to your desired function (as demonstrated in the "somethinghappened"
   implementation in the pattern above). Helpful Python(3) references: 
@@ -99,5 +99,5 @@ Please see:
 (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers).
 
 # Debugging
-* Only basic exception information is output to console.
+* Only basic exception information (single-line starting with "`EXCEPTION`") is output to console.
 * To get the full stack trace, you need to [see the bot log](https://github.com/nylonee/hangupsbot#developers-debugging)
