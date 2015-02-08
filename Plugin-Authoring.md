@@ -1,4 +1,16 @@
-# Standard Pattern
+# Patterns
+
+## Pattern: `/bot` command
+
+```
+def simple_command(bot, event, *args):
+    print("something happened!")
+```
+
+This pattern simply implements a new `/bot` command that can be called with `/bot simple_command`
+
+## Pattern: `/bot` command and custom handler
+
 ```
 import asyncio
 
