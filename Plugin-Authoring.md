@@ -82,7 +82,7 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
     * decorate with `@asyncio.coroutine`
   * `rename` - fires on chat rename event
     * handler prototype: `def on_rename(bot, event, command)`
-    * decorate with `@asyncio.coroutine
+    * decorate with `@asyncio.coroutine`
   * `membership` - fires when users join or leave the chat
     * handler prototype: `def on_membership(bot, event, command)`
     * decorate with `@asyncio.coroutine`
