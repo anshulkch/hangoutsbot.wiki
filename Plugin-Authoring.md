@@ -19,8 +19,9 @@ def _initialise(Handlers, bot=None):
     first, you can setup stuff, initialise variables and whatever else!
     """
     Handlers.register_handler(_custom_handler)
-    Handlers.register_user_command(["custom_command"]) # command(s) available to all users
-    # or use: Handlers.register_admin_command() if admin command(s)
+    Handlers.register_user_command(["custom_command"]) 
+    # above command is available to all users
+    # Handlers.register_admin_command() if command(s) only available to admins
     return [] # always a blank list
 
 
