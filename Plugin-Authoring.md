@@ -16,11 +16,12 @@ import asyncio
 
 def _initialise(Handlers, bot=None):
     """
-    first, initialise stuff here... 
-    then, register handler(s) last
+    first, you can setup stuff, initialise variables and whatever else!
     """
     Handlers.register_handler(_custom_handler)
-    return ["custom_command"]
+    Handlers.register_user_command(["custom_command"]) # command(s) available to all users
+    # or use: Handlers.register_admin_command() if admin command(s)
+    return [] # always a blank list
 
 
 @asyncio.coroutine
@@ -64,13 +65,33 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
 ## Plugin initialisation (optional)
 
 * `_initialise` / `_initialize` is called automatically when the plugin is loaded
-  * optionally, developers can return a list of `<command>`s that will be available as 
-    `/bot <command>` (manual introspection) e.g.
-      `return ["command_a", "command_b", "command_c"]`
+* developers can use this specialised function to register commands and handlers
+* when defined, this function should `return` something
+  * legacy plugins return a list of `<command>`s that will be available as 
+    `/bot <command>` e.g. `return ["command_a", "command_b", "command_c"]` 
+      **(NOT RECOMMENDED FOR NEW PLUGINS)**
+  * newer plugins which use the preferred method of registering commands 
+    (`register_user_command` and `register_admin_command`) should **always 
+    `return []`**
   * returning `None` (or not `return`-ing at all) will make all defined functions 
-    available as a `/bot` command (via automatic introspection) EXCEPT:
+    available as a `/bot` command to all users EXCEPT:
     * the reserved function names: `_initialise` and `_initialize`; and
     * function names beginning with an underscore.
+
+### Registering user and admin-only commands
+
+* `Handlers.register_user_command([LIST of command names])` publishes commands that
+  can be accessed by all users e.g. 
+    `Handlers.register_user_command(["public_command_a", "public_command_b"])` 
+* Use `Handlers.register_admin_command([LIST of command names])` to add commands that 
+  can be only be used by bot admins e.g.
+    `Handlers.register_user_command(["dangerous_command_x", "dangerous_command_y"])` 
+* You do not need to register the same command with both functions - if you do so, the
+  duplicated command will only be available to bot admins.
+* When using any of these two functions, ensure that your `_initialise` function 
+  returns a blank list with `return []`
+  * older plugins used to return a list of commands that can be accessed by all 
+    users - this is no longer necessary but supported for backward-compatibility.
 
 ### Registering custom handlers
 
