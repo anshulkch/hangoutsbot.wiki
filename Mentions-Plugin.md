@@ -1,5 +1,36 @@
 Requires plugin: **mentions**
 
+# Users: Quickstart
+
+1. You need to open a 1-on-1 conversation with the bot first and say "hello"
+   (or anything!)
+2. Then give yourself a @mention in another HO where the bot is participating
+   as a group member
+
+This procedure is necessary to let the bot know you're alive ;P
+No seriously, the above steps are **required** to authorise two-way
+communication between the bot and your own account.
+
+# Usage of @mentions
+
+Some general rules:
+* If `mentionquidproquo` is ON, only users who have already said something to
+  the bot in private will be able to @mention others.
+* If a @mention matches multiple users, the bot will privately warn the user
+  that too many users were selected. A list of all matching users will be
+  provided as a guide to the user.
+* A @mention must be at least 3 characters or longer (not counting the `@`)
+
+A @mention matches the following:
+* A part of the combined first name and last name of the user
+  e.g. `@abc` matches `AB Chin` (bot sees `abchin`)
+* A part of the combined first name and last name with spaces replaced by
+  the underscore
+  e.g. `@ab_c` matches `AB Chin` (bot sees `AB_Chin`)
+* An exact match with a user nickname, if the user has previously has
+  previously `/bot set nickname abc`
+  e.g. `@abc` matches nickname `abc` but NOT nicknames `abcd` or `zabc`
+
 # User: Commands
 
 All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
