@@ -7,7 +7,9 @@ Requires plugin: **lookup**
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
 
-# Sample
+# Working Example
+
+Using this published [test spreadsheet](https://docs.google.com/spreadsheets/d/1vExwi1ScVHanVaYFy7W9EHblWiVs_OcL_C8H4GcAKfg/pubhtml?gid=0&single=true)
 
 `config.json` fragment:
 ```
