@@ -11,9 +11,11 @@ Requires plugin: **lookup**
 
 `config.json` fragment:
 ```
-  "spreadsheet_enabled": true,
-  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1vExwi1ScVHanVaYFy7W9EHblWiVs_OcL_C8H4GcAKfg/pubhtml?gid=0&single=true",
-  "spreadsheet_table_class": "waffle",
+...,
+"spreadsheet_enabled": true,
+"spreadsheet_url": "https://docs.google.com/spreadsheets/d/1vExwi1ScVHanVaYFy7W9EHblWiVs_OcL_C8H4GcAKfg/pubhtml?gid=0&single=true",
+"spreadsheet_table_class": "waffle",
+...
 ```
 
 Bot output:
