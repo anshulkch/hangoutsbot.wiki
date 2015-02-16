@@ -1,5 +1,3 @@
-Requires plugin: **syncrooms**
-
 Chats can be synced together, called a *syncout*. If a person says something in chat A, 
 that message will be relayed into chat B by the bot, and vice-versa, allowing multiple 
 rooms to have conversations with each other. The primary use for this is to have more 
