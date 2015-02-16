@@ -82,3 +82,23 @@ Hangouts without messing around with `config.json`.
   from a syncout.
 * calling this with a conversation id will make the bot attempt to detach the specified conversation from
   a syncout.
+
+# Automatic Translation in Syncout Rooms
+
+Requires plugin: **syncrooms**, **syncrooms_autotranslate**
+
+Syncouts support automatic translations between rooms in a given syncout. For example, Room A can be configured
+as having native language "English", whereas Room B will be configured as "Chinese (Traditional)". All chats
+relayed from Room A to Room B will be translated from *English* to *Chinese (Traditional)* and vice-versa. Translation services are provided by Google Translate via the [Goslate Python library](http://pythonhosted.org/goslate/).
+
+Ensure that you have an existing syncout in operation, then use the following bot command:
+
+`/bot roomlanguage <ISO639-1 ALL-CAPS language code|language fulltext/fragment>`
+* when using ISO639-1, ensure that the code is ALL-CAPS - a list of codes can be found here:
+  http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
+* alternatively, you can specify the full-text or string fragment that matches a supported language such as:
+  "english", "chinese (tra" - matches "Chinese (Traditional)", etc.
+* the bot will reply the command if it successfully sets the room language. language support and translation
+  accuracy is fully dependent on Google Translate.
+
+DISCLAIMER: The makers/maintainers of the bot and/or this plugin make no guarantees whatsoever on the accuracy nor reliability of this plugin.
