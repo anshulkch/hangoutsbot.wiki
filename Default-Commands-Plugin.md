@@ -2,6 +2,19 @@ Requires plugin: **default**
 
 All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
+# User Commands
+
+`echo <string anything>`
+* Bot replies with `<string anything>` as the message.
+* Spaces are allowed.
+
+`whoami`
+* Bot replies with the current user information:
+  * first name, nickname and `chat_id`, OR
+  * full name and `chat_id`
+
+# Admin-only Commands
+
 `users`
 * Bot lists all users in current conversation.
 * List will contain user G+ profile link and email (if available).
@@ -52,3 +65,6 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 * Usually used to remove administrator ids from `config.admins`
 * WARNING: This command is low-level and can scramble the configuration.
 * DEVELOPERS: This command is **DEPRECATED**
+
+`whereami`
+* Bot replies with the conversation name and `conversation id`.
