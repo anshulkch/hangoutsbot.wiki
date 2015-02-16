@@ -6,3 +6,20 @@ Requires plugin: **lookup**
   `spreadsheet_table_class`
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
+
+# Sample
+
+`config.json` fragment:
+```
+  "spreadsheet_enabled": true,
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1vExwi1ScVHanVaYFy7W9EHblWiVs_OcL_C8H4GcAKfg/pubhtml?gid=0&single=true",
+  "spreadsheet_table_class": "waffle",
+```
+
+Bot output:
+```
+User: /bot lookup dc
+Bot: Results for keyword "dc":
+Row 1: bdc | I | J | K | L | 
+Row 2: dca | M | N | O | P | 
+```
