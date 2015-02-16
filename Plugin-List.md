@@ -1,0 +1,19 @@
+* [default](https://github.com/nylonee/hangupsbot/wiki/Default-Commands-Plugin)
+* urbandict
+* [syncrooms](https://github.com/nylonee/hangupsbot/wiki/Syncouts-Plugin)
+  * syncrooms_config
+  * syncrooms_autotranslate
+* [subscribe](https://github.com/nylonee/hangupsbot/wiki/Subscribe-Plugin)
+* simplytranslate
+* restrictedadd
+* [namelock](https://github.com/nylonee/hangupsbot/wiki/Namelock-Plugin)
+* [mentions](https://github.com/nylonee/hangupsbot/wiki/Mentions-Plugin)
+* [lottery](https://github.com/nylonee/hangupsbot/wiki/Lottery-Plugin)
+* [lookup](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin)
+* example_watchmembers
+* example_printrenames
+* example_memory
+* [easteregg](https://github.com/nylonee/hangupsbot/wiki/Hangouts-Easter-Eggs-Plugin)
+* [chance](https://github.com/nylonee/hangupsbot/wiki/Chance-Plugin)
+* autoreply
+* _legacy_forwarding
