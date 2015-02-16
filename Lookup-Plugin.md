@@ -1,6 +1,6 @@
 Requires plugin: **lookup**
 
-`lookup <keyword>`
+`/bot lookup <keyword>`
 * Used in conjunction with a published Google Spreadsheet
 * Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
   `spreadsheet_table_class`
