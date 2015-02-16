@@ -1,5 +1,7 @@
 Requires Plugin: **lottery**
 
+Note: Lottery will work across syncouts/syncrooms and persist through bot restarts.
+
 # Users: Participating in a Lottery
 
 You can draw things in a lottery using the `/me` prefix:
@@ -13,7 +15,6 @@ You can draw things in a lottery using the `/me` prefix:
   `<thing>` must be supplied.
 * Bot keeps tracks of people who have already participated in the draw.
   * Trying to draw again will make the bot remind you of your previous results.
-  * WARNING: Records are not persisted between bot restarts!
 
 # Admins: Preparing a Lottery
 
@@ -23,7 +24,6 @@ Administrators can ready a lottery for users to draw from using the following co
 * Bot prepares a list of `<things>` and puts them in a virtual box for lottery
   drawings.
   * If `<things>` is not supplied, then "default" will be used.
-  * WARNING: Records are not persisted between bot restarts!
 * `<listdef>` can be:
   * comma-separated list of values (no spaces!) e.g. `abc,ghi,xyz`
   * range of numbers e.g. 50-100
