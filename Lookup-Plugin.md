@@ -5,7 +5,8 @@ Requires plugin: **lookup**
 * Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
   `spreadsheet_table_class`
   * `spreadsheet_table_class` appears to be always "waffle" - you can find this by opening a published 
-    spreadsheet and examining the html `class` attribute for each row of the spreadsheet.
+    spreadsheet and examining the html `class` attribute for each row of the spreadsheet using Firebug,
+    Chrome Developer Console, or similar tools.
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
 
