@@ -19,7 +19,8 @@
   receive an alert when somebody @mentions your name or nickname
 * [**namelock**](https://github.com/nylonee/hangupsbot/wiki/Namelock-Plugin):
   lock the title of any group conversation and prevent users from changing it
-* **restrictedadd**: only authorised users can add the bot into a conversation
+* [**restrictedadd**](https://github.com/nylonee/hangupsbot/wiki/Restricted-Add-Plugin): 
+  only authorised users can add the bot into a conversation
 * [**simplytranslate**](https://github.com/nylonee/hangupsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
 * **starter**: basic set of tools and functionality to get the bot running
