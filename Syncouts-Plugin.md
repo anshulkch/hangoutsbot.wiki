@@ -30,7 +30,7 @@ This feature only has two `config.json` keys, documented in the following sectio
 * a list containing another set of lists, which contains conversation IDs to sync, this allows
   the bot to support multiple separately-synced chats e.g. rooms A, B, C and D, E separately.
 
-## Special note for legacy syncouts configuration
+**Special note for legacy syncouts configuration**
 
 Older bots would be configured using the legacy syncout configuration. The plugin will 
 **automatically migrate** these old configurations to the new format by rewriting your
@@ -59,6 +59,17 @@ the future:
   }
 }
 ```
+
+# Commands
+
+Requires plugin: **syncrooms**
+
+`/bot syncusers [<conversation id>] ["rooms"]`
+* syncroom-aware version of `/bot users`
+* when used in a syncroom, will list all users in all linked rooms
+* supply optional `<conversation id>` to look at other rooms privately
+* append string "rooms" to segment the returned user list by room, instead of combined (default)
+* displays total unique user count at the end of the listing
 
 # Managing Syncouts via Bot Commands
 
