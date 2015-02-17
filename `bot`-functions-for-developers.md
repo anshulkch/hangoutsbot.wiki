@@ -3,6 +3,16 @@ This section outlines the availability of these functions and general usage inst
 
 ## Recommended
 
+### Miscellaneous
+
+`bot.get_users_in_conversation(<conversation id|[list of conversation id]>)` 
+* returns a list containing all [User]
+    (https://github.com/tdryer/hangups/blob/master/hangups/user.py#L12)s 
+  for the given conversation id(s)
+
+`bot.user_self()` 
+* returns a dictionary containing: `chat_id`, `full_name`, `email` of the bot's account
+
 ### Sending messages
 
 `bot.send_html_to_conversation(<conversation id>, <html>)`
