@@ -5,7 +5,7 @@ This section outlines the availability of these functions and general usage inst
 
 ### Miscellaneous
 
-`bot.get_users_in_conversation(<conversation id|[list of conversation id]>)` 
+`bot.get_users_in_conversation(<conversation id | [list of conversation ids]>)` 
 * returns a list containing all [User]
     (https://github.com/tdryer/hangups/blob/master/hangups/user.py#L12)s 
   for the given conversation id(s)
