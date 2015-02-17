@@ -16,7 +16,7 @@
 * [**lottery**](https://github.com/nylonee/hangupsbot/wiki/Lottery-Plugin):
   administrators can create and run "lucky draws" for users
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
-  search a linked google spreadsheet and return the value
+  search a linked google spreadsheet and return the row
 * **example_watchmembers**: example plugin that watches users joining and leaving
 * **example_printrenames**: example plugin that watches conversation renames
 * **example_memory**: example plugin that demonstrates bot user and conversation memory
