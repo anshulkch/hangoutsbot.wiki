@@ -17,4 +17,5 @@ Repository Details
   (https://github.com/nylonee/hangupsbot/)
 * The latest bleeding-edge version is always [STAGING]
   (https://github.com/nylonee/hangupsbot/tree/staging)
-  * This wiki always reflects the STAGING branch and **not** MASTER.
+  * Important: This wiki always reflects the latest features actively in 
+    development, so they may not actually be available in MASTER just yet.
