@@ -4,6 +4,8 @@ Requires plugin: **lookup**
 * Used in conjunction with a published Google Spreadsheet
 * Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
   `spreadsheet_table_class`
+  * `spreadsheet_table_class` appears to be always "waffle" - you can find this by opening a published 
+    spreadsheet and examining the html `class` attribute for each row of the spreadsheet.
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
 
