@@ -21,7 +21,7 @@
   lock the title of any group conversation and prevent users from changing it
 * **restrictedadd**: only authorised users can add the bot into a conversation
 * **simplytranslate**: translate any sentence with Google Translate integration
-* [**starter**]: basic set of tools and functionality to get the bot running
+* **starter**: basic set of tools and functionality to get the bot running
 * [**subscribe**](https://github.com/nylonee/hangupsbot/wiki/Subscribe-Plugin):
   receive alerts when specific keywords are said in a chat
 * [**syncrooms**](https://github.com/nylonee/hangupsbot/wiki/Syncouts-Plugin): relay messages
