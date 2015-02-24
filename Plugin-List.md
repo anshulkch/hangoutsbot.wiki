@@ -1,3 +1,5 @@
+* **_example_shutup**: example plugin that demonstrates sending handler priority and 
+  suppression. **WARNING: enabling this blocks all bot messages!**
 * **_legacy_forwarding**:
   xmikos original forwarding code, now as a plugin
 * **autoreply**:
