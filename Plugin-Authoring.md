@@ -134,12 +134,15 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
   `bot.call_shared("<id>", <argument list>)`
 * `<id>` can be any text string. It is recommended that you supply use the following
   format: `<plugin name>.<function name>`.
-* <objectref> can be any reference - in most scenarios, it would be a function name.
+* `<objectref>` can be any reference - in most scenarios, it would be a function name.
 * Examples of shared plugin functionality can be found in the **dnd** plugin interaction
-  with the plugins: **mentions** and **subscribe**. The check whether a user has 
-  *do not disturb* configured is actually provided via the **dnd** plugin during
-  its initialisation (via `register_object`) and called when needed by mentions
-  and subscribe (via `call_shared`).
+  with the plugins: **mentions** and **subscribe**.
+  * The shared function registration (`register_object`) occurs in the [**dnd** plugin]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/dnd.py#L6)
+  * The external call to the function via `call_shared` occurs in the [**mentions** plugin]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/mentions.py#L44)
+    and [**subscribe** plugin]
+    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/plugins/subscribe.py#L64).
 
 # Available `bot` Functions
 
