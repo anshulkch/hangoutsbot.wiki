@@ -21,6 +21,7 @@
   lock the title of any group conversation and prevent users from changing it
 * [**restrictedadd**](https://github.com/nylonee/hangupsbot/wiki/Restricted-Add-Plugin): 
   only authorised users can add the bot into a conversation
+* [**simplewikipedia**]: retrieve info from wikipedia with `/bot wiki <term>`
 * [**simplytranslate**](https://github.com/nylonee/hangupsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
 * **starter**: basic set of tools and functionality to get the bot running
@@ -34,6 +35,7 @@
   * [**syncrooms_autotranslate**]
       (https://github.com/nylonee/hangupsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
-* **urbandict**: get definitions from the creative users at http://www.urbandictionary.com
+* **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
+  with `/bot urbandict <term>`
 
 developer's note: actual plugin files are matched to their names above, thus the source file for the **default** plugin is named default**.py** in the `plugins/` folder
