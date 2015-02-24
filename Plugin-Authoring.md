@@ -126,6 +126,21 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
   * Pass extra arguments in the `yield.from` syntax with the following:
       `yield from command.run(bot, event, *["custom_command", arg1, arg2, arg3, ... ])`
 
+### Sharing plugin functionality
+
+* `Handlers.register_object("<id>", <objectref>)` can be called during plugin
+  initialisation to register a reference to a shared function/object.
+* To call the function from another plugin, use 
+  `bot.call_shared("<id>", <argument list>)`
+* `<id>` can be any text string. It is recommended that you supply use the following
+  format: `<plugin name>.<function name>`.
+* <objectref> can be any reference - in most scenarios, it would be a function name.
+* Examples of shared plugin functionality can be found in the **dnd** plugin interaction
+  with the plugins: **mentions** and **subscribe**. The check whether a user has 
+  *do not disturb* configured is actually provided via the **dnd** plugin during
+  its initialisation (via `register_object`) and called when needed by mentions
+  and subscribe (via `call_shared`).
+
 # Available `bot` Functions
 
 Please see: [available `bot` functions]
