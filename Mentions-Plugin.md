@@ -41,11 +41,6 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 * If the push fails, bot will revert to normal hangouts-based alert.
 * `false`, `0` or `-1` Disables pushbullet integration for current user.
 
-`dnd`
-* Toggles global DND (Do Not Disturb) for current user.
-* Bot will message user whether DND is toggled on or off.
-* User will not receive alerts for @mentions.
-
 `setnickname <nickname>`
 * Bot sets the nickname for the current user
 * `/whoami` will return the current nickname
