@@ -11,6 +11,8 @@
 * **example_memory**: example plugin that demonstrates bot user and conversation memory
 * **example_printrenames**: example plugin that watches conversation renames
 * **example_watchmembers**: example plugin that watches users joining and leaving
+* [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
+  sets *Do Not Disturb* status, used by plugins: **mentions**, **subscribe**
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
   search a linked google spreadsheet and return the row
 * [**lottery**](https://github.com/nylonee/hangupsbot/wiki/Lottery-Plugin):
