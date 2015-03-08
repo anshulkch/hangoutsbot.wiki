@@ -66,5 +66,11 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 * WARNING: This command is low-level and can scramble the configuration.
 * DEVELOPERS: This command is **DEPRECATED**
 
+`reload`
+* reloads `config.json` and `memory.json`
+* useful only when files manually edited on running bot
+* use sparingly as a debugging tool, editing these files directly
+  are not recommended
+
 `whereami`
 * Bot replies with the conversation name and `conversation id`.
