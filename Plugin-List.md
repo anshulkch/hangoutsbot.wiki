@@ -4,17 +4,18 @@
   xmikos original forwarding code, now as a plugin
 * **autoreply**:
   xmikos original auto-reply code, now as a plugin
+* **botaliases**: Allows for the bot to take in customized aliases (beyond `/bot`)
 * [**chance**](https://github.com/nylonee/hangupsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
 * [**default**](https://github.com/nylonee/hangupsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
+* [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
+  sets *Do Not Disturb* status, used by plugins: **mentions**, **subscribe**
 * [**easteregg**](https://github.com/nylonee/hangupsbot/wiki/Hangouts-Easter-Eggs-Plugin):
   delight (annoy) users with ponies and pitchforks!
 * **example_memory**: example plugin that demonstrates bot user and conversation memory
 * **example_printrenames**: example plugin that watches conversation renames
 * **example_watchmembers**: example plugin that watches users joining and leaving
-* [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
-  sets *Do Not Disturb* status, used by plugins: **mentions**, **subscribe**
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
   search a linked google spreadsheet and return the row
 * [**lottery**](https://github.com/nylonee/hangupsbot/wiki/Lottery-Plugin):
@@ -41,5 +42,6 @@
     automatic translation of chats between conversation groups
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
+* **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`
 
 developer's note: actual plugin files are matched to their names above, thus the source file for the **default** plugin is named default**.py** in the `plugins/` folder
