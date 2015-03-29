@@ -42,6 +42,6 @@
     automatic translation of chats between conversation groups
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
-* **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`
+* **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
 
 developer's note: actual plugin files are matched to their names above, thus the source file for the **default** plugin is named default**.py** in the `plugins/` folder
