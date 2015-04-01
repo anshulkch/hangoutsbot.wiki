@@ -1,9 +1,9 @@
 Requires plugin: **lookup**
 
-**NOTE: If you do not publish your Sheet and use that link, you will only be able to access the first 100 rows of your Sheet***
+**NOTE: If you do not [publish your Sheet](https://support.google.com/docs/answer/37579?hl=en), you will only be able to access the first 100 rows of your Sheet**
 
 `/bot lookup <keyword>`
-* Used in conjunction with a published Google Spreadsheet
+* Used in conjunction with a **published** Google Spreadsheet
 * Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
   `spreadsheet_table_class`
   * `spreadsheet_table_class` appears to be always "waffle" - you can find this by opening a published 
