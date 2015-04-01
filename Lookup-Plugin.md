@@ -1,5 +1,7 @@
 Requires plugin: **lookup**
 
+**NOTE: If you do not publish your Sheet and use that link, you will only be able to access the first 100 rows of your Sheet***
+
 `/bot lookup <keyword>`
 * Used in conjunction with a published Google Spreadsheet
 * Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
