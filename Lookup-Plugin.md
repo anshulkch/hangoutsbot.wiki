@@ -4,11 +4,7 @@ Requires plugin: **lookup**
 
 `/bot lookup <keyword>`
 * Used in conjunction with a **published** Google Spreadsheet
-* Need to enable in config: `spreadsheet_enabled`, `spreadsheet_url` and
-  `spreadsheet_table_class`
-  * `spreadsheet_table_class` appears to be always "waffle" - you can find this by opening a published 
-    spreadsheet and examining the html `class` attribute for each row of the spreadsheet using Firebug,
-    Chrome Developer Console, or similar tools.
+* Need to enable in config: `spreadsheet_enabled` and `spreadsheet_url`
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
 
@@ -21,7 +17,6 @@ Using this published [test spreadsheet](https://docs.google.com/spreadsheets/d/1
 ...,
 "spreadsheet_enabled": true,
 "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1vExwi1ScVHanVaYFy7W9EHblWiVs_OcL_C8H4GcAKfg/pubhtml?gid=0&single=true",
-"spreadsheet_table_class": "waffle",
 ...
 ```
 
