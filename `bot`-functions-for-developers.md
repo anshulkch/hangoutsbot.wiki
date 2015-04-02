@@ -13,6 +13,9 @@ This section outlines the availability of these functions and general usage inst
 `bot.user_self()` 
 * returns a dictionary containing: `chat_id`, `full_name`, `email` of the bot's account
 
+`bot.get_name(<User object>)`
+* returns a full_name of a user from memory. If it can't find the full_name, it will return 'unknown'.
+
 ### Sending messages
 
 `bot.send_html_to_conversation(<conversation id>, <html>)`
