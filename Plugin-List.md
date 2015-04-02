@@ -24,6 +24,7 @@
   receive an alert when somebody @mentions your name or nickname
 * [**namelock**](https://github.com/nylonee/hangupsbot/wiki/Namelock-Plugin):
   lock the title of any group conversation and prevent users from changing it
+* **optout**: Using `/bot optout` is part of the core functionality and prevents the bot from private messaging the user unless the bot is spoken to by that user.
 * [**restrictedadd**](https://github.com/nylonee/hangupsbot/wiki/Restricted-Add-Plugin): 
   only authorised users can add the bot into a conversation
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
