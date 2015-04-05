@@ -15,7 +15,7 @@
 
 # Commonly-Encountered Features
 ## Mentions
-Most bots will support @mentions, saying a username prefixed with an @ symbol will trigger an alert to that specific user - the name following the @ symbol can be the user's first name, last name or their nickname (more on setting this later). For example, if a user is called "Foxy Brown", you can @mention them with @foxy @foxybrown @foxyb, etc. In the event that the @mention matches more than one user, the bot will list out all users in a 1-to-1 with you and remind you to be more specific.
+Most bots will support @mentions i.e. saying a username prefixed with an @ symbol will trigger an alert to that specific user - the name following the @ symbol can be the user's first name, last name or their nickname (more on setting this later). For example, if a user is called "Foxy Brown", you can @mention them with @foxy @foxybrown @foxyb, etc. In the event that the @mention matches more than one user, the bot will list out all users in a 1-to-1 with you and remind you to be more specific.
 
 As mentioned previously, users can also have a nickname - to set your own nickname, issue the following command: `/bot setnickname <nickname>` e.g. `/bot setnickname jarjarbinks` - then other users can @mention you with `@jarjarbinks` - to unset a nickname just use the command `/bot setnickname` (without a nickname).
 
