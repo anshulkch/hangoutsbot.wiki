@@ -49,7 +49,7 @@ By default a DND will last for 6 hours and can be extended up to a maximum of 72
 To issue a default 6-hour DND command, use this command: `/bot dnd`
 
 To issue a DND with a specific expiry, specify the number of hours after the initial command. 
-Example: `/bot dnd 2` will allow expire the DND in 2 hours.
+Example: `/bot dnd 2` will automatically expire the DND in 2 hours.
 
 Toggle an active DND off by simply re-issuing the standard command: `/bot dnd`
 
