@@ -53,3 +53,8 @@ To issue a DND of varying length, you can specify the number of hours `/bot dnd 
 If a DND is active, you can toggle it off by simply re-issuing the standard command: `/bot dnd`
 
 Everytime this command is issued, the bot will inform you of the duration of the DND, and whether or not it has been toggled on or off.
+
+# *Moar!*
+Each bot you encounter may have [different features and plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-List) based on the whims of the bot administrator(s).
+
+For more information, please contact your bot administrator :)
