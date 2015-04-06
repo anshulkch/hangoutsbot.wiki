@@ -20,10 +20,13 @@ This section outlines the availability of these functions and general usage inst
 
 `bot.send_html_to_conversation(<conversation id>, <html>)`
 * sends a html-formatted message to matching conversation
+* does not return anything
 
 `bot.send_html_to_user(<user id>, <html>)`
 * sends a html-formatted message to a 1-on-1 conversation with matching user
 * user must have previously opened a 1-on-1 with the bot
+* returns `False` if no 1-on-1 conversation found
+  * `True` if found (and implied as sent)
 
 `bot.send_html_to_user_or_conversation(<user or conversation id>, <html>)`
 * sends a html-formatted message to matching user/conversation id
