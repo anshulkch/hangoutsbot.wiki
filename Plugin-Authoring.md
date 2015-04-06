@@ -132,6 +132,7 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
   initialisation to register a reference to a shared function/object.
 * To call the function from another plugin, use 
   `bot.call_shared("<id>", <argument list>)`
+  * raises a `KeyError` if `<id>` does not exist, handle accordingly
 * `<id>` can be any text string. It is recommended that you supply use the following
   format: `<plugin name>.<function name>`.
 * `<objectref>` can be any reference - in most scenarios, it would be a function name.
