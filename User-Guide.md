@@ -48,11 +48,12 @@ By default a DND will last for 6 hours and can be extended up to a maximum of 72
 
 To issue a default 6-hour DND command, use this command: `/bot dnd`
 
-To issue a DND of varying length, you can specify the number of hours `/bot dnd 2` will allow the DND to expire in 2 hours.
+To issue a DND with a specific expiry, specify the number of hours after the initial command. 
+Example: `/bot dnd 2` will allow expire the DND in 2 hours.
 
-If a DND is active, you can toggle it off by simply re-issuing the standard command: `/bot dnd`
+Toggle an active DND off by simply re-issuing the standard command: `/bot dnd`
 
-Everytime this command is issued, the bot will inform you of the duration of the DND, and whether or not it has been toggled on or off.
+The bot will inform you of the duration of the DND, and whether or not it has been toggled on or off after each time you issue the above DND command.
 
 # *Moar!*
 Each bot you encounter may have [different features and plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-List) based on the whims of the bot administrator(s).
