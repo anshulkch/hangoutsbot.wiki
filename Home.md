@@ -4,8 +4,9 @@ What this wiki is for:
 * [Developer Documentation]
   (https://github.com/nylonee/hangupsbot/wiki/Authoring-Bot-Extensions)
 * [User Guide]
-  (https://github.com/nylonee/hangupsbot/wiki/User-Guide) - 
-  linked via `/bot help` for default installs, a link you can also share with new bot users
+  (https://github.com/nylonee/hangupsbot/wiki/User-Guide)
+  * `/bot help` will present this link in default installs
+  * share this link with new bot users to get them started
 
 What it is **NOT**:
 * Installation instructions - you can find that in [INSTALL.md]
