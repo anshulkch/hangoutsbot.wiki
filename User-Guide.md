@@ -13,7 +13,7 @@
   To opt-in again into bot features, toggle it on again with the same command.
   The bot will inform you whether you have toggled it on or off.
 * If you wish to **temporarily disable bot messaging** for a limited amount of time i.e. snoozing alerts,
-  use a [Do-Not-Disturb command](#do-not-disturb-dnd) instead.
+  use a limited duration [Do-Not-Disturb command](#do-not-disturb-dnd).
 
 # Commonly-Encountered Features
 ## Mentions
