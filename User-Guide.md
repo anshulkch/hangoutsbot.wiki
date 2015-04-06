@@ -12,6 +12,8 @@
 * To opt-out of all bot features use the command `/bot optout` in a 1-to-1 with the bot. 
   To opt-in again into bot features, toggle it on again with the same command.
   The bot will inform you whether you have toggled it on or off.
+* If you wish to **temporarily disable bot messaging** for a limited amount of time i.e. snoozing alerts,
+  use a [Do-Not-Disturb command](#do-not-disturb-dnd) instead.
 
 # Commonly-Encountered Features
 ## Mentions
@@ -25,7 +27,7 @@ As mentioned previously, users can set a nickname: to set your own nickname, use
 
 You can only @mention users in the same hangout as you. 
 
-You can turn this feature off for yourself temporary with a Do-Not-Disturb command.
+You can turn this feature off for yourself temporary with a [Do-Not-Disturb command](#do-not-disturb-dnd).
 
 ## Word/phrase subscriptions
 Sometimes, you only want to monitor a hangout for specific words and/or phrases. One common scenario is "swag" ;)
@@ -37,7 +39,7 @@ To turn off the subscription, just use `/bot unsubscribe swag`
 Every time you call either of these two commands, the bot will list your current subscriptions. It is **highly recommended** to use these commands in a 1-to-1 chat with the bot. This is to prevent other users from seeing your
 word/phrase subscriptions and trolling you by saying them repeatedly in a chat.
 
-You can turn this feature off for yourself temporary with a Do-Not-Disturb command.
+You can turn this feature off for yourself temporary with a [Do-Not-Disturb command](#do-not-disturb-dnd).
 
 ## Do Not Disturb (DND)
 To turn off alerts for @mentions and subscriptions temporarily, you can issue a Do-Not-Disturb (DND) command to the bot. This will temporarily stop any alerts and notifications.
