@@ -115,16 +115,17 @@ Important: Still under development, subject to change
 ```
 function sendToHangupsBot(conv_id, message) {
 
-  var serveraddress = 'INSERT_YOUR_SERVER_ADDRESS';
-
-  var url = 'https://' + serveraddress + ':8002/' + conv_id + '/';
+  // Replace the address with the address and port to your server
+  var serveraddress = '101.122.178.159:8003';
+  
+  var url = 'https://' + serveraddress + '/' + conv_id + '/';
   var options = {
     'method': 'post',
-    'contentType': 'text/html; charset=utf-8',
+    'contentType': 'application/json; charset=utf-8',
     'validateHttpsCertificates': false,
-    'payload': {'message':message}
+    'payload': '{"message":"'+message+'"}'
   };
-
+  
   UrlFetchApp.fetch(url, options);
 }
 ```
