@@ -85,6 +85,10 @@ The type of exceptions raised will be listed as part of the documentation here.
 `bot.memory.get_by_path(["<keyname>", "<keyname>", ...])`
 * raises `KeyError` or `TypeError` if keys don't exist
 
+`bot.memory.pop_by_path(["<keyname>", "<keyname>", ...])`
+* deletes/removes the last key specified from the preceding path
+* raises `KeyError` or `TypeError` if keys don't exist
+
 ### Retrieving configuration
 
 `bot.config.get_by_path(["<keyname>", "<keyname>", ...])`
