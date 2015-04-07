@@ -74,7 +74,7 @@ This section outlines the availability of these functions and general usage inst
 Low-level functions require exception handling.
 The type of exceptions raised will be listed as part of the documentation here.
 
-### Setting/retrieving memory
+### Setting/retrieving/deleting memory
 
 `bot.memory.set_by_path(["<keyname>", "<keyname>", ...], <somevalue>)`
 * raises `TypeError` if it cannot create the path
