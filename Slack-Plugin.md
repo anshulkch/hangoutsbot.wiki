@@ -1,0 +1,31 @@
+Requires plugin: **slack**
+Requires: **[pyslack](https://github.com/loisaidasam/pyslack)**
+
+** Note: This will only work for public Slack channels. Private groups and PM's will not work with this plugin **
+
+# Setting up the Sink and Webhook
+* [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink) and when signing, be sure to put **your server name as the CN** otherwise Slack will refuse to connect to the sink.
+* Set up your config.json as follows:
+```
+  "slack": [
+    {
+    "certfile": "YOUR_CERT_FILE",
+    "name": "YOUR_SERVER_NAME",
+    "port": "LISTENING_PORT",
+    "key": "SLACK_API_KEY",
+    "channel": "#SLACK_CHANNEL_NAME",
+    "synced_conversations": ["CONV_ID1", "CONV_ID2"]
+    }
+  ]
+```
+  * **certfile**: The path to the .pem that you just self-signed
+  * **name**: The name/ip address of your server
+  * **port**: The port that the sink will listen on
+  * **key**: your [Slack API token](https://api.slack.com/web)
+  * **channel**: The #channel that you want to sync to hangouts. Only public channels will work
+  * **synced_conversations**: The conv_id of the conversation(s) that you want synced. If you supply more than one, be sure that the list of conversations are all synced together using the **syncrooms** plugin.
+
+* Navigate to your Slack team and implement an [Outgoing Webhook](https://api.slack.com/outgoing-webhooks). Set up the Webhook according to the Slack instructions, with the URL pointing to:
+`https://{SERVER_NAME}:{PORT}/{CONV_ID}` where conv_id is the conversation that you want to forward messages to (if you're using a Syncout, just put any conv_id that's in the Syncout).
+
+* Make sure that everything works!
