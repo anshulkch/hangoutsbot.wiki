@@ -1,11 +1,12 @@
 # General Guide
 * All commands to the bot must be prefixed by `/bot`, e.g. `/bot help`
   * Bots will also respond to their first name as prefix. 
-    The bot called **Oto Matik** will respond to commands that start with `/oto' e.g. `/oto help`.
+    The bot called **Oto Matik** will respond to commands that start with `/oto` e.g. `/oto help`.
   * Some bots have special prefixes such as `!bot` and other special combinations.
     The bot admins should inform you of any special cases. 
 * Different bots have different features. 
   You can list available commands with `/bot help`.
+  * To learn more about how a command works, you can use `/bot help <command>`, for example, if you would like to know how the ping command works, use `/bot help ping`.
 * Most bots will use a "1-to-1" channel to talk to you on sensitive things. 
   1-to-1 channels are basically private hangouts between you and the bot. 
   The bot will send alerts and notifications via this channel.
