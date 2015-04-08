@@ -30,7 +30,7 @@
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
 * [**simplytranslate**](https://github.com/nylonee/hangupsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
-* **slack**: Sync hangouts messages with slack messages (including Syncouts)
+* [**slack**](https://github.com/nylonee/hangupsbot/wiki/Slack-Plugin): Sync hangouts messages with slack messages (including Syncouts)
 * **starter**: basic set of tools and functionality to get the bot running
 * [**subscribe**](https://github.com/nylonee/hangupsbot/wiki/Subscribe-Plugin):
   receive alerts when specific keywords are said in a chat
