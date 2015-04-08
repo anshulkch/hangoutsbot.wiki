@@ -3,7 +3,7 @@ Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)**
 **Note: This will only work for public Slack channels. Private groups and PM's will not work with this plugin**
 
 # Setting up the Sink and Webhook
-* [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink) and when signing, be sure to put **your server name as the CN** otherwise Slack will refuse to connect to the sink.
+* [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink) and when signing, be sure to put **your internet-accessible server name or ip addresss (whichever is applicable) as the CN (Common Name)** otherwise Slack will refuse to connect to the sink.
 * Set up your config.json as follows:
 ```
   "slack": [
