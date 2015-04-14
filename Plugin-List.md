@@ -42,6 +42,9 @@
   * [**syncrooms_autotranslate**]
       (https://github.com/nylonee/hangupsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
+* [**testing_convtools**]
+    (https://github.com/nylonee/hangupsbot/wiki/Conversation-Tools-Plugin): 
+  add users and create conversations (WIP, subject to change)
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
 * **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
