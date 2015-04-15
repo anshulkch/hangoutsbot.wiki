@@ -1,4 +1,4 @@
-Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)**
+Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)** (install directly from repo)
 
 **Note: This will only work for public Slack channels. Private groups and PM's will not work with this plugin**
 
