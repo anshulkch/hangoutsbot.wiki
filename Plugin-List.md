@@ -22,6 +22,8 @@
   administrators can create and run "lucky draws" for users
 * [**mentions**](https://github.com/nylonee/hangupsbot/wiki/Mentions-Plugin):
   receive an alert when somebody @mentions your name or nickname
+* [**monitoradds**](https://github.com/nylonee/hangupsbot/wiki/Monitoradds-Plugin):
+  warn non-admin/*mod* users who add others into group hangouts 
 * [**namelock**](https://github.com/nylonee/hangupsbot/wiki/Namelock-Plugin):
   lock the title of any group conversation and prevent users from changing it
 * [**restrictedadd**](https://github.com/nylonee/hangupsbot/wiki/Restricted-Add-Plugin): 
