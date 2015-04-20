@@ -15,6 +15,24 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
 # Admin-only Commands
 
+`broadcast`
+* Accepts sub-commands e.g. `/bot broadcast info`
+  * `info`, shows message and target conversations
+  * `message <message text>`, sets the message text to send
+    * Note: Bot will not reply if the text is successfully set
+  * `add [groups|ALL|<text>]`
+    * `groups` adds all chats with more than 2 users
+    * `ALL` adds all conversations the bot is participating in
+      * IMPORTANT: This includes 1-to-1s, regardless of DNDs and opt-outs
+    * any other `<text>` adds chats with partly-matching titles or exact chat id matches
+  * `remove [all|<text>]`
+    * `all` removes all conversations from the list
+    * any other `<text>` removes chats with partly-matching titles or exact chat id matches
+  * `NOW` sends the message to the target conversations as shown by `/bot broadcast info`
+* The message and target conversations are not remembered during bot restarts.
+* For sync rooms, you must manually add all sync rooms individually to the target list, as
+  implicit message relaying is disabled for a broadcast.
+
 `users`
 * Bot lists all users in current conversation.
 * List will contain user G+ profile link and email (if available).
