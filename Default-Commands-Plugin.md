@@ -28,8 +28,9 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
   * `remove [all|<text>]`
     * `all` removes all conversations from the list
     * any other `<text>` removes chats with partly-matching titles or exact chat id matches
-  * `NOW` sends the message to the target conversations as shown by `/bot broadcast info`
-* The message and target conversations are not remembered during bot restarts.
+  * `NOW` sends the message to the target conversations - review the message and 
+    conversation list with `/bot broadcast info` first!
+* The message text and target conversations are not remembered through bot restarts.
 * For sync rooms, you must manually add all sync rooms individually to the target list, as
   implicit message relaying is disabled for a broadcast.
 
