@@ -31,20 +31,35 @@ The function `_initialise()` (or its alternate spelling `_initialize`) is called
 ```
 plugins.register_user_command(list[str])
 plugins.register_admin_command(list[str])
+```
+e.g.
+```
+plugins.register_user_command(["helloworld", "goodbyeworld"])
 
-list[str] should be a list of text strings matching the functionality exposed by the plugin
+def helloworld(bot, event, *args):
+    print("hello world!")
+
+def goodbyeworld(bot, event, *args):
+    print("goodbye world!")
 ```
 
-Command prototype: `custom_command(bot, event, *args)`
+Command prototype: `custom_command(bot, event, *args)` - as shown above
 
 Register user and admin commands - a command registered with both functions will always default to an 
   admin-only command.
 
 #### Registering Handlers
 
-`
+```
 plugins.register_handler(function, type="message", priority=50)
-`
+```
+e.g.
+```
+plugins.register_handler(_got_a_message, type="message", priority=50)
+
+def _got_a_message(bot, event, command):
+    print("something happened")
+```
 
 Registers a function to handle a specific `type` of event:
 * `message` - fires on a message received in chat (except for bot's own messages)
@@ -95,6 +110,12 @@ Note: Although possible, it is not recommended to mix the two plugin patterns to
 @command.register(admin=False)
 @command.register
 ```
+e.g.
+```
+@command.register(admin=False)
+function helloworld(bot, event, *args):
+    print("hello world!")
+```
 
 Command prototype: `custom_command(bot, event, *args)`
 
@@ -104,6 +125,12 @@ Identical in functionality to `plugins.register_user_command` and `plugins.regis
 
 ```
 @handler.register(priority=5, event=hangups.ChatMessageEvent)
+```
+e.g.
+```
+@handler.register(priority=5, event=hangups.ChatMessageEvent)
+def _got_a_message(bot, event):
+    print("something happened")
 ```
 
 Registers a function to handle an `event`:
