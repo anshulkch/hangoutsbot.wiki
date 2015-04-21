@@ -53,12 +53,12 @@ Registers a function to handle a specific `type` of event:
 * `membership` - fires when users join or leave the chat
   * handler prototype: `on_membership(bot, event, command)`
 * `sending` - modification of bot messages prior to being sent
-  * LOW-LEVEL: The functionality afforded by this handler is only used by complex plugins.
   * handler prototype: `on_send(bot, broadcast_list, context)`
   * `broadcast_list` is a tuple consisting of `(conversation_id, chat_segments)`
+  * LOW-LEVEL: The functionality provided by this handler is only used by complex plugins.
 * `allmessages` - fires on all messages (including bot's own)
-  * LOW-LEVEL: The functionality afforded by this handler is only used by complex plugins.
   * handler prototype: `on_receive(bot, event, command)`
+  * LOW-LEVEL: The functionality provided by this handler is only used by complex plugins.
   * WARNING: Misuse of this handler can result in an infinite message loop in the 
     scenario of a bot continuously responding to its own sent messages. 
 
