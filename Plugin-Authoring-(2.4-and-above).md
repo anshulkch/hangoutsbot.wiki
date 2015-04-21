@@ -31,6 +31,8 @@ The function `_initialise()` (or its alternate spelling `_initialize`) is called
 ```
 plugins.register_user_command(list[str])
 plugins.register_admin_command(list[str])
+
+list[str] should be a list of text strings matching the functionality exposed by the plugin
 ```
 
 Command prototype: `custom_command(bot, event, *args)`
