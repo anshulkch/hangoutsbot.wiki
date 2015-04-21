@@ -1,0 +1,118 @@
+# Modern (2.4 and above)
+
+The bot framework supports 2 kinds of 
+  [plugin patterns](https://gist.github.com/endofline/03a6318aef18160c2420) -
+  the *function-based* **modern** pattern, and *decorator-based* **modern-alternate** pattern.
+
+The **modern-alternate** pattern is fully compatible with command and handler code from the 
+  original [hangupsbot](https://github.com/xmikos/hangupsbot).
+
+## Developer Guide: Modern Pattern
+
+There is a [separate article on porting/converting pre-2.4 plugins]
+  (https://github.com/nylonee/hangupsbot/wiki).
+
+This section addresses things you can do in a *modern* pattern plugin:
+* Perform plugin-specific initialisation tasks during startup
+* Register admin and non-admin commands (i.e. `/bot command`)
+* Register handlers to respond to external user actions that are not related to bot commands
+
+The [example plugin pattern](https://gist.github.com/endofline/03a6318aef18160c2420#file-example_modern-py)
+  demonstrates all 3 of these actions and can be used as a reference.
+
+### Plugin Initialisation
+
+The function `_initialise()` (or its alternate spelling `_initialize`) is called when a plugin is loaded.
+  A reference to the hangupsbot object will be passed allowing for additional actions to be performed using
+  bot functionality, such as reading and writing `config.json` and `memory.json`.
+
+#### Registering `/bot` Commands
+
+```
+plugins.register_user_command(list[str])
+plugins.register_admin_command(list[str])
+```
+
+Command prototype: `custom_command(bot, event, *args)`
+
+Register user and admin commands - a command registered with both functions will always default to an 
+  admin-only command.
+
+#### Registering Handlers
+
+`
+plugins.register_handler(function, type="message", priority=50)
+`
+
+Registers a function to handle a specific `type` of event:
+* `message` - fires on a message received in chat (except for bot's own messages)
+  * default handler if `type` not specified
+  * handler prototype: `on_receive(bot, event, command)`
+* `rename` - fires on chat rename event
+  * handler prototype: `on_rename(bot, event, command)`
+* `membership` - fires when users join or leave the chat
+  * handler prototype: `on_membership(bot, event, command)`
+* `sending` - modification of bot messages prior to being sent
+  * LOW-LEVEL: The functionality afforded by this handler is only used by complex plugins.
+  * handler prototype: `on_send(bot, broadcast_list, context)`
+  * `broadcast_list` is a tuple consisting of `(conversation_id, chat_segments)`
+* `allmessages` - fires on all messages (including bot's own)
+  * LOW-LEVEL: The functionality afforded by this handler is only used by complex plugins.
+  * handler prototype: `on_receive(bot, event, command)`
+  * WARNING: Misuse of this handler can result in an infinite message loop in the 
+    scenario of a bot continuously responding to its own sent messages. 
+
+Handler `priority` determines the evaluation sequence of each handler per event. The recommended range
+  is 1 to 100 - with 1 being highest priority (evaluated first) and 100 the lowest priority 
+  (evaluated last).
+
+#### Sharing Plugin Functionality
+
+```
+bot.register_shared("<id>", object, forgiving=False)
+```
+
+Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exist
+  and `forgiving=False` (default), the bot will raise a `RuntimeError` exception during registration.
+
+To call/retrieve the shared object, use `bot.call_shared("<id>")`. This will raise a `KeyError` exception 
+  if `<id>` does not exist. As a plugin developer, the possibility that the shared function does 
+  not exist **must be handled**.
+
+## Developer Guide: Modern-Alternate Pattern
+
+This pattern is derived from the way commands and handlers are implemented in the [original hangupsbot]
+  (https://github.com/xmikos/hangupsbot).
+
+Note: Although possible, it is not recommended to mix the two plugin patterns together in a single plugin.
+
+### Decorator for `/bot` Commands 
+
+```
+@command.register(admin=True)
+@command.register(admin=False)
+@command.register
+```
+
+Command prototype: `custom_command(bot, event, *args)`
+
+Identical in functionality to `plugins.register_user_command` and `plugins.register_admin_command`
+
+### Decorator for Handlers
+
+```
+@handler.register(priority=5, event=hangups.ChatMessageEvent)
+```
+
+Registers a function to handle an `event`:
+* *hangups.ChatMessageEvent*
+* *hangups.RenameEvent*
+* *hangups.MembershipChangeEvent*
+* any string-based `type` supported by `plugins.register_handler`
+
+The handler function must be of the form `function(bot, event)` - the 2-parameter signature differs from
+  the 3-parameter signature of functions registered by `plugins.register_handler`.
+
+Handler `priority` is handled in the same way as `plugins.register_handler` except the expected range of
+  the decorator `priority` is 1-10. For compatibility reasons, the supplied value is multiplied by 10 to
+  scale it up to the internal range of 1-100. 
