@@ -11,7 +11,7 @@ It is recommended to port older plugin patterns to the new plugin pattern introd
   are now part of the `plugins` package, instead of pre-2.4 `Handlers` parameter.
   * Function signatures remain the same, so your handler and command functions do not need to be changed.
   * Handlers do not need to be decorated with `@asyncio.coroutine` - this is now performed automatically.
-* _initialise()/_initialize() accepts only a single parameter which **must** be named `bot`
+* `_initialise()`/`_initialize()` accepts only a single parameter which **must** be named `bot`
   * Plugin init no longer requires `return []` - it is automatically assumed that all commands must be
     explicitly registered with `register_user_command` and `register_admin_command`
   * `register_shared` is part of the `bot` object
