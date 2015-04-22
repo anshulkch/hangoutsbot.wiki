@@ -16,6 +16,8 @@ It is recommended to port older plugin patterns to the new plugin pattern introd
   * Plugin init no longer requires `return []` - it is automatically assumed that all commands must be
     explicitly registered with `register_user_command` and `register_admin_command`
   * `register_shared` is part of the `bot` object
+* Function naming conventions are still applicable:
+  * Prefix a function with an underscore `_` for "hidden" non-command functions
 
 # Example    
 
