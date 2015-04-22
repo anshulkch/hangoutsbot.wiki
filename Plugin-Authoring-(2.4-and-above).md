@@ -10,7 +10,7 @@ The **modern-alternate** pattern is fully compatible with command and handler co
 ## Developer Guide: Modern Pattern
 
 There is a [separate article on porting/converting pre-2.4 plugins]
-  (https://github.com/nylonee/hangupsbot/wiki).
+  (Migrating-Pre-2.4-Plugins).
 
 This section addresses things you can do in a *modern* pattern plugin:
 * Perform plugin-specific initialisation tasks during startup
