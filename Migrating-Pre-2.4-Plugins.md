@@ -15,7 +15,7 @@ It is recommended to port older plugin patterns to the new plugin pattern introd
 * `_initialise()`/`_initialize()` accepts only a single parameter which **must** be named `bot`
   * Plugin init no longer requires `return []` - it is automatically assumed that all commands must be
     explicitly registered with `register_user_command` and `register_admin_command`
-  * `register_shared` is part of the `bot` object
+  * `register_shared` is part of the supplied `bot` parameter
 * Function naming conventions are still applicable:
   * Prefix a function with an underscore (`_`) for "hidden" non-command functions
 
