@@ -1,5 +1,5 @@
-Requires plugin: **testing_convtools** in branch [**plugins/convtools**]
-  (https://github.com/nylonee/hangupsbot/tree/plugin/convtools)
+Requires plugin: **testing_convtools** in branch [**staging**]
+  (https://github.com/nylonee/hangupsbot/tree/staging)
 
 The Hangups library implements rudimentary functionality for creating conversations and adding users. This
 plugin implements a basic set of (admin-only) commands to manage users and chats. It is subject to change.
