@@ -1,0 +1,33 @@
+Requires plugin: **image_screenshot** (subfolder)  
+Requires PhantomJS (see below for installation instructions)
+
+Get and post a screenshot of a user provided URL or the default URL of the hangout. 
+
+### PhantomJS Installation  
+
+**Install dependencies**  
+On Debian-based distro (tested on Ubuntu 14.04), run:  
+```
+sudo apt-get install build-essential g++ flex bison gperf ruby perl \
+  libsqlite3-dev libfontconfig1-dev libicu-dev libfreetype6 libssl-dev \
+  libpng-dev libjpeg-dev
+```  
+On Fedora-based distro (tested on CentOS 6), run:
+```
+sudo yum -y install gcc gcc-c++ make flex bison gperf ruby \  
+  openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel \  
+  libpng-devel libjpeg-devel
+```  
+**Install PhantomJS from source**
+```
+git clone git://github.com/ariya/phantomjs.git
+cd phantomjs
+git checkout 2.0
+./build.sh
+```
+
+###Admin Commands
+`/bot seturl [url]`  
+Sets the default screenshot URL of a particular hangout.  
+`/bot clearurl`  
+Clears the default screenshot URL of a particular hangout.  
