@@ -16,6 +16,9 @@
 * **example_memory**: example plugin that demonstrates bot user and conversation memory
 * **example_printrenames**: example plugin that watches conversation renames
 * **example_watchmembers**: example plugin that watches users joining and leaving
+* [**image_linker_reddit**](https://github.com/nylonee/hangupsbot/wiki/Image-Linker:-Reddit-Plugin):
+  detects keywords and displays meme-related images (based on [Reddit Image Linker Bot]
+    (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
 * **image_links**: detects user-posted image links and attaches the image 
   (works with [imgur](https://imgur.com) links too!) 
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
