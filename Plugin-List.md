@@ -22,7 +22,9 @@
   detects keywords and displays meme-related images (based on [Reddit Image Linker Bot]
     (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
 * **image_links**: detects user-posted image links and attaches the image 
-  (works with [imgur](https://imgur.com) links too!) 
+  (works with [imgur](https://imgur.com) links too!)
+* [**image_memegenerator**](https://github.com/nylonee/hangupsbot/wiki/Image-Linker:-Meme-Generator-Plugin): 
+  searches and returns related meme from http://memegenerator.net/
 * [**image_screenshot**](https://github.com/nylonee/hangupsbot/wiki/Image-Screenshot-Plugin): 
   take screenshots of urls (with the [phantomjs](http://phantomjs.org/) headless web-browser)
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
