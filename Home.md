@@ -1,5 +1,5 @@
 What this wiki is for:
-* [Plugin Documentation]
+* [Plugin List]
   (https://github.com/nylonee/hangupsbot/wiki/Plugin-List)
 * [Developer Documentation]
   (https://github.com/nylonee/hangupsbot/wiki/Authoring-Bot-Extensions)
