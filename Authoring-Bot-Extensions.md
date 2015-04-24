@@ -26,9 +26,9 @@ As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
     * [sinks introduction for developers]
       (https://github.com/nylonee/hangupsbot/wiki/Sinks)
     * [guide to configuring gitlab push listener]
-      (https://github.com/nylonee/hangupsbot/wiki/Sinks#gitlab-users-web-hook-sinkreceiver)
+      (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver)
     * [guide to configuring google apps script listener]
-      (https://github.com/nylonee/hangupsbot/wiki/Sinks#google-script-users-webhook-sink)
+      (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
     * source code: [receive and post push events into a hangout from github webhook]
       (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
     * source code: [interbot-messaging (receive replies from Hubot)]
