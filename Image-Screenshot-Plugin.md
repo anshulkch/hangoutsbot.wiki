@@ -13,6 +13,8 @@ Get and post a screenshot of a user-provided URL or the default URL of the hango
 `/bot clearurl`  
 * Clears the default screenshot URL of a particular hangout.
 
+# User Command
+
 `/bot screenshot [<url>]`
 * Provide an arbitrary `<url>` to take a screenshot
 * If no `<url>` is supplied, use the default screenshot URL (or reply with an error if no URL is set)
