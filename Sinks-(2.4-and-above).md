@@ -17,8 +17,10 @@ from sinks import BaseBotRequestHandler
 class SimpleMessagePoster(BaseBotRequestHandler):
     # replace the classname with any valid name of your own choosing
     # add class method overrides here
-    # for more information on BaseBotRequestHandler, see: __WIKILINK__
 ```
+
+For more information about overridable methods, please see documentation on [`BaseBotRequestHandler`]
+  (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.4-and-above)#overridable-methods-in-basebotrequesthandler)
 
 # Configuring Sinks
 
@@ -34,8 +36,12 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
     },
     { ...other sinks... }
 ```
-* `certfile` must be provided - see step 1 of __WIKILINK__ for instructions to generate a self-signed
-  SSL certificate
+* The path to a valid `.pem` file for SSL/TLS must be provided in `certfile`. **This is mandatory** 
+  as the sink will refuse to start without SSL/TLS. 
+  A self-signed certificate will do:
+  ```
+  openssl req -new -x509 -keyout server.pem -out server.pem -days 365 -nodes
+  ```
 * `module` should match your sink package and class name
 * `name` should be the IP address of your server - `127.0.0.1` will suffice if you only intend to connect
   to the sink from the **same server**
@@ -47,7 +53,7 @@ As of 2.4, all exceptions are logged into the bot log.
 
 # Reference Documentation
 
-## Overridable Methods in `BaseBotRequestHandler`
+## `BaseBotRequestHandler`
 
 `BaseBotRequestHandler.do_POST()`
 
