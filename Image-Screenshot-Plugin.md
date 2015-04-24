@@ -7,7 +7,7 @@ Get and post a screenshot of a user-provided URL or the default URL of the hango
 
 # Admin Commands
 
-`/bot seturl [url]`  
+`/bot seturl <url>`
 * Sets the default screenshot URL of a particular hangout.  
 
 `/bot clearurl`  
