@@ -20,7 +20,7 @@ class SimpleMessagePoster(BaseBotRequestHandler):
 ```
 
 For more information about overridable methods, please see documentation on [`BaseBotRequestHandler`]
-  (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.4-and-above)#overridable-methods-in-basebotrequesthandler)
+  (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.4-and-above)#basebotrequesthandler).
 
 # Configuring Sinks
 
