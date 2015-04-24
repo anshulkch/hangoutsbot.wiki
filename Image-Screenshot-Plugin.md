@@ -21,7 +21,7 @@ Get and post a screenshot of a user-provided URL or the default URL of the hango
 
 # PhantomJS Installation  
 
-** Install dependencies **  
+**Install dependencies**  
 
 On Debian-based distro (tested on Ubuntu 14.04), run:  
 ```
@@ -37,7 +37,7 @@ sudo yum -y install gcc gcc-c++ make flex bison gperf ruby \
   libpng-devel libjpeg-devel
 ```  
 
-** Install PhantomJS from source **
+**Install PhantomJS from source**
 
 ```
 git clone git://github.com/ariya/phantomjs.git
