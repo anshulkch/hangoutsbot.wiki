@@ -8,7 +8,7 @@
 * [**chance**](https://github.com/nylonee/hangupsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/nylonee/hangupsbot/wiki/Cleverbot-Plugin):
-  implements (unofficially) (Cleverbot)[http://www.cleverbot.com/] replies to user messages
+  implements (unofficially) [Cleverbot](http://www.cleverbot.com/) replies to user messages
 * [**default**](https://github.com/nylonee/hangupsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
 * [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
