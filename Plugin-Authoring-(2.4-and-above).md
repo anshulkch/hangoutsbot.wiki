@@ -103,9 +103,9 @@ This pattern is derived from the way commands and handlers are implemented in th
 
 Note: Although possible, it is not recommended to mix the two plugin patterns together in a single plugin.
 
-### Decorator for `/bot` Commands 
-
 ```
+from commands import command
+
 @command.register(admin=True)
 @command.register(admin=False)
 @command.register
@@ -124,6 +124,9 @@ Identical in functionality to `plugins.register_user_command` and `plugins.regis
 ### Decorator for Handlers
 
 ```
+import hangups
+from handlers import handler
+
 @handler.register(priority=5, event=hangups.ChatMessageEvent)
 ```
 e.g.
