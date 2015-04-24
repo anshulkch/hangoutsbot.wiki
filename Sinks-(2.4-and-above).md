@@ -50,9 +50,12 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
   to the sink from the **same server**
 * `port` should be unused
 
-# Debugging Sinks
+# Testing & Debugging Sinks
 
 As of 2.4, all exceptions are logged into the bot log.
+
+There is also a set of [simple sink tests](https://github.com/nylonee/hangupsbot/tree/staging/hangupsbot/tests)
+  that can be adapted to test your own custom sinks.
 
 # Reference Documentation
 
