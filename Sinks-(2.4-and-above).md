@@ -42,6 +42,9 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
   ```
   openssl req -new -x509 -keyout server.pem -out server.pem -days 365 -nodes
   ```
+  For compatibility reasons, if you intend to connect to your bot sink via IP address, ensure the CN 
+  (Common Name) of your certificate (when queried) is the same as your actual IP address.
+
 * `module` should match your sink package and class name
 * `name` should be the IP address of your server - `127.0.0.1` will suffice if you only intend to connect
   to the sink from the **same server**
