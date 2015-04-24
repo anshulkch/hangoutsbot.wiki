@@ -1,0 +1,89 @@
+Sinks allow the bot to receive external events in the form of JSON-based web requests.
+
+In 2.4 sinks are based on the framework-provided [`BaseBotRequestHandler`]
+  (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py).
+
+This base class provides all the necessary functionality requires to create a simple sink. In fact,
+  a new sink can easily be created just by [sub-classing the sink with no changes]
+   (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
+
+# Writing a New Sink
+
+1. Create a new sub-folder in the `hangupsbot/sinks/` folder
+2. Create an `__init__.py` file inside the sub-folder with the following base pattern:
+```
+from sinks import BaseBotRequestHandler
+
+class SimpleMessagePoster(BaseBotRequestHandler):
+    # replace the classname with any valid name of your own choosing
+    # add class method overrides here
+    # for more information on BaseBotRequestHandler, see: __WIKILINK__
+```
+
+# Configuring Sinks
+
+In `config.json`, you can add the new sink to the `jsonrpc` key:
+```
+"jsonrpc":
+    { ...other sinks... },
+    {
+      "certfile": "/root/server.pem",
+      "module": "sinks.generic.SimpleMessagePoster",
+      "name": "127.0.0.1",
+      "port": 9002
+    },
+    { ...other sinks... }
+```
+* `certfile` must be provided - see step 1 of __WIKILINK__ for instructions to generate a self-signed
+  SSL certificate
+* `module` should match your sink package and class name
+* `name` should be the IP address of your server - `127.0.0.1` will suffice if you only intend to connect
+  to the sink from the **same server**
+* `port` should be unused
+
+# Debugging Sinks
+
+As of 2.4, all exceptions are logged into the bot log.
+
+# Reference Documentation
+
+## Overridable Methods in `BaseBotRequestHandler`
+
+`BaseBotRequestHandler.do_POST()`
+
+* processes incoming POST request
+* pseudo-code:
+  * breaks request into:
+    * `path` - the URL component following the domain name
+    * `query_string` - the URL component following the path
+    * `content` - string payload in the body of the request (expected to be JSON)
+  * calls `BaseBotRequestHandler.send_data`
+
+`BaseBotRequestHandler.send_data(path, query_string, content)`
+
+* when developing new sinks, this is the most likely method that will be overridden
+  * decorate with `@asyncio.coroutine`
+* pseudo-code:
+  * receives `path`, `query_string` and `content`
+    * `path` is split by "/" and the first element of the resulting list is assumed to be a target
+      `conversation_id` (to send a message)
+    * `query_string` is ignored
+    * `content` is assumed to be valid JSON and parsed into `dict payload`:
+      * `payload["echo"]` will be the html-formatted message to send
+      * `payload["image"]` can consist of two subkeys:
+        * `payload["image"]["base64encoded"]` is a base64-encoded string of an image to send, it is decoded
+          into a `io.BytesIO` object `image_data`
+        * `payload["image"]["filename"]` is the filename of the image and assigned to `image_filename`
+  * calls `send_data(conversation_id, html, image_data=None, image_filename=None)`
+
+`BaseBotRequestHandler.send_data(conversation_id, html, image_data=None, image_filename=None)`
+
+* sends a message containing html-formatted text and/or an image to a conversation
+* if overridden, decorate with `@asyncio.coroutine`
+* pseudo-code:
+  * if `image_data` is provided, the image will be automatically uploaded for use by the bot
+    * `image_filename` is optional but recommended - since the extension determines the type of image
+      uploaded
+  * `html` is parsed by the available parser in the bot - as of 2.4 the parser supports 
+    simplified Markdown and HTML
+  * sends the message to the appropriate conversation
