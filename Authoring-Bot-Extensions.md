@@ -33,7 +33,12 @@ The bot supports three kinds of "extensions": plugins, sinks and hooks (deprecat
       (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
     * source code: [interbot-messaging (receive replies from Hubot)]
       (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
-      (advanced)    
+      (advanced)
+
+# Obsolete/Deprecated
+
+These items are preserved for record-keeping purposes.
+
 * [**hooks**](https://github.com/nylonee/hangupsbot/wiki/Hooks) provide low-level 
   access to bot events such as when a chat is received, renamed, etc.
   * hooks are **DEPRECATED** - **recommend using plugins** instead as plugins are more flexible
