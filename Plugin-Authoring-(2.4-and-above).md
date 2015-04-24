@@ -112,6 +112,8 @@ from commands import command
 ```
 e.g.
 ```
+from commands import command
+
 @command.register(admin=False)
 function helloworld(bot, event, *args):
     print("hello world!")
@@ -131,6 +133,9 @@ from handlers import handler
 ```
 e.g.
 ```
+import hangups
+from handlers import handler
+
 @handler.register(priority=5, event=hangups.ChatMessageEvent)
 def _got_a_message(bot, event):
     print("something happened")
