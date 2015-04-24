@@ -29,12 +29,17 @@ The function `_initialise()` (or its alternate spelling `_initialize`) is called
 #### Registering `/bot` Commands
 
 ```
+import plugins
+
 plugins.register_user_command(list[str])
 plugins.register_admin_command(list[str])
 ```
 e.g.
 ```
-plugins.register_user_command(["helloworld", "goodbyeworld"])
+import plugins
+
+def _initialise(bot):
+    plugins.register_user_command(["helloworld", "goodbyeworld"])
 
 def helloworld(bot, event, *args):
     print("hello world!")
@@ -45,17 +50,21 @@ def goodbyeworld(bot, event, *args):
 
 Command prototype: `custom_command(bot, event, *args)` - as shown above
 
-Register user and admin commands - a command registered with both functions will always default to an 
-  admin-only command.
+A command registered with both functions will always default to an admin-only command.
 
 #### Registering Handlers
 
 ```
+import plugins
+
 plugins.register_handler(function, type="message", priority=50)
 ```
 e.g.
 ```
-plugins.register_handler(_got_a_message, type="message", priority=50)
+import plugins
+
+def _initialise(bot):
+    plugins.register_handler(_got_a_message, type="message", priority=50)
 
 def _got_a_message(bot, event, command):
     print("something happened")
@@ -87,6 +96,11 @@ Handler `priority` determines the evaluation sequence of each handler per event.
 
 ```
 bot.register_shared("<id>", object, forgiving=False)
+```
+e.g.
+```
+def _initialise(bot):
+    bot.register_shared("<id>", object)
 ```
 
 Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exist
