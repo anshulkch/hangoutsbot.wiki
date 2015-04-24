@@ -1,6 +1,7 @@
 Requires plugin: **image_screenshot** (subfolder)
 
-Requires: **PhantomJS** ([installation instructions]())
+Requires: **PhantomJS** (installation instructions [below]
+  (https://github.com/nylonee/hangupsbot/wiki/Image-Screenshot-Plugin#phantomjs-installation))
 
 Get and post a screenshot of a user-provided URL or the default URL of the hangout. 
 
