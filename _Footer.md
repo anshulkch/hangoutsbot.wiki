@@ -3,7 +3,7 @@
 **Developer Reference:** [
 [Intro](https://github.com/nylonee/hangupsbot/wiki/Authoring-Bot-Extensions)
 |
-[Plugins](https://github.com/nylonee/hangupsbot/wiki/Plugins)
+[Plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring)
 |
 [Sinks](https://github.com/nylonee/hangupsbot/wiki/Sinks)
 |
