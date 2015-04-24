@@ -22,7 +22,7 @@
 * **image_links**: detects user-posted image links and attaches the image 
   (works with [imgur](https://imgur.com) links too!) 
 * [**image_screenshot**](https://github.com/nylonee/hangupsbot/wiki/Image-Screenshot-Plugin): 
-  take screenshots of urls (with the phantomjs headless web-browser)
+  take screenshots of urls (with the [phantomjs](http://phantomjs.org/) headless web-browser)
 * [**lookup**](https://github.com/nylonee/hangupsbot/wiki/Lookup-Plugin):
   search a linked google spreadsheet and return the row
 * [**lottery**](https://github.com/nylonee/hangupsbot/wiki/Lottery-Plugin):
