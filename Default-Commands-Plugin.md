@@ -47,6 +47,10 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 * Bot lists all participating conversations with additional details.
 * Legend: `c` = commands enabled; `f` = forwarding enabled; `a` = auto-replies.
 
+`hangout <string fragment>`
+* Bot lists conversations matching `fragment`
+* List contains conversation names and ids
+
 `rename <string title>`
 * Bot renames the current conversation.
 * Spaces in the title are allowed.
