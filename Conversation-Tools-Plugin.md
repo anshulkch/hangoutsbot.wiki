@@ -49,7 +49,7 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
   conversation <chat id>
   [without <user id> [<user id>]*]
   [add <user id> [<user id>]*]
-  [AUTHORISATION KEY]
+  [AUTHORIZATION KEY]
 ```
 
 * Creates a new group conversation based on the list of users from the specified chat
@@ -60,7 +60,7 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 * Outputs text ("group obsoleted") to the "source" conversation
 * **IMPORTANT:** The disruptive nature of this command requires additional confirmation from the 
   initiating user:
-  1. When first called, the bot will message a one-use AUTHORISATION KEY to the initiating user's
+  1. When first called, the bot will message a one-use AUTHORIZATION KEY to the initiating user's
      1-on-1 chat with further instructions
-  2. The same command must be repeated with the AUTHORISATION KEY appended to the command to
+  2. The same command must be repeated with the AUTHORIZATION KEY appended to the command to
      execute the actual refresh
