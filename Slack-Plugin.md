@@ -4,6 +4,7 @@ Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)**
 
 # Setting up the Sink and Webhook
 * [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink) and when signing, be sure to put **your internet-accessible server name or ip addresss (whichever is applicable) as the CN (Common Name)** otherwise Slack will refuse to connect to the sink.
+* Install pyslack via ```pip3 install git+git://github.com/loisaidasam/pyslack.git```
 * Set up your config.json as follows:
 ```
   "slack": [
