@@ -12,7 +12,7 @@
 * [**convtools**]
     (https://github.com/nylonee/hangupsbot/wiki/Conversation-Tools-Plugin): 
   add users and create conversations
-* [**convtools_invitations**]: Invite users to chats
+* **convtools_invitations**: Invite users to chats
 * [**default**](https://github.com/nylonee/hangupsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
 * [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
