@@ -9,6 +9,9 @@
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/nylonee/hangupsbot/wiki/Cleverbot-Plugin):
   implements (unofficially) [Cleverbot](http://www.cleverbot.com/) replies to user messages
+* [**convtools**]
+    (https://github.com/nylonee/hangupsbot/wiki/Conversation-Tools-Plugin): 
+  add users and create conversations
 * [**default**](https://github.com/nylonee/hangupsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
 * [**dnd**](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin): 
@@ -54,9 +57,6 @@
   * [**syncrooms_autotranslate**]
       (https://github.com/nylonee/hangupsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
-* [**testing_convtools**]
-    (https://github.com/nylonee/hangupsbot/wiki/Conversation-Tools-Plugin): 
-  add users and create conversations (WIP, subject to change)
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
 * **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
