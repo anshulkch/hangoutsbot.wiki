@@ -56,7 +56,9 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
   * Specify a list of new user ids to include with `add`
 * Outputs text ("group refreshed") to the resulting new conversation - this is required to raise
   the chat window on clients
-* Outputs text ("group obsoleted") to the "source" conversation
+* Outputs text ("group obsoleted") to the "source" conversation - 
+  there is a minor bug with this presently that issues the message to the conversation where the command 
+  is run (which is usually the private 1-on-1 conversation)
 * **IMPORTANT:** The disruptive nature of this command requires additional confirmation from the 
   initiating user:
   1. When first called, the bot will message a one-use AUTHORIZATION KEY to the initiating user's
