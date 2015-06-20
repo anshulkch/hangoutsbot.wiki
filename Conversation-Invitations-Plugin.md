@@ -12,9 +12,16 @@ Requires plugin: **convtools_invitations**
 
 ```
 /bot invite
-  <wildcard:1-149> OR <user_id's (space separated)> // can create wildcard invites
-  to <conv_id> // bot must be member, must be group chat
-  from <conv_id> // bot must be member, must be group chat. If specified, only invite members in this chat
+  <wildcard:1-149> // can create wildcard invites
+  to <conv_id> // bot must be member, must be group chat. If not specified, creates new conversation
+  from <conv_id> // bot must be member, must be group chat. If not specified, default is the current chat
+  users <user_ids> // If not specified, invites all users from 'from' chat
+```
+
+## Handling Invites
+```
+/bot invite list // lists all pending invites
+/bot invite purge // purges all pending invites
 ```
 
 ### Examples
