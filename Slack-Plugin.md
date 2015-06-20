@@ -1,10 +1,18 @@
-Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)** (install directly from repo)
+## Native Slack plugin
+
+### Installation
+
+#### Requirements: 
+* plugins/slack.py
+* [pyslack](https://github.com/loisaidasam/pyslack.git)
+* [emoji](https://github.com/carpedm20/emoji)
 
 **Note: This will only work for public Slack channels. Private groups and PM's will not work with this plugin**
 
-# Setting up the Sink and Webhook
+#### Setting up the Sink and Webhook
 * [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink) and when signing, be sure to put **your internet-accessible server name or ip addresss (whichever is applicable) as the CN (Common Name)** otherwise Slack will refuse to connect to the sink.
 * Install pyslack via ```pip3 install git+git://github.com/loisaidasam/pyslack.git```
+* Install python emojis via ```pip3 install git+https://github.com/carpedm20/emoji```
 * Set up your config.json as follows:
 ```
   "slack": [
@@ -29,3 +37,7 @@ Requires: **slack.py** and **[pyslack](https://github.com/loisaidasam/pyslack)**
 `https://{SERVER_NAME}:{PORT}/{CONV_ID}` where conv_id is the conversation that you want to forward messages to (if you're using a Syncout, just put any conv_id that's in the Syncout).
 
 * Make sure that everything works!
+
+## Other Slack plugins
+At the time of writing, there are some other notable slack plugins that are not yet officially supported, however are worth mentioning
+* SlackRTM implementation at [errror/hangupsbot](https://github.com/errror/hangupsbot)
