@@ -2,6 +2,8 @@
   suppression. **WARNING: enabling this blocks all bot messages!**
 * **_legacy_forwarding**:
   xmikos original forwarding code, now as a plugin
+* [**api**](https://github.com/nylonee/hangupsbot/wiki/API-Plugin):
+  API to allow external services to run commands on the bot.
 * **autoreply**:
   xmikos original auto-reply code, now as a plugin
 * **botaliases**: Allows for the bot to take in customized aliases (beyond `/bot`)
