@@ -4,8 +4,14 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
 # User Commands
 
-`echo <string anything>`
+`echo [conv_id] <string anything>`
 * Bot replies with `<string anything>` as the message.
+* If [conv_id] is supplied, bot will attempt to send the message to that conversation.
+* Spaces are allowed.
+
+`echoparsed [conv_id] <string anything>`
+* Bot replies with `<string anything>` as the message in a parsed format.
+* If [conv_id] is supplied, bot will attempt to send the message to that conversation.
 * Spaces are allowed.
 
 `whoami`
