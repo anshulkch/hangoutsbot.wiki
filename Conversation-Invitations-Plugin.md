@@ -1,6 +1,12 @@
 Requires plugin: **convtools_invitations**
 
-# Admin Commands
+# Admins
+
+## Config options (Version 2.4.2 and above)
+* Disable automatic re-invites for users leaving chats
+```
+'disable_invites_on_exit': true
+```
 
 ## Issuing Invites
 
