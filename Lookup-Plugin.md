@@ -2,11 +2,12 @@ Requires plugin: **lookup**
 
 **NOTE: If you do not [publish your Sheet](https://support.google.com/docs/answer/37579?hl=en), you will only be able to access the first 100 rows of your Sheet**
 
-`/bot lookup <keyword>`
+`/bot lookup [<MAX] <keyword>`
 * Used in conjunction with a **published** Google Spreadsheet
 * Need to enable in config: `spreadsheet_enabled` and `spreadsheet_url`
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
+* if <MAX is specified, the lookup will return rows up to the MAX integer specified. (Default = 5)
 
 # Working Example
 
