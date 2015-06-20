@@ -1,0 +1,85 @@
+## API plugin
+Provides a method for external services to execute commands on the bot using both GET and POST requests.
+
+#### Requirements: 
+* plugins/api.py
+
+#### Setting up the API
+* [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink)
+* Set up your config.json as follows:
+```
+  "api_key": "YOUR_API_KEY"
+  "api": [
+    {
+    "certfile": "YOUR_CERT_FILE",
+    "name": "YOUR_SERVER_NAME",
+    "port": LISTENING_PORT
+    }
+  ]
+```
+
+**Note:** You will need to append the bot's user_id to the admin list if you want to be able to run admin commands externally
+
+### Example GET and POST general requests
+
+#### Using POST:
+Ensure that you have "Content-length" in your header
+Params (in JSON) and:
+```
+{
+    "key": "api_key",
+    "sendto": "user_id or chat_id to send the message to",
+    "content": "content of message"
+}
+```
+##### Example content:
+```
+"<b>Hello</b> World!"
+"/bot ping"
+```
+
+#### Using GET:
+Path: `https://[NAMEOFSERVER]:[NAMEOFPORT]/[APIKEY]/[SENDTO]/[CONTENT]`
+
+##### Example content (URL encoded):
+```
+"%3Cb%3EHello%3C%2Fb%3E%20World%21"
+"%2Fbot%20ping"
+```
+
+### EXAMPLE COMMANDS:
+#### Add user to a chat (requires convtools.py)
+
+##### GET:
+`https://[ADDRESS]/[APIKEY]/[YOURGID]/%2Fbot%20addusers%20[GID]%20into%20[CID]`
+
+##### POST:
+```
+'key': 'APIKEY'
+'sendto': 'YOURGID'
+'content': '/bot addusers [GID] into [CID]'
+```
+
+#### Create a conversation between several users (requires convtools.py)
+
+##### GET:
+`https://[ADDRESS]/[APIKEY]/[YOURGID]/%2Fbot%20createconversation%20[GID1]%20[GID2]%20[GID3]`
+
+##### POST:
+```
+'key': 'APIKEY'
+'sendto': 'YOURGID'
+'content': '/bot createconversation [GID1] [GID2] [GID3]'
+```
+
+#### Create a syncout between two or more chats (requires syncrooms_config.py)
+
+##### GET:
+`https://[ADDRESS]/[APIKEY]/[YOURGID]/%2Fbot%20attachsyncout%20[CID1]%20[CID2]%20[CID3]`
+
+##### POST:
+```
+'key': 'APIKEY'
+'sendto': 'YOURGID'
+'content': '/bot attachsyncout [CID1] [CID2] [CID3]'
+```
