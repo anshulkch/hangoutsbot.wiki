@@ -4,8 +4,8 @@
   xmikos original forwarding code, now as a plugin
 * [**api**](https://github.com/nylonee/hangupsbot/wiki/API-Plugin):
   API to allow external services to run commands on the bot.
-* **autoreply**:
-  xmikos original auto-reply code, now as a plugin
+* [**autoreply**](https://github.com/nylonee/hangupsbot/wiki/Autoreply-Plugin):
+  bot will automatically reply to some keyword it sees in chats
 * **botaliases**: Allows for the bot to take in customized aliases (beyond `/bot`)
 * [**chance**](https://github.com/nylonee/hangupsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
