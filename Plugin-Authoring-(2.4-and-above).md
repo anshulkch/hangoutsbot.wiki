@@ -110,6 +110,8 @@ To call/retrieve the shared object, use `bot.call_shared("<id>")`. This will rai
   if `<id>` does not exist. As a plugin developer, the possibility that the shared function does 
   not exist **must be handled**.
 
+`call_shared` accepts extra parameters after the first that will passed over into the shared object.
+
 ## Developer Guide: Modern-Alternate Pattern
 
 This pattern is derived from the way commands and handlers are implemented in the [original hangupsbot]
