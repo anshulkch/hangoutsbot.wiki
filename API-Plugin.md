@@ -20,7 +20,33 @@ Provides a method for external services to execute commands on the bot using bot
 
 **Note:** You will need to append the bot's user_id to the admin list if you want to be able to run admin commands externally
 
-### Example GET and POST general requests
+### hangupsbot/tests/api-send.py
+
+A small Python 3 script has been provided to get you started.
+```
+usage: api-send.py [-h] url target apikey content
+
+positional arguments:
+  url         url to send the data
+  target      target conversation id
+  apikey      api key from config.apikey
+  content     content to send, quote if it contains spaces
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+#### Example Usage
+
+Send "echo hello world" to CONV_ID (plugin will automatically attach `/<botalias>` to the command):
+```
+python3 api-send.py https://<YOUR_SERVER_NAME>:<LISTENING_PORT> <YOUR_API_KEY> <CONV_ID> "echo hello world"
+```
+
+### (OLD) Example GET and POST general requests
+
+**SECURITY WARNING**: DO NOT USE GET IN PRODUCTION ENVIRONMENTS, AS THE URL MAY BE LOGGED BY THE 
+  WEB-SERVER/PROXY. USE POST METHOD INSTEAD.
 
 #### Using POST:
 Ensure that you have "Content-length" in your header
