@@ -1,10 +1,13 @@
 ## API plugin
 Provides a method for external services to execute commands on the bot using both GET and POST requests.
 
+*Security note: GET requests are insecure, please use POST instead.*
+
 #### Requirements: 
 * plugins/api.py
+* plugins/reprocessor.py
 
-#### Setting up the API
+#### Setup
 * [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink)
 * Set up your config.json as follows:
 ```
@@ -45,7 +48,7 @@ python3 api-send.py https://<YOUR_SERVER_NAME>:<LISTENING_PORT> <YOUR_API_KEY> <
 
 ### (OLD) Example GET and POST general requests
 
-**SECURITY WARNING**: DO NOT USE GET IN PRODUCTION ENVIRONMENTS, AS THE URL MAY BE LOGGED BY THE 
+**SECURITY WARNING**: DO NOT USE GET IN PRODUCTION ENVIRONMENTS - THE URL MAY BE LOGGED BY THE 
   WEB-SERVER/PROXY. USE POST METHOD INSTEAD.
 
 #### Using POST:
