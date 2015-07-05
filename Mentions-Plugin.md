@@ -81,3 +81,7 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 * default: `[]`
 * allow listed chat_ids to use @all in mentions regardless of
   global/per-conversation `mentionall` setting
+
+`mentionminlength`
+* default : unset (2)
+* sets the minimum length to trigger a mention
