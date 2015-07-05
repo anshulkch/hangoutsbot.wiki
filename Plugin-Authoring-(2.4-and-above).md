@@ -96,17 +96,18 @@ Handler `priority` determines the evaluation sequence of each handler per event.
 
 ```
 bot.register_shared("<id>", object, forgiving=False)
+bot.call_shared("<id>", object)
 ```
 e.g.
 ```
 def _initialise(bot):
-    bot.register_shared("<id>", object)
+    bot.register_shared("plugin.function", object)
 
 def function(bot, event, *args):
-    bot.call_shared("<id>", object)
+    bot.call_shared("plugin.function", object)
 ```
 
-Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exist
+Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exists
   and `forgiving=False` (default), the bot will raise a `RuntimeError` exception during registration.
 
 To call/retrieve the shared object, use `bot.call_shared("<id>")`. This will raise a `KeyError` exception 
