@@ -101,6 +101,9 @@ e.g.
 ```
 def _initialise(bot):
     bot.register_shared("<id>", object)
+
+def function(bot, event, *args):
+    bot.call_shared("<id>", object)
 ```
 
 Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exist
