@@ -54,6 +54,15 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
   inside the current conversation when attempting to alert users. This
   can be used to check for any @mention errors with specific users.
 
+`bemorespecific`
+* Toggles the "be more specific" guide message if the user inadvertently 
+  matches multiple users with their mentions.
+* Default is always ON.
+* No visible indication will be provided to the user if a mentions fails 
+  due to multiple users if this is toggled OFF.
+* The state of this toggle can be temporarily overridden with 
+  `/bot mention <name fragment> test` 
+
 # Admins: Configuration
 
 `mentionquidproquo`
