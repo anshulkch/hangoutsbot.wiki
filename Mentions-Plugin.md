@@ -83,5 +83,5 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
   global/per-conversation `mentionall` setting
 
 `mentionminlength`
-* default : unset (2)
+* default : unset (2 chars)
 * sets the minimum length to trigger a mention
