@@ -71,10 +71,9 @@ There is also a set of [simple sink tests](https://github.com/nylonee/hangupsbot
     * `content` - string payload in the body of the request (expected to be JSON)
   * calls `BaseBotRequestHandler.send_data`
 
-`BaseBotRequestHandler.send_data(path, query_string, content)`
+`BaseBotRequestHandler.process_request(path, query_string, content)`
 
-* when developing new sinks, this is the most likely method that will be overridden
-  * decorate with `@asyncio.coroutine`
+* if overridden, decorate with `@asyncio.coroutine`
 * pseudo-code:
   * receives `path`, `query_string` and `content`
     * `path` is split by "/" and the first element of the resulting list is assumed to be a target
