@@ -103,15 +103,15 @@ e.g.
 **PLUGIN A**
 ```
 def _initialise(bot):
-    bot.register_shared("plugin_a._send_alert", object)
+    bot.register_shared("plugin_a._send_alert", _send_alert)
 
-def _send_alert(bot, object)
+def _send_alert(bot)
     print("ALERT")
 ```
 **PLUGIN B**
 ```
 def function(bot, event, *args):
-    bot.call_shared("plugin_a._send_alert", object)
+    bot.call_shared("plugin_a._send_alert")
 ```
 
 Registers an object (usually a shared function) for usage by other plugins. It does not matter what the
