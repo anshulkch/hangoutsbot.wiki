@@ -101,7 +101,7 @@ bot.call_shared("<id>", object, <optional parameter list>)
 ```
 e.g.
 
-**Plugin A: Registers callable**
+**Plugin A: Register callable**
 ```
 def _initialise(bot):
     bot.register_shared("plugin_a._send_alert", _send_alert)
@@ -109,6 +109,7 @@ def _initialise(bot):
 def _send_alert(bot, alert_text)
     print(alert_text)
 ```
+
 **Plugin B: Call shared function**
 ```
 def function(bot, event, *args):
