@@ -99,12 +99,18 @@ bot.register_shared("<id>", object, forgiving=False)
 bot.call_shared("<id>", object)
 ```
 e.g.
+**PLUGIN A**
 ```
 def _initialise(bot):
-    bot.register_shared("plugin.function", object)
+    bot.register_shared("plugin_a._send_alert", object)
 
+def _send_alert(bot, object)
+    print("ALERT")
+```
+**PLUGIN B**
+```
 def function(bot, event, *args):
-    bot.call_shared("plugin.function", object)
+    bot.call_shared("plugin_a._send_alert", object)
 ```
 
 Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exists
