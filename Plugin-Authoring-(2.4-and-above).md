@@ -99,6 +99,7 @@ bot.register_shared("<id>", object, forgiving=False)
 bot.call_shared("<id>", object)
 ```
 e.g.
+
 **PLUGIN A**
 ```
 def _initialise(bot):
