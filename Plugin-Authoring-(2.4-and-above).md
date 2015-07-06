@@ -97,21 +97,22 @@ Handler `priority` determines the evaluation sequence of each handler per event.
 ```
 bot.register_shared("<id>", object, forgiving=False)
 bot.call_shared("<id>", object)
+bot.call_shared("<id>", object, <optional parameter list>)
 ```
 e.g.
 
-**PLUGIN A**
+**Plugin A: Registers callable**
 ```
 def _initialise(bot):
     bot.register_shared("plugin_a._send_alert", _send_alert)
 
-def _send_alert(bot)
-    print("ALERT")
+def _send_alert(bot, alert_text)
+    print(alert_text)
 ```
-**PLUGIN B**
+**Plugin B: Call shared function**
 ```
 def function(bot, event, *args):
-    bot.call_shared("plugin_a._send_alert")
+    bot.call_shared("plugin_a._send_alert", bot, "Hello World")
 ```
 
 Registers an object (usually a shared function) for usage by other plugins. It does not matter what the
