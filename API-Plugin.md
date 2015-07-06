@@ -11,7 +11,7 @@ Provides a method for external services to execute commands on the bot using bot
 * [Create a self-signed certificate](https://github.com/nylonee/hangupsbot/wiki/Sinks#configuring-and-starting-the-sink)
 * Set up your config.json as follows:
 ```
-  "api_key": "YOUR_API_KEY"
+  "api_key": "YOUR_API_KEY",
   "api": [
     {
     "certfile": "YOUR_CERT_FILE",
