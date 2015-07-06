@@ -114,8 +114,9 @@ def function(bot, event, *args):
     bot.call_shared("plugin_a._send_alert", object)
 ```
 
-Registers an object (usually a shared function) for usage by other plugins. If `<id>` already exists
-  and `forgiving=False` (default), the bot will raise a `RuntimeError` exception during registration.
+Registers an object (usually a shared function) for usage by other plugins. It does not matter what the
+  name of `<id>` is. If `<id>` already exists and `forgiving=False` (default), the bot will raise a
+  `RuntimeError` exception during registration.
 
 To call/retrieve the shared object, use `bot.call_shared("<id>")`. This will raise a `KeyError` exception 
   if `<id>` does not exist. As a plugin developer, the possibility that the shared function does 
