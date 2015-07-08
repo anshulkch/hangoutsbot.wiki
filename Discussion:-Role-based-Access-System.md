@@ -28,7 +28,7 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
   * Requires modification of some plugins to standardise this behaviour
   * Structure may lead to inefficiencies when searching for [matching roles in a userlist] 
     (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/restrictedadd.py#L81), 
-    may require an alternate root memory storage or some kind of in-memory cache
+    may require dual usage of original structure and the per-user memory entry.
 * Default roles for all users set in config.json 
 
 **In current dev branch:**
