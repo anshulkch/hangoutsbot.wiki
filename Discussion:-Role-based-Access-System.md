@@ -26,7 +26,7 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
   * Would be too confusing otherwise to dev and use properly
 * Makes use of per-user memory.json to store individual roles
   * Requires modification of some plugins to standardise this behaviour
-  * Structure may lead to inefficiencies when searching for matching roles in a userlist 
+  * Structure may lead to inefficiencies when searching for [matching roles in a userlist] 
     (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/restrictedadd.py#L81), 
     may require an alternate root memory storage or some kind of in-memory cache
 * Default roles for all users set in config.json 
