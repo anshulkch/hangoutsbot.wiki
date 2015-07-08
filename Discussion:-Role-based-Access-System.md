@@ -13,25 +13,16 @@
   * `config.conv.convid.commands_user` (highest priority)
     * any other conversation still runs with Default Behaviour
 
-# Role-based Access
+# Role-based Access (still working on this section)
 
-(still working on this section)
+Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 
-## Role Definition (highest to lowest priority)
-
-1. per-conversation config | config.conv.convid.roles.role => [userid]
-2. user memory             | memory.user.userid.roles => [role]
-3. global                  | config.role.default => [role]
-
-## Roles
-
-* admin (built-in)
-* user (built-in)
-* botkeeper
-* mod
-* comm
-
-## Command Assignment
-
-* admin (built-in)
-* user (built-in)
+* Overrides all other behaviours
+* Plugins no longer determine the access level of their own commands
+* For users, roles can be defined via 
+  1. per-conversation config
+     * config.conv.convid.roles.role => [userid]
+  2. user memory
+     * memory.user.userid.roles => [role]
+  3. global
+     * config.role.default => [role]
