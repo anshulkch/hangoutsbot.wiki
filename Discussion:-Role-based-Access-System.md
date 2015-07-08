@@ -5,12 +5,13 @@
   * `config.commands_admin`
   * `config.conv.convid.commands_admin` (highest priority)
 
-# Default Behaviour ("Whitelist" Mode)
+# "Whitelist" Mode
 
 * Can be triggered on a per-conversation or global level
 * Any command can be downgraded to user-level via:
-  * `config.commands_user` - global override
+  * `config.commands_user` - globally overrides Default Behaviour
   * `config.conv.convid.commands_user` (highest priority)
+    * any other conversation still runs with Default Behaviour
 
 # Role-based Access
 
