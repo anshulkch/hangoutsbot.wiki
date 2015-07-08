@@ -15,7 +15,7 @@ What it is **NOT**:
   (https://github.com/hangoutsbot/hangoutsbot/blob/staging/README.md)
 * Issue tracking, for that we have [GitHub]
   (https://github.com/hangoutsbot/hangoutsbot/issues)
-* Localisation/translation, we have [shiny new repo for that]
+* Localisation/translation, we have a [shiny new repo for that]
   (https://github.com/hangoutsbot/hangoutsbot-locales)
 
 Repository Details
