@@ -20,8 +20,13 @@ Note: This is a work-in-progress - this section contains speculation, hearsay, a
 
 Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 
+** Expected behaviours and justifications **
+
 * Overrides all other behaviours
-* Plugins no longer determine the access level of their own commands
+  * Would be too confusing otherwise to dev and use properly
+
+**In current dev branch:**
+
 * For users, roles can be defined via 
   1. global
      * `"roles" : { "role1": [user_id], " role2": [user_id]}`
