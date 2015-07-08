@@ -108,8 +108,8 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
 ## `convid`-family
 
-WARNING: These commands allow you to act on many conversations in single command.
-  Please exercise due caution when using them,
+**WARNING: These commands allow you to act on many conversations in single command.
+  Please exercise due caution when using them!**
 
 `/bot convfilter <search term>`
 * works like bash `pgrep` for `pkill` - *use this command to test your convfilter search
