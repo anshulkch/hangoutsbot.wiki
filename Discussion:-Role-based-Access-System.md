@@ -15,8 +15,8 @@
 
 # Role-based Access (WIP)
 
-Note: This is a work-in-progress - this section may contain speculation, hearsay and 
-  arguments ;P
+Note: This is a work-in-progress - this section contains speculation, hearsay, arguments 
+  and current developments and is subject to change ;P
 
 Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 
@@ -24,6 +24,8 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 * Plugins no longer determine the access level of their own commands
 * For users, roles can be defined via 
   1. global
-     * config.role.default = `[ <role>, <role>, ... ]`
-  2. per-conversation config (highest priority)
-     * config.conv.convid.roles.role = `{ <role>: [<userid>, <userid>, ... ], ... }`
+     * config.role = `"roles" : { "role1": [user_id], " role2": [user_id]}`
+* For commands, roles can be assigned via:
+  1. global
+     * "command_role1": [cmd1, cmd2]
+     * "command_role2": [cmd1, cmd2]
