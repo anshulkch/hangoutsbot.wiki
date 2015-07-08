@@ -24,7 +24,7 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 * Plugins no longer determine the access level of their own commands
 * For users, roles can be defined via 
   1. global
-     * config.role = `"roles" : { "role1": [user_id], " role2": [user_id]}`
+     * `"roles" : { "role1": [user_id], " role2": [user_id]}`
 * For commands, roles can be assigned via:
   1. global
      * `"command_role1": [cmd1, cmd2]`
