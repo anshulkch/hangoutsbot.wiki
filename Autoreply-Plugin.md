@@ -1,6 +1,53 @@
 Requires plugin: **autoreply**
 
+# Configuration
+
+Manual configuration example for `config.json`:
+```
+  "autoreplies_enabled": true,
+  "autoreplies": [
+    [
+      [
+        "hi bot",
+        "hello bot"
+      ],
+      "hi there"
+    ],
+    [
+      [
+        "regex:ooo+h"
+      ],
+      "AH!"
+    ],
+    [
+      [
+        "\u8fb2\u66c6\u65b0\u5e74",
+        "\u519c\u5386\u65b0\u5e74"
+      ],
+      "Happy Chinese New Year!"
+    ]
+  ],
+```
+
+The above configuration activates autoreplies globally (`"autoreplies_enabled": true`) and 
+  sets up three automated responses:
+* Respond to "hi bot" and "hello bot" with "hi there"
+* Respond to "oooh" and variations of the text with more "o"s (e.g. "ooooooh") with "AH!"
+* Respond to "農曆新年" and "农历新年" with "Happy Chinese New Year!"
+
+You can also activate autoreplies on a per-conversation basis by specifying the above keys
+  inside a specific `conversations` block:
+```
+"conversations": {
+  "<convid>": {
+    "autoreplies_enabled": true,
+    "autoreplies": [ ... ]
+  }
+}
+```
+
 # Admin commands:
+
 `/bot autoreply`
 * Bot will list all autoreplies in the system
 
