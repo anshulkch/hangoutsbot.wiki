@@ -20,10 +20,16 @@ Note: This is a work-in-progress - this section contains speculation, hearsay, a
 
 Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 
-** Expected behaviours and justifications **
+**Expected behaviours**
 
 * Overrides all other behaviours
   * Would be too confusing otherwise to dev and use properly
+* Makes use of per-user memory.json to store individual roles
+  * Requires modification of some plugins to standardise this behaviour
+  * Structure may lead to inefficiencies when searching for matching roles in a userlist 
+    (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/restrictedadd.py#L81), 
+    may require an alternate root memory storage or some kind of in-memory cache
+* Default roles for all users set in config.json 
 
 **In current dev branch:**
 
