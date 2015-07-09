@@ -62,6 +62,7 @@
   * [**syncrooms_autotranslate**]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
+* **tldr**: Set a tldr for a chat using `/bot tldr <message>` (View using `/bot tldr` and clear using `/bot tldr clear`)
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
 * **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
