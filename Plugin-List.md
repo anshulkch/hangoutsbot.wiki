@@ -11,6 +11,7 @@
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Cleverbot-Plugin):
   implements (unofficially) [Cleverbot](http://www.cleverbot.com/) replies to user messages
+* [**convmem**](https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Memory-Plugin): Uses the bot memory to store relevant information on all conversations
 * [**convtools**]
     (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Tools-Plugin): 
   add users and create conversations
@@ -42,7 +43,8 @@
 * [**monitoradds**](https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin):
   warn non-admin/*mod* users who add others into group hangouts 
 * [**namelock**](https://github.com/hangoutsbot/hangoutsbot/wiki/Namelock-Plugin):
-  lock the title of any group conversation and prevent users from changing itz
+  lock the title of any group conversation and prevent users from changing it
+* [**reprocessor**](https://github.com/hangoutsbot/hangoutsbot/wiki/Reprocessor-Plugin): For developer use, gives messages 'context' that can be retrieved for post-sending instructions
 * [**restrictedadd**](https://github.com/hangoutsbot/hangoutsbot/wiki/Restricted-Add-Plugin): 
   only authorised users can add the bot into a conversation
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
