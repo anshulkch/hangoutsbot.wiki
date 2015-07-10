@@ -111,6 +111,10 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 **WARNING: These commands allow you to act on many conversations in single command.
   Please exercise due caution when using them!**
 
+Note: These commands use a POSIX-style lexer to process parameters. Each parameter 
+  can be double-quoted if it contains spaces. You can escape special characters with 
+  the backslash (`\`) as well.
+
 `/bot convfilter <search term>`
 * works like bash `pgrep` for `pkill` - *use this command to test your convfilter search
   terms before using it for other conv-commands*
