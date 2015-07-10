@@ -29,6 +29,8 @@ sudo apt-get install build-essential g++ flex bison gperf ruby perl \
   libsqlite3-dev libfontconfig1-dev libicu-dev libfreetype6 libssl-dev \
   libpng-dev libjpeg-dev
 ```  
+Or
+`sudo apt-get install phantomjs`
 
 On Fedora-based distro (tested on CentOS 6), run:
 ```
