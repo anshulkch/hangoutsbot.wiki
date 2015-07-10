@@ -125,8 +125,8 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
   * `""` - returns all conversations (no filter)
 * enclose `<search term>` with double-quotes if it contains spaces, and/or 
   special characters
-* implemented in `utils.get_all_conversations(filter=False)` - a replacement function 
-  for all instances where **convmem** or legacy `bot.list_conversations()` is required
+* implemented in `bot.conversations.get(filter=False)` - a replacement function 
+  for all instances where legacy `bot.list_conversations()` is required
 
 `/bot convecho <convfilter: search term> <text>`
 * echo back `<text>` into filterered conversation(s)
