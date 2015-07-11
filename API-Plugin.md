@@ -47,6 +47,7 @@ python3 api-send.py https://<YOUR_SERVER_NAME>:<LISTENING_PORT> <YOUR_API_KEY> <
 ```
 
 ### (OLD) Example GET and POST general requests
+#### Tasker? Scroll down to the bottom of the page
 
 **SECURITY WARNING**: DO NOT USE GET IN PRODUCTION ENVIRONMENTS - THE URL MAY BE LOGGED BY THE 
   WEB-SERVER/PROXY. USE POST METHOD INSTEAD.
@@ -112,3 +113,12 @@ Path: `https://[NAMEOFSERVER]:[NAMEOFPORT]/[APIKEY]/[SENDTO]/[CONTENT]`
 'sendto': 'YOURGID'
 'content': '/bot attachsyncout [CID1] [CID2] [CID3]'
 ```
+
+### Tasker
+1. Download the [Tasker Project ](https://gist.github.com/00svbeon/50f104a5921715582345) xml file
+2. Disable Tasker' s beginner mode in preferences->UI->Beginner Mode
+3. You'll now see a little house in the bottom left corner, long click it until a menu appears, press import
+4. locate where you saved Bot.prj.xml (Note: it must be named exactly that) and press it
+5. You'll now have a symbol "Bot" besides the small house, click it. 
+6. Click VARS in the top menu, press every variable to set them
+7. Go to tasks and try them out 
