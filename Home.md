@@ -4,7 +4,7 @@ What this wiki is for:
 * [Developer Documentation]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Authoring-Bot-Extensions)
 * [Configuration]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Config.json)
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration)
 * [User Guide]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/User-Guide)
   * `/bot help` will present this link in default installs
