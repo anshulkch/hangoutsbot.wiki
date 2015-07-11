@@ -21,6 +21,15 @@ Get and post a screenshot of a user-provided URL or the default URL of the hango
 
 # PhantomJS Installation  
 
+## Debian-based distros (e.g. Ubuntu 14.04)
+
+`sudo apt-get install phantomjs`
+
+# Building PhantomJS from Source (Advanced)
+
+Note: It is not within the scope of this project to discuss and resolve build problems with 
+  external libraries.
+
 **Install dependencies**  
 
 On Debian-based distro (tested on Ubuntu 14.04), run:  
@@ -29,8 +38,6 @@ sudo apt-get install build-essential g++ flex bison gperf ruby perl \
   libsqlite3-dev libfontconfig1-dev libicu-dev libfreetype6 libssl-dev \
   libpng-dev libjpeg-dev
 ```  
-Or
-`sudo apt-get install phantomjs`
 
 On Fedora-based distro (tested on CentOS 6), run:
 ```
