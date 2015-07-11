@@ -6,6 +6,7 @@ This page will list everything you can add to your config.json (probably stored 
 
 ### admins
 ``` "admins": [], ```
+
 Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`
 
 ### autoreplies
