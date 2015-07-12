@@ -1,6 +1,4 @@
-Requires plugin: 
-  **default**, 
-  **convmem** (until issue [#218](https://github.com/hangoutsbot/hangoutsbot/issues/218) closed)
+Requires plugin: **default**
 
 All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
