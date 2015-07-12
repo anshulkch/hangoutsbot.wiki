@@ -11,7 +11,11 @@ Manual configuration example for `config.json`:
         "hi bot",
         "hello bot"
       ],
-      "hi there"
+      [
+        "hi there",
+        "hello there",
+        "heya"
+      ]
     ],
     [
       [
@@ -31,9 +35,9 @@ Manual configuration example for `config.json`:
 
 The above configuration activates autoreplies globally (`"autoreplies_enabled": true`) and 
   sets up three automated responses:
-* Respond to "hi bot" and "hello bot" with "hi there"
-* Respond to "oooh" and variations of the text with more "o"s (e.g. "ooooooh") with "AH!"
-* Respond to "農曆新年" and "农历新年" with "Happy Chinese New Year!"
+* "hi bot" and "hello bot" triggers "hi there", "hello there" or "heya" **randomly**
+* "oooh" and variations of the text with more "o"s (e.g. "ooooooh") triggers "AH!"
+* "農曆新年" and "农历新年" triggers "Happy Chinese New Year!"
 
 You can also activate autoreplies on a per-conversation basis by specifying the above keys
   inside a specific `conversations` block:
