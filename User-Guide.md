@@ -13,7 +13,7 @@
 * To opt-out of all bot features use the command `/bot optout` in a 1-to-1 with the bot. 
   To opt-in again into bot features, toggle its status with the same command.
   The bot will inform you whether you have toggled it on or off.
-  *Note: Sending a private message to be bot while you are opted-out will automatically cancel 
+  *Note: Sending a private message to the bot while you are opted-out will automatically cancel 
    the opt-out.*
 * If you wish to **temporarily disable bot messaging** for a limited amount of time i.e. snoozing alerts,
   use a limited duration [Do-Not-Disturb command](#do-not-disturb-dnd).
