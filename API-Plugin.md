@@ -45,7 +45,7 @@ optional arguments:
 
 Send "/bot echo hello world" to CONV_ID:
 ```
-python3 api-send.py https://<YOUR_SERVER_NAME>:<LISTENING_PORT> <YOUR_API_KEY> <CONV_ID> "/bot echo hello world"
+python3 api-send.py https://<YOUR_SERVER_NAME>:<LISTENING_PORT> <CONV_ID> <YOUR_API_KEY> "/bot echo hello world"
 ```
 
 ## Tasker (on Android)
