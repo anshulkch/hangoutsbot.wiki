@@ -72,28 +72,33 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 `config get <key> [<subkey> [...]]`
 * Bot reads config.json and displays contents of `config.<key>[.<subkey>...]`
 
-`config set <key> [<subkey> [...]] "<value>"`
-* Bot sets contents of `config.<key>[.<subkey>...]` to `<value>`
-* `<value>` must be enclosed in double-quotes and is interpreted as JSON.
-* Changes are saved instantly into `config.json`.
-* WARNING: This command is low-level and can scramble the configuration.
-* DEVELOPERS: This command is **DEPRECATED**
+`config set <key> [<subkey> [...]] <json>`
+* Bot sets contents of `config.<key>[.<subkey>...]` to `<json>`
+* `<json>` must be strictly-valid JSON: `{...}`, `[...]`, `"..."`, `true`, `false` 
+* Changes are saved instantly into `config.json`
+* WARNING: This command is low-level and can scramble the configuration
 
-`config append <key> [<subkey> [...]] "<value>"`
+`config append <key> [<subkey> [...]] <json>`
 * Bot appends <value> to list at `config.<key>[.<subkey>...]`
-* `<value>` must be enclosed in double-quotes and is interpreted as JSON.
-* Only works if the key pointed at is an actual list.
+* `<json>` must be strictly-valid JSON: `{...}`, `[...]`, `"..."`, `true`, `false`
+* Only works if the key pointed at is an actual list
 * Usually used to add administrator ids to `config.admins`
-* WARNING: This command is low-level and can scramble the configuration.
-* DEVELOPERS: This command is **DEPRECATED**
+* WARNING: This command is low-level and can scramble the configuration
 
-`config remove <key> [<subkey> [...]] "<value>"`
+`config remove <key> [<subkey> [...]] <json>`
 * Bot removes specified <value> from list at `config.<key>[.<subkey>...]`
-* `<value>` must be enclosed in double-quotes and is interpreted as JSON.
-* Only works if the key pointed at is an actual list.
+* `<json>` must be strictly-valid JSON: `{...}`, `[...]`, `"..."`, `true`, `false`
+* Only works if the key pointed at is an actual list
 * Usually used to remove administrator ids from `config.admins`
-* WARNING: This command is low-level and can scramble the configuration.
-* DEVELOPERS: This command is **DEPRECATED**
+* WARNING: This command is low-level and can scramble the configuration
+
+`config test [<key> [<subkey> [...]]] <json>`
+* Bot test the supplied parameters without changing the configuration
+* `<json>` must be strictly-valid JSON: `{...}`, `[...]`, `"..."`, `true`, `false`
+* If one parameter supplied, bot tests whether its valid JSON
+* If more than one parameter supplied, bot tests the last token as valid JSON
+  * Bot will not test for `<key>` or `<subkey>` - this is simply a convenience function
+    to test the JSON portion of copy-pasted command fragments 
 
 `reload`
 * reloads `config.json` and `memory.json`
