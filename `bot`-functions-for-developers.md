@@ -1,4 +1,6 @@
-This document has been split into separate pages:
+A reference to the `bot` object is provided to plugins, commands and handlers. The pages linked
+  provide documentation for all functionality associated with the object:
+
 * [basic message sending]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Sending-Messages)
 * [conversation and user metadata with permanent conversation memory]
