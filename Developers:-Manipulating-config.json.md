@@ -1,10 +1,17 @@
 # High-level
 
+`bot.config.exists(["<keyname>", "<keyname>", ...])`
+
+* checks whether `config["<keyname>"]["<keyname>"][...]` exists
+* returns `None` if the key path cannot be found
+
 `bot.get_config_option("<keyname>")`
+
 * gets value stored in `config["<keyname>"]`
 * returns `None` if `<keyname>` cannot be found
 
 `bot.get_config_suboption("<conversation id>", "<keyname>")`
+
 * gets value stored in `config["conversations"]["<conversation id>"]["<keyname>"]`
 * if `<keyname>` cannot be found, retrieve `config["<keyname>"]` 
   (fallback to `bot.get_config_option("<keyname>")`)
