@@ -71,4 +71,5 @@ user
   .full_name
   .is_self
 ```
-* never returns the bot's own user details, please see `bot.user_self()`
+* never returns the bot's own user details, please see [`bot.user_self()`]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/%60bot%60-functions-for-developers)
