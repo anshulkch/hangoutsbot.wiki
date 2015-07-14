@@ -29,7 +29,7 @@ bot.conversations.catalog = {
 
 # Helper Functions
 
-## retrieval and filtering conversations catalog
+## retrieving and filtering the conversations catalog
 
 `bot.conversations.get([<convfilter>])`
 
