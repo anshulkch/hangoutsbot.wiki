@@ -29,7 +29,7 @@ bot.conversations.catalog = {
 
 # Helper Functions
 
-## retrieval and filtering of conversations
+## retrieval and filtering conversations catalog
 
 `bot.conversations.get([<convfilter>])`
 
@@ -47,7 +47,7 @@ bot.conversations.catalog = {
 * drop-in replacement for `hangups.ui.utils.get_conv_name`
 * returns the conversation name for the given conversation object or id
 
-## list of unique users from one or more conversations
+## list unique users from one or more conversations
 
 `bot.get_users_in_conversation(<conversation id|[list of conversation ids]>)` 
 
