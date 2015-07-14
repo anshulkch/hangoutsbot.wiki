@@ -2,8 +2,8 @@
 
 The bot stores a persistent memory of all conversations in `memory.json`, also known as **convmem**. 
   The memory of each conversation is updated each time the bot is run, and for every new event 
-  that occurs during the bot's operation. The structure of the "convmem" is directly accessible via   
-  `bot.conversations.catalog`, and is as follows:
+  that occurs during the bot's operation. The structure of the "convmem" is directly accessible 
+  via `bot.conversations.catalog`, and is as follows:
 ```
 bot.conversations.catalog = {
   '<conversation id>' : {
