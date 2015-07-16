@@ -4,15 +4,17 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
 # User Commands
 
-`echo <string anything>`
+`echo <[raw:]string anything>`
 * Bot replies with `<string anything>` as the message.
 * ~~If [conv_id] is supplied, bot will attempt to send the message to that conversation~~.
 * Spaces are allowed.
-* Quirks associated with this command: In bot version < 2.5, it is 
-  impossible to `/bot echo "test` (unbalanced double-quote at beginning) - this will
-  raise an error. In bots > 2.5, it is possible to do this by using 
-  `/bot echo raw:\"test` - using the backslash to escape the double-quote, and the 
-  `raw:` prefix to switch off pre-2.5 emulation of auto-escaping special characters.
+* Special characters in `<string anything>` are auto-escaped by the bot unless it is prefixed with
+  `raw:` - using this prefix allows the string to be interpreted in a posix-like way.
+  * Related quirk: In bot version < 2.5, it is impossible to `/bot echo "test` 
+    (unbalanced double-quote at beginning) - this will raise an error. 
+    In bots > 2.5, it is possible to do this by using `/bot echo raw:\"test` - 
+    using the backslash to manually escape the double-quote, and the `raw:` prefix 
+    to switch off pre-2.5 emulation of auto-escaping special characters.
 
 `whoami`
 * Bot replies with the current user information:
