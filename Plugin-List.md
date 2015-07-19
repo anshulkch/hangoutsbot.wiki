@@ -1,3 +1,6 @@
+(developers, botmins: actual plugin files are matched to their names, thus the source file for 
+  the **default** plugin is named default**.py** in the `plugins/` folder)
+
 # Standard Plugins
 
 These are user-centric plugins.
@@ -96,5 +99,3 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
   **WARNING: enabling and using this plugin can result in memory corruption!**
 * **_unittest_shutup**: test sending handler priority and suppression. 
   **WARNING: enabling this blocks all bot messages!**
-
-developer's note: actual plugin files are matched to their names above, thus the source file for the **default** plugin is named default**.py** in the `plugins/` folder
