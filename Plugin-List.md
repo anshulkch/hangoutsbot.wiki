@@ -17,8 +17,8 @@ These are user-centric plugins.
 * [**convtools**]
     (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Tools-Plugin): 
   add users and create conversations
-* [**convtools_invitations**]
-    (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Invitations-Plugin): 
+  * [**convtools_invitations**]
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Invitations-Plugin): 
   issue invites from one chat to another, and lets users claim them
 * [**default**](https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
