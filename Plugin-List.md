@@ -1,7 +1,7 @@
-* **_example_shutup**: example plugin that demonstrates sending handler priority and 
-  suppression. **WARNING: enabling this blocks all bot messages!**
-* **_legacy_forwarding**:
-  xmikos original forwarding code, now as a plugin
+# Standard Plugins
+
+These are user-centric plugins.
+
 * [**api**](https://github.com/hangoutsbot/hangoutsbot/wiki/API-Plugin):
   API to allow external services to run commands on the bot.
 * [**autoreply**](https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin):
@@ -11,23 +11,23 @@
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Cleverbot-Plugin):
   implements (unofficially) [Cleverbot](http://www.cleverbot.com/) replies to user messages
-* [**convmem**](https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Memory-Plugin): Uses the bot memory to store relevant information on all conversations
 * [**convtools**]
     (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Tools-Plugin): 
   add users and create conversations
-* [**convtools_invitations**](https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Invitations-Plugin): Invite users to chats
+* [**convtools_invitations**]
+    (https://github.com/hangoutsbot/hangoutsbot/wiki/Conversation-Invitations-Plugin): 
+  issue invites from one chat to another, and lets users claim them
 * [**default**](https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin):
   standard set of commands that can be used for bot administration and testing
 * [**dnd**](https://github.com/hangoutsbot/hangoutsbot/wiki/DND-Plugin): 
   sets *Do Not Disturb* status, used by plugins: **mentions**, **subscribe**
 * [**easteregg**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hangouts-Easter-Eggs-Plugin):
   delight (annoy) users with ponies and pitchforks!
-* **example_memory**: example plugin that demonstrates bot user and conversation memory
-* **example_printrenames**: example plugin that watches conversation renames
-* **example_watchmembers**: example plugin that watches users joining and leaving
 * [**image_linker_reddit**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Linker:-Reddit-Plugin):
   detects keywords and displays meme-related images (based on [Reddit Image Linker Bot]
     (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
+* **forwarding**:
+  *missing documentation*
 * **image_links**: detects user-posted image links and attaches the image 
   (works with [imgur](https://imgur.com) links too!)
 * [**image_memegenerator**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Linker:-Meme-Generator-Plugin): 
@@ -66,5 +66,34 @@
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
 * **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
+
+# Example Plugins
+
+These plugins are suitable references for beginning plugin developers.
+
+Note: Plugin names that start with an underscore (`_`) are disabled on startup.
+
+* **_example_memory**: demonstrates bot per-user and per-conversation memory
+* **_example_printrenames**: outputs conversation rename events to console
+* **_example_watchmembers**: outputs group membership changes i.e. users joining and leaving to console
+* **_example_webbridge**: simple web-bridge that implements an incoming request listener with
+  [basebotrequesthandler]
+    (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)#basebotrequesthandler)
+  and an outgoing message handler (outputs to console)
+
+# Unit-test Plugins
+
+Unit-test plugins are used to test key framework features. They are also suitable for intermediate to
+  advanced plugin developers.
+
+Note: Plugin names that start with an underscore (`_`) are disabled on startup.
+
+* **unittest_convmem**: adds `/bot dumpconv [<search text>]` which lists entries in 
+  permanent conversation memory (convmem)
+* **unittest_reprocessor**: test hidden message context and processing
+* **_unittest_memory**: low-level test function for `bot.memory`
+  **WARNING: enabling and using this plugin can result in memory corruption!**
+* **_unittest_shutup**: test sending handler priority and suppression. 
+  **WARNING: enabling this blocks all bot messages!**
 
 developer's note: actual plugin files are matched to their names above, thus the source file for the **default** plugin is named default**.py** in the `plugins/` folder
