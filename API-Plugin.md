@@ -5,6 +5,7 @@ Provides a method for external services to execute commands on the bot using bot
 # Requirements: 
 
 * plugins/api.py
+* *(other plugins if you intend to call their functionality)*
 
 # Setup
 
