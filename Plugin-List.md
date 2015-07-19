@@ -9,7 +9,7 @@ These are user-centric plugins.
   API to allow external services to run commands on the bot.
 * [**autoreply**](https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin):
   bot will automatically reply to some keyword it sees in chats
-* **botaliases**: Allows for the bot to take in customized aliases (beyond `/bot`)
+* **botaliases**: allows custom aliases for bot (e.g. `/bot`, `!bot`, `!xyz`, etc) 
 * [**chance**](https://github.com/hangoutsbot/hangoutsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Cleverbot-Plugin):
