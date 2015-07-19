@@ -10,6 +10,8 @@ These are user-centric plugins.
 * [**autoreply**](https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin):
   bot will automatically reply to some keyword it sees in chats
 * **botaliases**: allows custom aliases for bot (e.g. `/bot`, `!bot`, `!xyz`, etc) 
+* **botalive**: advances the bot's last read status (watermark) every 15 minutes for global admins
+  1-to-1s, and groups every 3 hours - so that you know the bot is working
 * [**chance**](https://github.com/hangoutsbot/hangoutsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
 * [**cleverbot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Cleverbot-Plugin):
