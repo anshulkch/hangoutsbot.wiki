@@ -90,6 +90,7 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 
 * **unittest_convmem**: adds `/bot dumpconv [<search text>]` which lists entries in 
   permanent conversation memory (convmem)
+* **unittest_geticon**: uses `getentitybyid` to retrieve photo url of user
 * **unittest_reprocessor**: test hidden message context and processing
 * **_unittest_memory**: low-level test function for `bot.memory`
   **WARNING: enabling and using this plugin can result in memory corruption!**
