@@ -9,7 +9,7 @@ THIS DOCUMENTATION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 `update_state` dumps from [`ConversationList._on_state_update()`]
   (https://github.com/tdryer/hangups/blob/f2792e99d72673dc25e41427ff82255485d8da59/hangups/conversation.py#L404) 
 
-# Chat Event
+# Message
 
 Fires when [`state_update.event_notification is not None`]
   (https://github.com/tdryer/hangups/blob/f2792e99d72673dc25e41427ff82255485d8da59/hangups/conversation.py#L416)
@@ -19,6 +19,9 @@ Fires when [`state_update.event_notification is not None`]
 * [`hangups.schemas.CLIENT_EVENT`]
   (https://github.com/tdryer/hangups/blob/f2792e99d72673dc25e41427ff82255485d8da59/hangups/schemas.py#L293)
   is internal structure of `state_update.event_notification`
+
+Note: Apparently structure has extra info when its a request related with [video hangouts]
+  ()
 
 ```
 namespace(
