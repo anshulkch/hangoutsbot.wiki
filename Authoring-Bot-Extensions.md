@@ -20,6 +20,9 @@ As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
     * see `_handle_syncrooms_membership_change` in [syncrooms plugin] 
       (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/syncrooms.py)
       for how to watch for users joining and leaving a group chat
+    * handling user typing and watermark (last read) update is demonstrated 
+      in the **unittest_statusevents** plugin
+    * handling video/voice calls is demonstrated in the **humor_hangoutcalls** plugin
 * [**sinks**](https://github.com/nylonee/hangupsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
