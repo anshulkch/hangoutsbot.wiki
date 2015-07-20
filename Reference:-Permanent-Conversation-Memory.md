@@ -73,3 +73,18 @@ user
 ```
 * never returns the bot's own user details, please see [`bot.user_self()`]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/%60bot%60-functions-for-developers)
+
+## retrieve most-complete single user record
+
+`bot.get_hangups_user(<string chat_id|namedtuple hangups.user.UserID>, [<conv id>])`
+
+* workaround for unreliable hangups user list (related to forgotten conversation bug)
+* returns a single [hangups.user.User]
+    (https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15) 
+  for the supplied parameter(s)
+* tries hangups-based `bot._user_list` first and will re-construct the `hangups.user.User` 
+  object from permanent conversation memory if not found. if the user still cannot be found,
+  will return a user with name "unknown user"
+* reconstructing from permanent conversation memory is inefficient, and can be made 
+  faster by supplying optional `<conv id>` where to find the user record, otherwise the helper
+  will search all conversations for the first occurrence of the user `chat_id`
