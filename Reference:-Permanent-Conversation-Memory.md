@@ -86,5 +86,5 @@ user
   object from permanent conversation memory if not found. if the user still cannot be found,
   will return a user with name "unknown user"
 * reconstructing from permanent conversation memory is inefficient, and can be made 
-  faster by supplying optional `<conv id>` where to find the user record, otherwise the helper
+  faster by supplying optional `<conv id>` to find the user record, otherwise the helper
   will search all conversations for the first occurrence of the user `chat_id`
