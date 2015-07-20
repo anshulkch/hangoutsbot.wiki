@@ -20,8 +20,8 @@ Fires when [`state_update.event_notification is not None`]
   (https://github.com/tdryer/hangups/blob/f2792e99d72673dc25e41427ff82255485d8da59/hangups/schemas.py#L293)
   is internal structure of `state_update.event_notification`
 
-Note: Apparently structure has extra info in `state_update.event_notification.hangout_event` 
-  when its a request related with [video hangouts]
+Note: Extra info in `state_update.event_notification.hangout_event` when its a request related with 
+  [video hangouts]
     (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-hangups-state_update-dumps#video-hangout)
 
 ```
