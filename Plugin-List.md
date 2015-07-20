@@ -34,6 +34,7 @@ These are user-centric plugins.
     (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
 * **forwarding**:
   *missing documentation*
+* **humor_hangoutcalls**: detects video calls and displays an amusing message after the call ends
 * **image_links**: detects user-posted image links and attaches the image 
   (works with [imgur](https://imgur.com) links too!)
 * [**image_memegenerator**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Linker:-Meme-Generator-Plugin): 
