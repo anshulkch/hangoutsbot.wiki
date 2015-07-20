@@ -285,7 +285,7 @@ namespace(
             conversation_id=namespace(
                 id_='UgwxxxxxxxxxxxxxxxxxxxxBAQ'), 
             conversation_rename=None, 
-            event_id='7-H0Z7-8jj-81oKYSNMR_T', 
+            event_id='1-A1A1-1AA-11aAAAAAAA', 
             event_otr=<OffTheRecordStatus.ON_THE_RECORD: 2>, 
             hangout_event=namespace(
                 event_type=<ClientHangoutEventType.START_HANGOUT: 1>, 
