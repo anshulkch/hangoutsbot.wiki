@@ -88,3 +88,14 @@ user
 * reconstructing from permanent conversation memory is inefficient, and can be made 
   faster by supplying optional `<conv id>` to find the user record, otherwise the helper
   will search all conversations for the first occurrence of the user `chat_id`
+* the user object will **always** have the following values set properly:
+```
+user
+  .id_
+    .chat_id
+    .gaia_id
+  .full_name
+  .is_self
+```
+* depending on the source the user object may also have the following fields set correctly: 
+  `emails`, `photo url`, `first_name`
