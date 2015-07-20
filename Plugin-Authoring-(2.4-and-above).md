@@ -87,6 +87,24 @@ Registers a function to handle a specific `type` of event:
   * LOW-LEVEL: The functionality provided by this handler is only used by complex plugins.
   * WARNING: Misuse of this handler can result in an infinite message loop in the 
     scenario of a bot continuously responding to its own sent messages. 
+* `typing` - fires on all typing notification (including bot's own)
+  * handler prototype: `on_typing(bot, event, command)`
+  * `event.from_bot` will be `True` if the bot fired this event
+  * `event.conv_event` has a different data structure, see `typing_notification` 
+     in the [`state_update` reference]
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-hangups-state_update-dumps#typing)
+* `watermark` - fires on all watermark updates (including bot's own)
+  * handler prototype: `on_watermark(bot, event, command)`
+  * `event.from_bot` will be `True` if the bot fired this event
+  * `event.conv_event` has a different data structure, see `watermark_notification` 
+     in the [`state_update` reference]
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-hangups-state_update-dumps#watermark)
+* `call` - fires on video/voice call starting or ending (including bot's own)
+  * handler prototype: `on_call(bot, event, command)`
+  * `event.from_bot` will be `True` if the bot fired this event
+  * `event.conv_event` is similar to standard message events, with extra data in `hangout_event` 
+     as indicated in the [`state_update` reference]
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-hangups-state_update-dumps#video-hangout)
 
 Handler `priority` determines the evaluation sequence of each handler per event. The recommended range
   is 1 to 100 - with 1 being highest priority (evaluated first) and 100 the lowest priority 
