@@ -102,3 +102,5 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
   **WARNING: enabling and using this plugin can result in memory corruption!**
 * **_unittest_shutup**: test sending handler priority and suppression. 
   **WARNING: enabling this blocks all bot messages!**
+* **unittest_statusevents** - demonstrates watermark and typing handlers, 
+  detect latest read state (watermark) of users and their active typing status
