@@ -219,6 +219,7 @@ hangups doesn't detect this, suggested: `state_update.event_notification.hangout
 * [`hangups.schemas.CLIENT_HANGOUT_EVENT`]
   (https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/schemas.py#L266)
   is extra structure at `state_update.event_notification.hangout_event`
+  * If its a standard chat event (message), this node appears to be set to `None`
 
 ## Start of Hangouts Video Call:
 
