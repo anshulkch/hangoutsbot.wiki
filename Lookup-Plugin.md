@@ -8,6 +8,7 @@ Requires plugin: **lookup**
 * Will look up each row of a spreadsheet and if the keyword is found will
   return the whole row
 * if <MAX is specified, the lookup will return rows up to the MAX integer specified. (Default = 5)
+* As of 2.6, `spreadsheet_enabled` and `spreadsheet_url` can be defined on a conversation-level config
 
 # Working Example
 
