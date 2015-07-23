@@ -1,5 +1,8 @@
 Requires plugin: **forwarding**
 
+* Will forward a message from one conversation to any number of other conversations.
+* Forwarded messages will have the name of the person who sent the message appended to the beginning of the message
+
 # Configuration
 
 Manual configuration example for `config.json`:
