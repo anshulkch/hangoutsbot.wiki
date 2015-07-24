@@ -118,8 +118,8 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
   Please exercise due caution when using them!**
 
 Note: These commands use a POSIX-style lexer to process parameters. Each parameter 
-  can be double-quoted if it contains spaces. You can escape special characters with 
-  the backslash (`\`) as well.
+  can be double-quoted if it contains spaces and/or special characters, especially
+  string output. The backslash (`\`) can also be used to escape special characters.
 
 `/bot convfilter <search term>`
 * works like bash `pgrep` for `pkill` - *use this command to test your convfilter search
