@@ -129,6 +129,7 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
   * `id:<convid>` or `<convid>` - returns single matching conversation
   * `text:<text fragment>` - return multiple conversations with matching fragment in title
   * `""` - returns all conversations (no filter)
+  * `chat_id:<chatid>` - returns all conversation where `chatid` is a participant
 * enclose `<search term>` with double-quotes if it contains spaces, and/or 
   special characters
 * implemented in `bot.conversations.get(filter=False)` - a replacement function 
