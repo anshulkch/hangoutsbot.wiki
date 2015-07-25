@@ -1,6 +1,6 @@
-# Data structure
+# Permanent Conversation Memory (convmem)
 
-The bot stores a persistent memory of all conversations in `memory.json`, under the key **convmem**. 
+The bot stores a persistent memory of all conversations in `memory.json` under the key `convmem`. 
   The memory of each conversation is updated each time the bot is run and for every event 
   that occurs during the bot's operation. The structure of the "convmem" is directly accessible 
   via `bot.conversations.catalog`, and is as follows:
@@ -20,7 +20,11 @@ bot.conversations.catalog = bot.memory["convmem"] = {
 }
 ```
 
-Any hangups User object is also cached in the "user_data" key in `memory.json`.
+# Permanent User Memory
+
+The hangups User object is also cached in the "user_data" key in `memory.json`. These records are updated
+  each time a conversation event occurs, if there are any changes in the user list and/or individual user
+  attributes.
 
 ```
 bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
