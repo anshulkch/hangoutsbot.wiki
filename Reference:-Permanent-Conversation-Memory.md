@@ -1,29 +1,40 @@
 # Data structure
 
-The bot stores a persistent memory of all conversations in `memory.json`, also known as **convmem**. 
+The bot stores a persistent memory of all conversations in `memory.json`, under the key **convmem**. 
   The memory of each conversation is updated each time the bot is run and for every event 
   that occurs during the bot's operation. The structure of the "convmem" is directly accessible 
   via `bot.conversations.catalog`, and is as follows:
 ```
-bot.conversations.catalog = {
+bot.conversations.catalog = bot.memory["convmem"] = {
   '<conversation id>' : {
     "source": "init", // or event
     "title": "<conversation title>",
     "type": "GROUP", // or ONE_TO_ONE
     "updated": "20150101000000",
-    "users": [
-      [
-        [ "<user chat id>", "<user gaia id>" ],
-        "<user full name>"
-      ],
-      [
-        [ "<user chat id>", "<user gaia id>" ],
-        "<user full name>"
-      ],
-      [ ... ]
-    ]
+    "participants": [
+      "<user chat id>",
+      "<user chat id>",
+      "<user chat id>"
   },
   '<conversation id>' : { ... }
+}
+```
+
+Any hangups User object is also cached in the "user_data" key in `memory.json`.
+
+```
+bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
+  "chat_id": "<user chat id>",
+  "gaia_id": "<user gaia id>",
+  "first_name": "<user first name>",
+  "full_name": "<user full name>",
+  "emails": [
+    "<user email 1>"
+  ], // or []
+  "photo_url": "<user photo url>", // or null
+  "is_self": false, // true for bot account
+  "is_definitive": false, // true if canonical record from API query or hangups
+  "updated": "20150101000000",
 }
 ```
 
@@ -42,10 +53,20 @@ bot.conversations.catalog = {
 
 ## conversation titles
 
-`bot.conversations.get_name(<conversation object|conversation id>)`
+`bot.conversations.get_name(<conv|conv id>, truncate=False, fallback_string=None)`
 
 * drop-in replacement for `hangups.ui.utils.get_conv_name`
+  * truncate will always be `False` and serves no purpose except to provide compatibility
+    for `hangups.ui.utils.get_conv_name(conv, truncate=True)` usage - internally, no 
+    truncation will occur
 * returns the conversation name for the given conversation object or id
+* if `conv` (hangups Conversation object) is supplied:
+  1. try to get title from from permanent memory; otherwise,
+  2. get it via `permamem.name_from_hangups_conversation()`, which is a custom adaptation
+     of `hangups.ui.utils.get_conv_name` without the presentation logic
+* if `conv id` (conversation id) is supplied:
+  1. try and get title from permanent memory; otherwise,
+  2. return `fallback_string` if provided, or raise a `ValueError` exception
 
 ## list unique users from one or more conversations
 
