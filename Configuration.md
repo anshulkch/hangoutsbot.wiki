@@ -12,12 +12,17 @@ This key defines which plugins to load at bot startup as well as the order of pl
   Leaving this unset or a blank list will load all available plugins (and sub-plugins) with arbitrary 
   startup order (based on filesystem).
 
+Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
+  Therefore, `example_plugin` will load `plugins/example_plugins.py` or `plugins/example_plugins/__init__.py`
+
 ### plugins in sub-folders
 
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
 ```
-config.plugin: ["example"] # loads the base plugin inside plugins/example/ 
+config.plugin: ["example"] 
+
+# loads the base plugin inside plugins/example/ 
 ```
 
 Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
@@ -28,9 +33,9 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
     * __init__.py
     * example_subplugin1.py
     * example_subplugin2.py
-```
 
-Sub-plugins are always prefixed with the folder/plugin name. 
+# Note: Sub-plugins are always prefixed with the folder/plugin name 
+```
 
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
