@@ -1,4 +1,4 @@
-This page lists everything you can add to your config.json. To find the location of your `config.json`,
+This page lists everything you can add to your `config.json`. To find the location of your `config.json`,
   please see the section on [**Additional Configuration**]
   (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#additional-configuration).
   **Do not edit the `config.json` that is supplied with the repo**, as this is the reference copy 
