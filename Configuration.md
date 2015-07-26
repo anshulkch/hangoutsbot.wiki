@@ -2,7 +2,18 @@
 
 This page will list everything you can add to your config.json (probably stored in ~/.local/share/hangupsbot on linux) and what all of them do, as well as an explanation of the default config.json
 
-## `plugins`
+
+## Default
+
+Minimum configuration to get the bot working 
+
+### `admins`
+
+``` "admins": ["USERID", "USERID2", "..." ], ```
+
+Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`, No comma after the last `"USERID"` you can have an "unlimited" amount of admins
+
+### `plugins`
 
 ```
 config.plugins: []
@@ -15,7 +26,7 @@ This key defines which plugins to load at bot startup as well as the order of pl
 Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
   Therefore, `example_plugin` will load `plugins/example_plugins.py` or `plugins/example_plugins/__init__.py`
 
-### plugins in sub-folders
+#### plugins in sub-folders
 
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
@@ -51,15 +62,6 @@ config.plugin: [
 
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or a blank list.
-
-# Default
-
-Minimum configuration to get the bot working 
-
-### admins
-``` "admins": ["USERID", "USERID2", "..." ], ```
-
-Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`, No comma after the last `"USERID"` you can have an "unlimited" amount of admins
 
 ### autoreplies
 
