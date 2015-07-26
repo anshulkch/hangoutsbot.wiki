@@ -3,8 +3,8 @@
 This page lists everything you can add to your config.json. To find the location of your `config.json`,
   please see the section on [**Additional Configuration**]
   (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#additional-configuration).
-  Do not edit the `config.json` that is supplied with this repo, as it is the reference copy that the bot
-  uses to create your own personalised `config.json` elsewhere on your system.
+  **Do not edit the `config.json` that is supplied with the repo**, as this is the reference copy 
+  that the bot uses to create your own personalised `config.json` elsewhere on your system.
 
 ## Default
 
@@ -32,6 +32,10 @@ It can also be configured manually, by editing the file and adding chat ids to t
 
 # Note: Chat ids are always numerical, and identify the Hangouts user
 ```
+
+After the initial configuration is completed, it is also possible for admins to modify this key
+  using the `/bot config` command in the [**default**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin) plugin.
 
 ### `plugins`
 
