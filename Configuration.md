@@ -54,6 +54,8 @@ Note: The bot will automatically load all available sub-plugins if the `plugins`
 
 # Default
 
+Minimum configuration to get the bot working 
+
 ### admins
 ``` "admins": [], ```
 
@@ -63,5 +65,7 @@ Used to define bot administrators, add admins by appending `"USERID",` inside th
 
 
 # Others
+
+All other things that can be added to the bots configuration, this can be configurations for plugins, or configuration points that may open other functionality for the bot
 
 ### ... 
