@@ -17,6 +17,47 @@ bot.send_html_to_user('<user id>', '<string>', context=None):
   conversation with the bot
 * `<string>` can contain simple html formatting and basic markdown
 
+```
+yield from bot.coro_send_to_user_and_conversation(
+  "<chat id>", 
+  "<conv id>", 
+  "<private html>", 
+  public_html=False
+  context=None))
+
+bot.send_html_to_user_and_conversation(
+  <"chat id"|user>', 
+  <"conv id"|conv>, 
+  "<private html>", 
+  public_html=False
+  context=None))
+```
+* utility function to simultaneously send a private message (pm) to a user's one-to-one, and a public message
+  to another conversation (usually the group where the user initiated the request)
+  * will inform the user publicly if no one-to-one is found or user has `/bot optout`
+  * example behaviour can be seen in `/bot help` command - help output can be very long, the actual
+    help text is sent privately, with a short teaser sent publicly if command is used in a group
+* preferred calling method is via the `asyncio.coroutine`
+* will automatically handle cases where no one-to-one exists or user is `/bot optout` of alerts - an 
+  appropriate localised message will be displayed publicly
+* `public_html` parameter can be:
+  * `string` containing the public "teaser" message if the function is successful in sending the pm
+  * `False` to disable the public "teaser" message - error messages caused by user opt-out or no
+    one-to-ones will still be relayed publicly unless explicitly disabled with a `dict` or `list`-based
+    parameter
+  * `dict` or `list` containing the public message strings
+```
+public_html = {
+  "standard": "I sent you a message privately!",
+  "optout": "You are opted-out and I can't send you anything!",
+  "no1to1": "I don't have a 1-to-1 with you. Please message me!"
+}
+
+1. setting any key to False will disable that message response
+2. a list can also be supplied in the same sequence as the above dict example - supplying
+   less list items than the keys will result in default messages being used
+```
+
 # Legacy
 
 Functions listed in this section are no longer supported and should not be used in new plugins
