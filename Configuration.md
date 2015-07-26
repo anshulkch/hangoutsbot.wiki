@@ -107,9 +107,6 @@ The default configuration for the [**autoreply plugin**]
   will allow the bot to reply any message with containing the phrase 
   "hi bot" and "hello bot" with "Hello world!"
 
-For more information, please see the documentation on the [**autoreply plugin**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin).
-
 # Others
 
 All other things that can be added to the bots configuration, this can be configurations for plugins, or configuration points that may open other functionality for the bot
