@@ -63,7 +63,7 @@ plugins: [
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or a blank list.
 
-### `autoreplies`
+### `autoreplies_enabled`, `autoreplies`
 
 ```
 "autoreplies_enabled": true,
