@@ -1,17 +1,15 @@
-# config.json
-
 This page lists everything you can add to your config.json. To find the location of your `config.json`,
   please see the section on [**Additional Configuration**]
   (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#additional-configuration).
   **Do not edit the `config.json` that is supplied with the repo**, as this is the reference copy 
   that the bot uses to create your own personalised `config.json` elsewhere on your system.
 
-## Default
+# Default
 
 This is the default configuration that is installed with every new bot. It also reflects the minimum 
   configuration required to get the bot working.
 
-### `admins`
+## `admins`
 
 ``` 
 "admins": []
@@ -37,7 +35,7 @@ After the initial configuration is completed, it is also possible for admins to 
   using the `/bot config` command in the [**default**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin) plugin.
 
-### `plugins`
+## `plugins`
 
 ```
 "plugins": []
@@ -50,7 +48,7 @@ This key defines which plugins to load at bot startup as well as the order of pl
 Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
   Therefore, `example_plugin` will load `plugins/example_plugins.py` or `plugins/example_plugins/__init__.py`
 
-#### plugins in sub-folders
+### plugins in sub-folders
 
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
@@ -87,7 +85,7 @@ To activate the main plugin and its corresponding sub-plugins manually,
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or a blank list.
 
-### `autoreplies_enabled`, `autoreplies`
+## `autoreplies_enabled`, `autoreplies`
 
 ```
 "autoreplies_enabled": true,
@@ -109,6 +107,6 @@ The default configuration for the [**autoreply plugin**]
 
 # Others
 
-All other things that can be added to the bots configuration, this can be configurations for plugins, or configuration points that may open other functionality for the bot
+All other things that can be added to the bots configuration, this can be configurations for plugins, or configuration points that may open other functionality for the bot.
 
-### ... 
+## ...
