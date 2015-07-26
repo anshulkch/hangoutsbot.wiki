@@ -1,10 +1,15 @@
 # config.json
 
-This page will list everything you can add to your config.json (probably stored in ~/.local/share/hangupsbot on linux) and what all of them do, as well as an explanation of the default config.json
+This page lists everything you can add to your config.json. To find the location of your `config.json`,
+  please see the section on [**Additional Configuration**]
+  (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#additional-configuration).
+  Do not edit the `config.json` that is supplied with this repo, as it is the reference copy that the bot
+  uses to create your own personalised `config.json` elsewhere on your system.
 
 ## Default
 
-Minimum configuration to get the bot working 
+This is the default configuration that is installed with every new bot. It also reflects the minimum 
+  configuration required to get the bot working.
 
 ### `admins`
 
@@ -16,7 +21,8 @@ This key defines bot administrators and is an empty list for new bots. During [I
   (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration), the starter
   plugin will add the first administrator "chat id" to this list automatically.
 
-It can also be configured manually, by editing the file and adding chat ids to the list. Example:
+It can also be configured manually, by editing the file and adding chat ids to the list. 
+  A bot can have unlimited administrators. Example:
 ```
 "admins": [
   "111111111111111111111",
@@ -26,8 +32,6 @@ It can also be configured manually, by editing the file and adding chat ids to t
 
 # Note: Chat ids are always numerical, and identify the Hangouts user
 ```
-
-Note: A bot can have unlimited administrators.
 
 ### `plugins`
 
