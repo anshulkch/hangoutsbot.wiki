@@ -1,3 +1,5 @@
+# send message to arbitrary conversation
+ 
 ```
 bot.send_message_parsed('<conversation id>', '<string>', context=None)
 bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
@@ -5,12 +7,16 @@ bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 * sends `<string>` to specified `<conversation id>`
 * `<string>` can contain simple html formatting and basic markdown
 
+# send message to specific user via 1-to-1
+
 ```
 bot.send_html_to_user('<user id>', '<string>', context=None):
 ```
 * sends `<string>` to specified `<user id>` as long as the user already has a one-on-one 
   conversation with the bot
 * `<string>` can contain simple html formatting and basic markdown
+
+# send private message to user and (optional) public message simultaneously 
 
 ```
 yield from bot.coro_send_to_user_and_conversation(
