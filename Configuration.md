@@ -31,7 +31,7 @@ Developer Note: Plugin names always correspond to their actual file (or folder n
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
 ```
-config.plugin: ["example"] 
+plugin: ["example"] 
 
 # loads the base plugin inside plugins/example/ 
 ```
@@ -51,7 +51,7 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
 ```
-config.plugin: [
+plugin: [
   "example", 
   "example.example_subplugin1", 
   "example.example_subplugin2"
@@ -63,8 +63,28 @@ config.plugin: [
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or a blank list.
 
-### autoreplies
+### `autoreplies`
 
+```
+"autoreplies_enabled": true,
+"autoreplies": [
+  [
+    [
+      "hi bot",
+      "hello bot"
+    ],
+    "Hello world!"
+  ]
+],
+```
+
+The default configuration for the [**autoreply plugin**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) 
+  will allow the bot to reply any message with containing the phrase 
+  "hi bot" and "hello bot" with "Hello world!"
+
+For more information, please see the documentation on the [**autoreply plugin**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin).
 
 # Others
 
