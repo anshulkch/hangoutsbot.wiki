@@ -47,8 +47,9 @@ public_html = {
 }
 
 1. setting any key to False will disable that message response
-2. a list can also be supplied in the same sequence as the above dict example - supplying
-   less list items than the keys will result in default messages being used
+2. a list can also be supplied in the same sequence as the above dict 
+   example - supplying less list items than the keys will result in 
+   default messages being used
 ```
 
 # Legacy
