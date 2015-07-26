@@ -2,21 +2,37 @@
 
 This page will list everything you can add to your config.json (probably stored in ~/.local/share/hangupsbot on linux) and what all of them do, as well as an explanation of the default config.json
 
-
 ## Default
 
 Minimum configuration to get the bot working 
 
 ### `admins`
 
-``` "admins": ["USERID", "USERID2", "..." ], ```
+``` 
+"admins": []
+```
 
-Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`, No comma after the last `"USERID"` you can have an "unlimited" amount of admins
+This key defines bot administrators and is an empty list for new bots. During [Initial Configuration]
+  (https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration), the starter
+  plugin will add the first administrator "chat id" to this list automatically.
+
+It can also be configured manually, by editing the file and adding chat ids to the list. Example:
+```
+"admins": [
+  "111111111111111111111",
+  "111111111111111111112",
+  "111111111111111111113"
+]
+
+# Note: Chat ids are always numerical, and identify the Hangouts user
+```
+
+Note: A bot can have unlimited administrators.
 
 ### `plugins`
 
 ```
-plugins: []
+"plugins": []
 ```
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading. 
@@ -31,7 +47,7 @@ Developer Note: Plugin names always correspond to their actual file (or folder n
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
 ```
-plugins: ["example"] 
+"plugins": ["example"] 
 
 # loads the base plugin inside plugins/example/ 
 ```
@@ -51,7 +67,7 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
 ```
-plugins: [
+"plugins": [
   "example", 
   "example.example_subplugin1", 
   "example.example_subplugin2"
