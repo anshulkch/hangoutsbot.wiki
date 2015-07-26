@@ -2,6 +2,46 @@
 
 This page will list everything you can add to your config.json (probably stored in ~/.local/share/hangupsbot on linux) and what all of them do, as well as an explanation of the default config.json
 
+## `plugins`
+
+```
+config.plugins: []
+```
+
+This key defines which plugins to load at bot startup as well as the order of plugin loading. 
+  Leaving this unset or a blank list will load all available plugins (and sub-plugins) with arbitrary 
+  startup order (based on filesystem).
+
+### plugins in sub-folders
+
+Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
+  The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
+```
+config.plugin: ["example"] # loads the base plugin inside plugins/example/ 
+```
+
+Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
+  and the structure may resemble the following:
+```
++ plugins
+  + example
+    * __init__.py
+    * example_subplugin1.py
+    * example_subplugin2.py
+```
+
+Sub-plugins are always prefixed with the folder/plugin name. 
+
+To activate the main plugin and its corresponding sub-plugins manually, 
+  use the following configuration:
+```
+config.plugin: ["example", "example.example_subplugin1", "example.example_subplugin2"]
+# it is highly recommended to load the main plugin first before the sub-plugins
+```
+
+Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
+  unset or a blank list.
+
 # Default
 
 ### admins
