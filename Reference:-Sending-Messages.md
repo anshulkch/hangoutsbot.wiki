@@ -1,10 +1,5 @@
 ```
 bot.send_message_parsed('<conversation id>', '<string>', context=None)
-```
-* sends `<string>` to specified `<conversation id>`
-* `<string>` can contain simple html formatting and basic markdown
-
-```
 bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 ```
 * sends `<string>` to specified `<conversation id>`
