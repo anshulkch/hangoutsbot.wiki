@@ -57,9 +57,9 @@ Note: The bot will automatically load all available sub-plugins if the `plugins`
 Minimum configuration to get the bot working 
 
 ### admins
-``` "admins": [], ```
+``` "admins": ["USERID", "USERID2", "..." ], ```
 
-Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`
+Used to define bot administrators, add admins by appending `"USERID",` inside the `[]`, No comma after the last `"USERID"` you can have an "unlimited" amount of admins
 
 ### autoreplies
 
