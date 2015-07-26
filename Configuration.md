@@ -16,7 +16,7 @@ Used to define bot administrators, add admins by appending `"USERID",` inside th
 ### `plugins`
 
 ```
-config.plugins: []
+plugins: []
 ```
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading. 
@@ -31,7 +31,7 @@ Developer Note: Plugin names always correspond to their actual file (or folder n
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
 ```
-plugin: ["example"] 
+plugins: ["example"] 
 
 # loads the base plugin inside plugins/example/ 
 ```
@@ -51,7 +51,7 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
 ```
-plugin: [
+plugins: [
   "example", 
   "example.example_subplugin1", 
   "example.example_subplugin2"
