@@ -35,8 +35,13 @@ Sub-plugins are always prefixed with the folder/plugin name.
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
 ```
-config.plugin: ["example", "example.example_subplugin1", "example.example_subplugin2"]
-# it is highly recommended to load the main plugin first before the sub-plugins
+config.plugin: [
+  "example", 
+  "example.example_subplugin1", 
+  "example.example_subplugin2"
+]
+
+# RECOMMENDATION: ALWAYS load the main plugin first before the sub-plugins
 ```
 
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
