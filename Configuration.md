@@ -48,16 +48,7 @@ After the initial configuration is completed, it is also possible for admins to 
 This key determines whether the bot will respond to user commands when it is started. When set to `false`,
   the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
-This key is supported as a [**per-conversation setting**](#conversations):
-```
-"conversations": {
-  "<conv id>": {
-    "commands_enabled": false
-  }
-}
-
-# note: <conv id> can be acquired via /bot whereami
-```
+This key is supported as a [**per-conversation setting**](#conversations).
 
 ## `conversations`
 
@@ -76,7 +67,7 @@ The `conversations` key is a special key that can hold **per-conversation settin
   apply to a specific conversation ID (`CONV_ID`) and always override the global setting if it is set
   in both places.
 
-To get the conversation ID of a specific conversation, you can use the command: `/bot whereami`
+To get the conversation ID of a conversation, use the command: `/bot whereami`
 
 ## `plugins`
 
