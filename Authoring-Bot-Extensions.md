@@ -28,19 +28,15 @@ As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
   * examples/references:
     * [sinks introduction for developers]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks)
-    * [guide to configuring gitlab push listener]
+    * **[OUTDATED/DEPRECATED]** [guide to configuring gitlab push listener]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver)
-      **OUTDATED AND DEPRECATED**
-    * [guide to configuring google apps script listener]
+    * **[OUTDATED/DEPRECATED]** [guide to configuring google apps script listener]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
-      **OUTDATED AND DEPRECATED**
-    * source code: [receive and post push events into a hangout from github webhook]
+    * **[OUTDATED/DEPRECATED]** source code: [receive and post push events into a hangout from github webhook]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
-      **OUTDATED AND DEPRECATED**
-    * source code: [interbot-messaging (receive replies from Hubot)]
+    * **[OUTDATED/DEPRECATED]** source code: [interbot-messaging (receive replies from Hubot)]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
       (advanced)
-      **OUTDATED AND DEPRECATED**
 
 # Obsolete/Deprecated
 
