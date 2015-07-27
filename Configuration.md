@@ -48,7 +48,7 @@ After the initial configuration is completed, it is also possible for admins to 
 This key determines whether the bot will respond to user commands when it is started. When set to `false`,
   the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
-This key is supported as a **per-conversation setting**:
+This key is supported as a [**per-conversation setting**](conversations):
 ```
 "conversations": {
   "<conv id>": {
@@ -59,19 +59,24 @@ This key is supported as a **per-conversation setting**:
 # note: <conv id> can be acquired via /bot whereami
 ```
 
-Per-conversation settings always override the global setting. As an example, here is a configuration
-  snippet that disables commands everywhere except for admins and users in specific conversations:
+## `conversations`
+
 ```
-"commands_enabled": false,
 "conversations": {
-  "CONVERSATION_ID_1": {
-    "commands_enabled": true
-  },
-  "CONVERSATION_ID_2": {
-    "commands_enabled": true
+  "CONV_ID": {
+    "autoreplies_enabled": false,
+    "commands_enabled": false
   }
 }
+
+# default configuration does nothing as CONV_ID won't match a conversation
 ```
+
+The `conversations` key is a special key that can hold **per-conversation settings**. These settings only
+  apply to a specific conversation ID (`CONV_ID`) and always override the global setting if it is set
+  in both places.
+
+To get the conversation ID of a specific conversation, you can use the command: `/bot whereami`
 
 ## `plugins`
 
@@ -146,6 +151,8 @@ The default configuration for the [**autoreply plugin**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) 
   will allow the bot to reply any message with containing the phrase 
   "hi bot" and "hello bot" with "Hello world!"
+
+Autoreplies keys are supported as [**per-conversation setting**](conversations).
 
 # Others
 
