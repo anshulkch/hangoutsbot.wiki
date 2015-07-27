@@ -48,6 +48,31 @@ After the initial configuration is completed, it is also possible for admins to 
 This key determines whether the bot will respond to user commands when it is started. When set to `false`,
   the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
+This key is supported as a **per-conversation setting**:
+```
+"conversations": {
+  "<conv id>": {
+    "commands_enabled": false
+  }
+}
+
+# note: <conv id> can be acquired via /bot whereami
+```
+
+Per-conversation settings always override the global setting. As an example, here is a configuration
+  snippet that disables commands everywhere except for admins and users in specific conversations:
+```
+"commands_enabled": false,
+"conversations": {
+  "CONVERSATION_ID_1": {
+    "commands_enabled": true
+  },
+  "CONVERSATION_ID_2": {
+    "commands_enabled": true
+  }
+}
+```
+
 ## `plugins`
 
 ```
