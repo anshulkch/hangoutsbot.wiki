@@ -48,7 +48,7 @@ After the initial configuration is completed, it is also possible for admins to 
 This key determines whether the bot will respond to user commands when it is started. When set to `false`,
   the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
-This key is supported as a [**per-conversation setting**](conversations):
+This key is supported as a [**per-conversation setting**](#conversations):
 ```
 "conversations": {
   "<conv id>": {
@@ -152,7 +152,7 @@ The default configuration for the [**autoreply plugin**]
   will allow the bot to reply any message with containing the phrase 
   "hi bot" and "hello bot" with "Hello world!"
 
-Autoreplies keys are supported as [**per-conversation setting**](conversations).
+Autoreplies keys are supported as [**per-conversation setting**](#conversations).
 
 # Others
 
