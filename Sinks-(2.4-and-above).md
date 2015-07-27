@@ -58,13 +58,15 @@ As of 2.4, all exceptions are logged into the bot log.
 
 There is also a set of [simple sink tests]
   (https://github.com/hangoutsbot/hangoutsbot/tree/staging/hangupsbot/tests)
-  that can be adapted to test your own custom sinks.
+  that can be adapted to test your own custom sinks:
 
-## base-send.py
+## [base-send.py](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py)
 
-Source: https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py
+Works with sinks based derived from `BaseBotRequestHandler` e.g. [**sinks.generic.SimpleMessagePoster**]
+  (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py)
 
-Works with sinks based derived from `BaseBotRequestHandler` e.g. **sinks.generic.SimpleMessagePoster**
+Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may
+  prevent this test script from working as intended with those custom sinks.
 
 ```
 usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
