@@ -122,6 +122,18 @@ To activate the main plugin and its corresponding sub-plugins manually,
 # RECOMMENDATION: ALWAYS load the main plugin first before the sub-plugins
 ```
 
+An alternate form is also available that does not require the parent module/folder name. 
+  Please note that using this format is NOT RECOMMENDED and is only intended for 
+  backward-compatibility with older versions of `config.json`
+```
+"plugins": [
+  "example", 
+  "example_subplugin1", 
+  "example_subplugin2"
+]
+
+# Works if there are no other plugin subfolders that has subplugins with same name
+```
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or `null`.
 
