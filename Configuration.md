@@ -119,7 +119,7 @@ To activate the main plugin and its corresponding sub-plugins manually,
   "example.example_subplugin2"
 ]
 
-# RECOMMENDATION: ALWAYS load the main plugin first before the sub-plugins
+# RECOMMENDED: load the main plugin before the sub-plugins
 ```
 
 An alternate form is also available that does not require the parent module/folder name. 
