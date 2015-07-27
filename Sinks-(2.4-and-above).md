@@ -87,5 +87,5 @@ python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --ima
 
 # Reference Documentation
 
-Please the [Class Reference]
+Please the [Class Reference for `BaseBotRequestHandler`]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
