@@ -48,7 +48,8 @@ After the initial configuration is completed, it is also possible for admins to 
 This key determines whether the bot will respond to user commands when it is started. When set to `false`,
   the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
-This key is supported as a [**per-conversation setting**](#conversations).
+This key is supported as a [**per-conversation setting**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
 
 ## `conversations`
 
@@ -67,6 +68,9 @@ The `conversations` key is a special key that can hold **per-conversation settin
   apply to a specific conversation ID (`CONV_ID`) and always override the global setting if it is set
   in both places.
 
+Per-conversation settings are generally used to enable/disable features, and to supply custom 
+  configuration directives, for specific conversations.
+ 
 To get the conversation ID of a conversation, use the command: `/bot whereami`
 
 ## `plugins`
@@ -143,7 +147,8 @@ The default configuration for the [**autoreply plugin**]
   will allow the bot to reply any message with containing the phrase 
   "hi bot" and "hello bot" with "Hello world!"
 
-Autoreplies keys are supported as [**per-conversation setting**](#conversations).
+These keys are supported as [**per-conversation settings**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
 
 # Others
 
