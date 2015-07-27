@@ -54,8 +54,36 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
 
 As of 2.4, all exceptions are logged into the bot log.
 
-There is also a set of [simple sink tests](https://github.com/nylonee/hangupsbot/tree/staging/hangupsbot/tests)
+There is also a set of [simple sink tests]
+  (https://github.com/hangoutsbot/hangoutsbot/tree/staging/hangupsbot/tests)
   that can be adapted to test your own custom sinks.
+
+## base-send.py
+
+Source: https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py
+
+Works with sinks based derived from `BaseBotRequestHandler` e.g. **sinks.generic.SimpleMessagePoster**
+
+```
+usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
+positional arguments:
+  url                   url to send the data
+  content               content to send, quote if it contains spaces
+optional arguments:
+  -h, --help            show this help message and exit
+  -i IMAGEPATH, --imagepath IMAGEPATH
+                        image to send as base64-encoded string
+  -n IMAGEFILENAME, --imagefilename IMAGEFILENAME
+                        image filename
+```
+
+Examples:
+```
+python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!"
+python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --imagepath <image file path>
+
+# replace <conv id> and <image file path> appropriately
+```
 
 # Reference Documentation
 
