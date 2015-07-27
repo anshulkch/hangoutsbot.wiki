@@ -99,7 +99,7 @@ Some complex plugins may be stored inside a sub-folder inside the plugins direct
 ```
 
 Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
-  and the structure may resemble the following:
+  and the file system structure may resemble the following:
 ```
 + plugins
   + example
@@ -139,8 +139,9 @@ An **alternate form** that does not require the parent module/folder name is als
 
 # NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
 ```
-Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
-  unset or `null`.
+
+Note: The bot will automatically load all available plugins and sub-plugins if the `plugins` 
+  key is unset or `null`.
 
 ## `autoreplies_enabled`, `autoreplies`
 
