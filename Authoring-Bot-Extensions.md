@@ -1,56 +1,60 @@
 As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
 
-* [**plugins**](https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring) extend bot commands 
+* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot commands 
   (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
     * [plugin authoring for developers]
-      (https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring)
     * plugin: [adding simple commands and custom triggers] 
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/chance.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
     * plugin: [adding commands with parameters]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/easteregg.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/easteregg.py)
       : `/bot easteregg <parameters ...>`
     * example plugin: [reading and writing user and conversation memory]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/example_memory.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/example_memory.py)
     * example plugin: [watching group chat renames]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/example_printrenames.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/example_printrenames.py)
     * see `_handle_syncrooms_membership_change` in [syncrooms plugin] 
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/plugins/syncrooms.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/syncrooms.py)
       for how to watch for users joining and leaving a group chat
     * handling user typing and watermark (last read) update is demonstrated 
       in the **unittest_statusevents** plugin
     * handling video/voice calls is demonstrated in the **humor_hangoutcalls** plugin
-* [**sinks**](https://github.com/nylonee/hangupsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
+* [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
     * [sinks introduction for developers]
-      (https://github.com/nylonee/hangupsbot/wiki/Sinks)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks)
     * [guide to configuring gitlab push listener]
-      (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver)
+      **OUTDATED AND DEPRECATED**
     * [guide to configuring google apps script listener]
-      (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
+      **OUTDATED AND DEPRECATED**
     * source code: [receive and post push events into a hangout from github webhook]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
+      **OUTDATED AND DEPRECATED**
     * source code: [interbot-messaging (receive replies from Hubot)]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
       (advanced)
+      **OUTDATED AND DEPRECATED**
 
 # Obsolete/Deprecated
 
 These items are preserved for record-keeping purposes.
 
-* [**hooks**](https://github.com/nylonee/hangupsbot/wiki/Hooks) provide low-level 
+* [**hooks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hooks) provide low-level 
   access to bot events such as when a chat is received, renamed, etc.
   * hooks are **DEPRECATED** - **recommend using plugins** instead as plugins are more flexible
     and portable; with identical or even better functionality
   * examples/references:
     * [hooks introduction for developers]
-      (https://github.com/nylonee/hangupsbot/wiki/Hooks)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Hooks)
     * source code: [log all chat events into file]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py)
     * source code: [interbot-messaging (sends chats to Hubot)]
-      (https://github.com/nylonee/hangupsbot/blob/master/hangupsbot/hooks/hubotsend/post.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/hubotsend/post.py)
       (advanced)
