@@ -1,3 +1,8 @@
+**DEPRECATION NOTICE - BE ADVISED THAT THE SINK PATTERN DESCRIBED HERE ARE
+  DEPRECATED AND SHOULD NOT BE USED TO BUILD NEW SINKS. PLEASE USE THE NEW
+  [SINK PATTERN]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+
 Sinks allow the bot to receive external events in the form of JSON-based web
 requests. Presently the bot comes pre-packaged with several sinks:
 * [GitLab webhook sink]
