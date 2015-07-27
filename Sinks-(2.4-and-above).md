@@ -62,11 +62,10 @@ There is also a set of [simple sink tests]
 
 ## [base-send.py](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py)
 
-Works with sinks based derived from `BaseBotRequestHandler` e.g. [**sinks.generic.SimpleMessagePoster**]
-  (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py)
-
-Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may
-  prevent this test script from working as intended with those custom sinks.
+A simple script that can be executed directly from the Python3 interpreter and used to send messages
+  and an optional picture to sinks based on `BaseBotRequestHandler` such as 
+  [**sinks.generic.SimpleMessagePoster**]
+    (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
 
 ```
 usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
@@ -88,6 +87,9 @@ python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --ima
 
 # replace <conv id> and <image file path> appropriately
 ```
+
+Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may
+  prevent this test script from working as intended with those custom sinks.
 
 # Reference Documentation
 
