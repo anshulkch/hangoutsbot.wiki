@@ -7,4 +7,5 @@ To find your bot version, use `/bot version` then check the links below:
   (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.4-and-above))
 * [2.3.4 and below]
   (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.3.4-and-below)) - 
-  *Compatibility notice: Sinks developed for this bot version are generally compatible with 2.4.*
+  **THE SINK PATTERNS DESCRIBED HERE ARE DEPRECATED AND SHOULD NOT BE USED TO
+  DEVELOP NEW SINKS, PLEASE USE THE NEW SINK PATTERN ABOVE** 
