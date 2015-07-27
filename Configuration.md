@@ -122,6 +122,10 @@ To activate the main plugin and its corresponding sub-plugins manually,
 # RECOMMENDED: load the main plugin before the sub-plugins
 ```
 
+Note that in the above configuration, the sub-folder name is both part of the sub-plugin 
+  package path (before the `.`) **and** the prefix of the sub-plugin filename
+  itself (e.g. `example_subplugin1`).
+
 An alternate form is also available that does not require the parent module/folder name. 
   Please note that using this format is NOT RECOMMENDED and is only intended for 
   backward-compatibility with older versions of `config.json`.
