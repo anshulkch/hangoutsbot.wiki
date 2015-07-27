@@ -49,6 +49,12 @@ The rest of this page documents how to setup integration with GitLab and Google 
 
 # GitLab Users: Web Hook Sink/Receiver
 
+**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE
+  USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+
+---
+
 As noted previously, a GitLab-compatible sink is available for posting pushes into
 a hangout - these are the configuration instructions:
 
@@ -90,6 +96,12 @@ a hangout - these are the configuration instructions:
 4. After entering the above, **Add Web Hook**, then test the hook.
 
 # Google Script users: Webhook Sink
+
+**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE
+  USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+
+---
 
 A Google Script sink can be configured, for the user to be able to send messages
 from Google Scripts directly to the bot. These are the configuration instructions:
