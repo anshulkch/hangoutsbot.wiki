@@ -38,11 +38,11 @@ After the initial configuration is completed, it is also possible for admins to 
 ## `plugins`
 
 ```
-"plugins": []
+"plugins": null
 ```
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading. 
-  Leaving this unset or a blank list will load all available plugins (and sub-plugins) with arbitrary 
+  Leaving this unset or `null` will load all available plugins (and sub-plugins) with arbitrary 
   startup order (based on filesystem).
 
 Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
@@ -83,7 +83,7 @@ To activate the main plugin and its corresponding sub-plugins manually,
 ```
 
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
-  unset or a blank list.
+  unset or `null`.
 
 ## `autoreplies_enabled`, `autoreplies`
 
