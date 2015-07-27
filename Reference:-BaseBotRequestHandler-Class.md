@@ -1,5 +1,5 @@
 This is the method documentation for `BaseBotRequestHandler` class, which is the base class
-  used by [sinks]().
+  used by [sinks](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)).
 
 `BaseBotRequestHandler.do_POST()`
 
