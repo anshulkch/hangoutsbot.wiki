@@ -13,6 +13,8 @@ This is the default configuration that is installed with every new bot. It also 
 
 ``` 
 "admins": []
+
+# no admins are configured when bot is first run
 ```
 
 This key defines bot administrators and is an empty list for new bots. During [Initial Configuration]
@@ -39,6 +41,8 @@ After the initial configuration is completed, it is also possible for admins to 
 
 ```
 "plugins": null
+
+# all available plugins loaded when bot is first run
 ```
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading. 
@@ -97,7 +101,9 @@ Note: The bot will automatically load all available sub-plugins if the `plugins`
     ],
     "Hello world!"
   ]
-],
+]
+
+# auto-replies enabled when bot is first run 
 ```
 
 The default configuration for the [**autoreply plugin**]
