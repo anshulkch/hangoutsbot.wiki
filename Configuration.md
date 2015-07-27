@@ -124,7 +124,10 @@ To activate the main plugin and its corresponding sub-plugins manually,
 
 An alternate form is also available that does not require the parent module/folder name. 
   Please note that using this format is NOT RECOMMENDED and is only intended for 
-  backward-compatibility with older versions of `config.json`
+  backward-compatibility with older versions of `config.json`.
+
+In addition, sub-plugins with ambiguous names will not load and will raise a warning
+  during bot initialisation.
 ```
 "plugins": [
   "example", 
@@ -132,7 +135,7 @@ An alternate form is also available that does not require the parent module/fold
   "example_subplugin2"
 ]
 
-# Works if there are no other plugin subfolders that has subplugins with same name
+# NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
 ```
 Note: The bot will automatically load all available sub-plugins if the `plugins` key is 
   unset or `null`.
