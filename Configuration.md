@@ -37,6 +37,17 @@ After the initial configuration is completed, it is also possible for admins to 
   using the `/bot config` command in the [**default**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin) plugin.
 
+## `commands_enabled`
+
+```
+"commands_enabled": true
+
+# user commands are enabled on bot first run
+```
+
+This key determines whether the bot will respond to user commands when it is started. When set to `false`,
+  the bot will ignore all commands except those originating from users configured as [admins](#admins).
+
 ## `plugins`
 
 ```
