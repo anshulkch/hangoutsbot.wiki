@@ -128,10 +128,8 @@ Note that in the above configuration, the sub-folder name is both part of the su
 
 An alternate form is also available that does not require the parent module/folder name. 
   Please note that using this format is NOT RECOMMENDED and is only intended for 
-  backward-compatibility with older versions of `config.json`.
-
-In addition, sub-plugins with ambiguous names will not load and will raise a warning
-  during bot initialisation.
+  backward-compatibility with older versions of `config.json`. Additionally, sub-plugins 
+  with ambiguous names will not load and will raise a warning during bot initialisation.
 ```
 "plugins": [
   "example", 
