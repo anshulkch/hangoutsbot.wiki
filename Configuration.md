@@ -174,7 +174,9 @@ All other keys that can be added to the bot configuration and that are not set b
 
 ## `language`
 
-Allows to set the language of the bot. Default: English (untranslated)
+Optional key to set the language of the bot. 
+
+When not set, the default language is English (untranslated).
 
 Depending on the status of the [translation project](https://github.com/hangoutsbot/hangoutsbot-locales),
   you can set this key to match any of the available language codes such as `de` for German, `sv` for 
