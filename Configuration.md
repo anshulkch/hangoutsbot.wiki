@@ -170,12 +170,12 @@ These keys are supported as [**per-conversation settings**]
 
 # Others
 
-All other things that can be added to the bots configuration, this can be configurations for plugins, or configuration points that may open other functionality for the bot.
+All other keys that can be added to the bot configuration and that are not set by default.
 
 ## `language`
 
-Allows to set the default language of the bot. When unset, the bot messages will be in English.
+Allows to set the default language of the bot. 
 
 Depending on the status of the [translation project](https://github.com/hangoutsbot/hangoutsbot-locales),
-  you can set this key to match any of the available language codes such as `de` for German, `sv` for
-  Swedish, etc.
+  you can set this key to match any of the available language codes such as `de` for German, `sv` for 
+  Swedish, etc. When unset, the bot messages will be in English. 
