@@ -2,10 +2,10 @@
 
 # Requirements
 
-* A functional (and running!) version of [hubot](https://github.com/github/hubot).
+* A functional version of [hubot](https://github.com/github/hubot).
   Configuring this is beyond the scope of this document. Please refer to the
   installation instructions on the GitHub repo.
-* A functional (also running!) copy of hangoutsbot.
+* A functional copy of hangoutsbot with the **webbridge_hubot** plugin activated
 
 # Recommendations
 
@@ -30,27 +30,27 @@
    file (a self-signed one will do!). You will also have to add the conversation id(s) 
    (`"<conv id>"`) you want hubot to monitor. You can identify the conversation id of a chat 
    by using `/bot whereami`. Add the following key (with the appropriate configuration) 
-   into `config.json`:
-```
-  "hubot": [
-    {
-      "certfile": "<path to .pem file>",
-      "name": "127.0.0.1",
-      "port": 8081,
-      "synced_conversations": [
-        "<conv id>",
-        "<conv id>"
-      ],
-      "HUBOT_URL": "http://127.0.0.1:8080/receive/"
-    }
-  ]
-```
+   into `config.json`:  
+   ```json
+   "hubot": [
+     {
+       "certfile": "<path to .pem file>",
+       "name": "127.0.0.1",
+       "port": 8081,
+       "synced_conversations": [
+         "<conv id>",
+         "<conv id>"
+       ],
+       "HUBOT_URL": "http://127.0.0.1:8080/receive/"
+     }
+   ]
+   ```
 
 6. On the console in the hubot server, use the following configuration:
-```
-export HUBOT_HTML_RESPONSE="true"
-export HUBOT_REST_SEND_URL="https://127.0.0.1:8081/"
-```
+  ```bash
+  export HUBOT_HTML_RESPONSE="true"
+  export HUBOT_REST_SEND_URL="https://127.0.0.1:8081/"
+  ```
 
 7. Restart hubot with `bin/hubot --adapter web`. You will not get a shell
    prompt, the server will just start and become non-interactive.
