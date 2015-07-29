@@ -5,9 +5,9 @@ Tagging allows arbitrary string tokens, otherwise known as "tags", to be attache
 The tagging backend supports 3 types of tagging:
 * per-conversation tagging: tag any conversation
 * per-user tagging: tag any user
-* per-conversation-user-override: tag any user in a specific conversation - the tags only applies to the user
-  in that specific conversation, otherwise global per-user tags will be used
-  * Note: Tags assigned via per-conversation-user-override will supersede any per-user tags that 
+* **_per-conversation-user-override_**: tag any user in a specific conversation - the tags only applies to 
+  the user in that specific conversation, otherwise global per-user tags will be used
+  * **Important:** Tags assigned via per-conversation-user-override will supersede any per-user tags that 
     the user might have globally, when inside the specified conversation.
 
 # Basic Tag Manipulation
