@@ -1,33 +1,36 @@
-As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
+As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and sinks:
 
 * [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot commands 
   (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
-    * [plugin authoring for developers]
+    * **Developer Article:** [Plugin Authoring]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring)
     * plugin: [adding simple commands and custom triggers] 
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/chance.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
     * plugin: [adding commands with parameters]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/easteregg.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/easteregg.py)
       : `/bot easteregg <parameters ...>`
     * example plugin: [reading and writing user and conversation memory]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/example_memory.py)
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_memory.py)
     * example plugin: [watching group chat renames]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/example_printrenames.py)
-    * see `_handle_syncrooms_membership_change` in [syncrooms plugin] 
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/plugins/syncrooms.py)
-      for how to watch for users joining and leaving a group chat
-    * handling user typing and watermark (last read) update is demonstrated 
-      in the **unittest_statusevents** plugin
-    * handling video/voice calls is demonstrated in the **humor_hangoutcalls** plugin
-    * using the [**webbridge**]
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_printrenames.py)
+    * example plugin: [monitoring users joining and leaving chat]
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_watchmembers.py)
+    * **unittest_statusevents** plugin: [monitoring user typing and watermark (last read) update]
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/unittest_statusevents.py)
+    * **humor_hangoutcalls** plugin: [detecting start and end of video/voice call] 
+      (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/humor_hangoutcalls.py)
+    * using the [**webbridge** class]
         (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) 
-      feature for two-way communication with [HUBOT](https://hubot.github.com/), essentially
-      [extending hangoutsbot with HUBOT commands]
+      as a base for building plugins that communicate with other web-based services 
+      such as the [webbridge_hubot plugin]
+        (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/webbridge_hubot.py), 
+      which essentially [extends hangoutsbot]
         (https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) 
+      with [HUBOT](https://hubot.github.com/) commands
 * [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
