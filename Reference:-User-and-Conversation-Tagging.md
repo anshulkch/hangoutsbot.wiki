@@ -25,7 +25,8 @@ Requires plugin: **unittest_tags**
   ```text
   /bot tagset user 100000000000000000000 user-tag
   /bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-  /bot tagset convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+  /bot tagset convuser 
+      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
   ```
 
 `tagdel <"conv"|"user"|"convuser"> <id> <tag>`
@@ -38,7 +39,8 @@ Requires plugin: **unittest_tags**
   ```text
   /bot tagdel user 100000000000000000000 user-tag
   /bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-  /bot tagdel convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+  /bot tagdel convuser 
+      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
   ```
 
 ```
