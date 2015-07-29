@@ -1,5 +1,6 @@
-(developers, botmins: actual plugin files are matched to their names, thus the source file for 
-  the **default** plugin is named default**.py** in the `plugins/` folder)
+(Note for Developers & Botmins: Plugin file/folder are matched to their actual names e.g. the **default**
+  plugin can be found as `plugins/default.py`; and **image_linker_reddit** files can be found in the 
+  `plugins/image_linker_reddit/` subfolder)
 
 # Standard Plugins
 
