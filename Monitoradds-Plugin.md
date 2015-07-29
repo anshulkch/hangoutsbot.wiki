@@ -1,10 +1,18 @@
 Requires Plugin: **monitoradds**
 
-Bot will monitor hangouts which have a `"watch_new_adds": true` parameter (or all hangouts if set globally) and issue a warning if a new user is added to a HO by someone who is not either an admin or mod. Mods can be added:
+TO get the bot to monitor user adds in hangouts you must set the following config.json key either
+  globally or as a [**per-conversation**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations) 
+  setting:
+```
+"watch_new_adds": true
+```
+
+The bot will then issue a warning message if a user is added to the watched hangouts by a user who
+  is not an admin, mod or botkeeper. These user types can be added via:
 * globally via `/bot` admin commands or directly editing `config.json`
 * per-conversation by directly editing `config.json`
-
-`config.json` example snippets are available at the bottom of this page.
+* via tags (recommended)
 
 # Admin Commands
 
@@ -14,37 +22,10 @@ Bot will monitor hangouts which have a `"watch_new_adds": true` parameter (or al
 `/bot delmod <user_id>`
 * Remove a single `user_id` from the global mod list
 
-# Snippets for `config.json`
+# Tag Support
 
-## Global
-```
-...,
-"watch_new_adds": true,
-"mods": [
-  "<USER_ID_1>", 
-  "<USER_ID_2>"
-],
-...
-```
+The plugin supports the following **per-user** tags:
+* `botkeeper`
+* `mod`
 
-## Per-Conversation:
-```
-...,
-"conversations": {
-  "<CONV_ID_1>": {
-    "watch_new_adds": true,
-    "mods": [
-      "<USER_ID_1>", 
-      "<USER_ID_2>"
-    ]
-  },
-  "<CONV_ID_2>": {
-    "watch_new_adds": true,
-    "mods": [
-      "<USER_ID_3>", 
-      "<USER_ID_4>"
-    ]
-  }
-},
-...
-```
+Adding these tags to a user are operationally identical to using `/bot addmod`
