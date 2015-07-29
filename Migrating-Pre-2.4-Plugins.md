@@ -5,8 +5,8 @@ It is recommended to port older plugin patterns to the new plugin pattern introd
 # Step-by-step
 
 **Note:** Older plugin patterns will still run on bot version 2.4 and above, but will generate 
- LEGACY notices that are printed to stdout. Developers can use these notices as a rough guide to 
- identify plugins that are still running old code.
+ `LEGACY` and/or `[DEPRECATED]` warnings in the log. Developers can use these notices as a rough 
+ guide to identify plugins that are still running old code.
 
 * For commands and handlers: `register_user_command`, `register_admin_command`, and `register_handler` 
   are now part of the `plugins` package, instead of pre-2.4 `Handlers` parameter.
