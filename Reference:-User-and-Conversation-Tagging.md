@@ -159,7 +159,7 @@ bot.tags.userlist("<conv id>", [[tags]])
 * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
 * called by **unittest_tags**: `/bot tagsuserlist ...`
 
-## `bot.tags.indices`
+# `bot.tags.indices`
 
 Due to usage of JSON as part of the bot's data storage and persistence, the bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
 ```
