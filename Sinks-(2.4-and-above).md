@@ -21,8 +21,9 @@ class SimpleMessagePoster(BaseBotRequestHandler):
     # add class method overrides here
 ```
 
-For more information about overridable methods, please see documentation on [`BaseBotRequestHandler`]
-  (https://github.com/nylonee/hangupsbot/wiki/Sinks-(2.4-and-above)#basebotrequesthandler).
+For more information about overridable methods, please see the [class documentation]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class))
+  for the `BaseBotRequestHandler`
 
 # Configuring Sinks
 
