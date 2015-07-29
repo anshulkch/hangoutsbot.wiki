@@ -49,11 +49,13 @@ All tagging functions are available from the `bot.tags` object:
   * returns `True` on successful removal, `False` if nothing is written to storage
   * setting a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.add("user", "XYZ|123", "testtag")`
+   * called by **unittest_tags**: `/bot tagset ...`
 * `bot.tags.remove(<"user"|"conv">, "<id>", "<tag>")`
   * `<id>` and `<tag>` must match an existing entry to remove
   * returns `True` on successful removal, `False` if nothing is written to storage
   * removing a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.remove("user", "XYZ|123", "testtag")`
+   * called by **unittest_tags**: `/bot tagdel ...`
 * `bot.tags.useractive("<user id>", ["<conv id>"])`
    * return list of active tags for specified `<user id>`, or empty list
    * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
@@ -64,6 +66,16 @@ All tagging functions are available from the `bot.tags` object:
    * returns dict of participating users to tag list (`<chat id>` to `[tags]`), or empty dict
    * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
    * called by **unittest_tags**: `/bot tagsuserlist ...`
+
+## Plugin Source References
+
+To aid plugin developers implement tagging support into their code while maintaining support for legacy/original management commands and configuration methods, here are some links with a short description on what was was done:
+
+* `bot.tags.userlist` used to retrieve list of users with a specific tag:
+  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/monitoradds.py#L41
+  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/restrictedadd.py#L29
+* `bot.tags.useractive` used to check whether a specific user in a conversation has a specific tag:
+  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/autoreply.py#L16
 
 ## `bot.tags.indices`
 
@@ -76,3 +88,4 @@ Due to usage of JSON as part of the bot's data storage and persistent, the bot s
 ```
 
 **These keys should not be modified directly.** Instead, they are manipulated via internal functions `bot.tags.add_to_index()` and `bot.tags.remove_from_index()`. In most cases, as a developer, you will not have to directly manipulate or access the index. This index is refreshed from `memory.json` on every bot restart and is kept up-to-date automatically by the tagging backend.
+
