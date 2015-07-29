@@ -1,6 +1,10 @@
 This section lists all tags that can be added on a **per-user** or 
   **per-conversation-user-override** basis.
 
+For the preliminary guide on how to add and remove tags from users and conversations, please see [Basic Tag Manipulation] (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+
+---
+
 # `autoreplies-disable`
 
 [autoreply]
