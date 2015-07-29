@@ -5,8 +5,10 @@ As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and si
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
-    * **Developer Article:** [Plugin Authoring]
+    * **Developer Article:** [Plugin Authoring for 2.4 and above]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring)
+      * **Developer Article:** [Migrating older plugins for 2.4 and above]
+        (https://github.com/hangoutsbot/hangoutsbot/wiki/Migrating-Pre-2.4-Plugins)
     * **chance** plugin: [adding simple commands and custom triggers] 
       (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
