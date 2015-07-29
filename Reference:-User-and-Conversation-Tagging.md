@@ -12,7 +12,7 @@ The tagging backend supports 3 scopes of tagging:
 
 # Basic Tag Manipulation
 
-Requires Plugin: **unittest_tags**
+Requires plugin: **unittest_tags**
 
 `tagset <"conv"|"user"|"convuser"> <id> <tag>`
 
