@@ -64,8 +64,8 @@ You can also activate autoreplies on a per-conversation basis by specifying the 
 # Tag Support
 
 The plugin supports the following **per-user** tags:
-* `enable-autoreplies` (higher priority than `config.json`)
-* `disable-autoreplies` (highest priority)
+* `autoreplies-enable` (higher priority than `config.json`)
+* `autoreplies-disable` (highest priority)
 
 Therefore, you can disable autoreplies globally with `config["autoreplies_enabled"]` or [per-conversation]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations), and still enable
