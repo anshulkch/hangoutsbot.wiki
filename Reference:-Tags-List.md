@@ -1,13 +1,15 @@
 This section lists all tags that can be added on a **per-user** or 
   **per-conversation-user-override** basis.
 
-# `autoreplies-disable`
+# `autoreplies-*`
+
+## `autoreplies-disable`
 
 [autoreply]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
   Switch off auto-replies for this user regardless of the global or per-conversation configuration
 
-# `autoreplies-enable`
+## `autoreplies-enable`
 
 [autoreply]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
