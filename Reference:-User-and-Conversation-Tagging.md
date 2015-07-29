@@ -71,7 +71,7 @@ All tagging functions are available from the `bot.tags` object:
 
 ## `bot.tags.indices`
 
-Due to usage of JSON as part of the bot's data storage and persistent, the bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
+Due to usage of JSON as part of the bot's data storage and persistence, the bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
 ```
 * `bot.tags.indices["user-tags"]`
 * `bot.tags.indices["tag-users"]`
