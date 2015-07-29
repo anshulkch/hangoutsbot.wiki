@@ -1,3 +1,15 @@
+# `autoreplies-disable`
+
+[Autoreply]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
+  Switch off auto-replies for this user regardless of the global or per-conversation configuration
+
+# `autoreplies-enable`
+
+[Autoreply]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
+  Switch on auto-replies for this user regardless of the global or per-conversation configuration
+
 # `botkeeper`
 
 [Restricted Add]
@@ -7,18 +19,6 @@
 [Monitor Adds]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) -
   Botkeepers are authorised to add new users into a hangout
-
-# `disable-autoreplies`
-
-[Autoreply]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
-  Switch off auto-replies for this user regardless of the global or per-conversation configuration
-
-# `enable-autoreplies`
-
-[Autoreply]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) -
-  Switch on auto-replies for this user regardless of the global or per-conversation configuration
 
 # `mod`
 
