@@ -1,1 +1,78 @@
-Placeholder
+Tagging allows arbitrary string tokens, otherwise known as "tags", to be attached to users and conversations. These tags can then be retrieved by plugins to enable/disable special behaviours. It is intended to reduce the need for customised user/conversation management commands, and eliminate the need for direct editing of `config.json`.
+
+# Tagging Types
+
+The tagging backend supports 3 types of tagging:
+* per-conversation tagging: tag any conversation
+* per-user tagging: tag any user
+* per-conversation-user-override: tag any user in a specific conversation - the tags only applies to the user
+  in that specific conversation, otherwise global per-user tags will be used
+  * Note: Tags assigned via per-conversation-user-override will supersede any per-user tags that 
+    the user might have globally, when inside the specified conversation.
+
+# basic tag manipulation
+
+Requires Plugin: **unittest_tags**
+
+`tagset <"conv"|"user"|"convuser"> <id> <tag>`
+
+* Adds <tag> to specified `conv`ersation or `user` <id>
+* If `convuser` is specified, then <id> must be of format: <conv id>|<user id> - this creates a 
+  **per-conversation-user-override** - the tag will only apply to the user when the user is in the 
+  specified conversation
+
+`tagdel <"conv"|"user"|"convuser"> <id> <tag>`
+
+* Removes <tag> from specified `conv`ersation or `user` <id>
+* If `convuser` is specified, then <id> must be of format: <conv id>|<chat id> - this removes a 
+  **per-conversation-user-override**
+
+`tagindexdump`
+
+* Dumps the state of `bot.tags.indices`, mainly for debugging
+
+`tagsuser <user id> [<conv id>]`
+
+* Outputs all applicable tags for `<user id>` for specified `<conv id>` or globally - the extra
+  context of `<conv id>` is important, as a user may have an active **per-conversation-user-override**,
+  which can override global tags
+
+`tagsuserlist <conv id> [<tag> [<tag>] ...]`
+
+* Returns a list of all user ids and any active tags for `<conv id>`, filtered by `<tag>` if supplied -
+  if multiple `<tag>` parameters are supplied, then the user must have all matching `<tag>` items.
+ 
+# `bot.tags`
+
+All tagging functions are available from the `bot.tags` object:
+* `bot.tags.add(<"user"|"conv">, "<id>", "<tag>")`
+  * returns `True` on successful removal, `False` if nothing is written to storage
+  * setting a **per-conversation-user-override**: `<id>` must be a string of the following 
+    format: `convid|userid` e.g. `bot.tags.add("user", "XYZ|123", "testtag")`
+* `bot.tags.remove(<"user"|"conv">, "<id>", "<tag>")`
+  * `<id>` and `<tag>` must match an existing entry to remove
+  * returns `True` on successful removal, `False` if nothing is written to storage
+  * removing a **per-conversation-user-override**: `<id>` must be a string of the following 
+    format: `convid|userid` e.g. `bot.tags.remove("user", "XYZ|123", "testtag")`
+* `bot.tags.useractive("<user id>", ["<conv id>"])`
+   * return list of active tags for specified `<user id>`, or empty list
+   * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
+     for the `<user id>` and `<conv id>` and is **highly-recommended**
+     * if no `<conv id>` is supplied, only the user's global tags (if any) will be returned
+   * called by **unittest_tags**: `/bot tagsuser ...`
+* `bot.tags.userlist("<conv id>", [[tags]])`
+   * returns dict of participating users to tag list (`<chat id>` to `[tags]`), or empty dict
+   * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
+   * called by **unittest_tags**: `/bot tagsuserlist ...`
+
+## `bot.tags.indices`
+
+Due to usage of JSON as part of the bot's data storage and persistent, the bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
+```
+* `bot.tags.indices["user-tags"]`
+* `bot.tags.indices["tag-users"]`
+* `bot.tags.indices["conv-tags"]`
+* `bot.tags.indices["tag-convs"]` 
+```
+
+**These keys should not be modified directly.** Instead, they are manipulated via internal functions `bot.tags.add_to_index()` and `bot.tags.remove_from_index()`. In most cases, as a developer, you will not have to directly manipulate or access the index. This index is refreshed from `memory.json` on every bot restart and is kept up-to-date automatically by the tagging backend.
