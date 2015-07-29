@@ -1,18 +1,25 @@
 Requires Plugin: **monitoradds**
 
-TO get the bot to monitor user adds in hangouts you must set the following config.json key either
-  globally or as a [**per-conversation**]
+This plugin allows the bot to watch user adds in conversations and send message warnings if an 
+  unauthorised user adds them.
+
+To activate bot monitoring you must set the following `config.json` key either globally or 
+  as a [**per-conversation**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations) 
   setting:
 ```
 "watch_new_adds": true
 ```
 
-The bot will then issue a warning message if a user is added to the watched hangouts by a user who
-  is not an admin, mod or botkeeper. These user types can be added via:
-* globally via `/bot` admin commands or directly editing `config.json`
-* per-conversation by directly editing `config.json`
-* via tags (recommended)
+The bot will then issue a warning message if a user is added to the "watched" hangouts by another 
+  user who is not an admin, mod or botkeeper. 
+
+Different user types can be added via:
+* via tags (recommended for botkeepers and mods)
+* via bot commands (works for admins, botkeepers and mods)
+* directly editing `config.json` (admins)
+
+Depending on the method used, you will be able to set a user type globally, per-user or per-conversation.
 
 # Admin Commands
 
