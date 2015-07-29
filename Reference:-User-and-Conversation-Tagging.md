@@ -14,6 +14,8 @@ The tagging backend supports 3 scopes of tagging:
 
 Requires plugin: **unittest_tags**
 
+---
+
 `tagset <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Adds <tag> to specified `conv`ersation or `user` <id>
@@ -26,8 +28,11 @@ Requires plugin: **unittest_tags**
 ```
 /bot tagset user 100000000000000000000 user-tag
 /bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-/bot tagset convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+/bot tagset convuser 
+  AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
 ```
+
+---
 
 `tagdel <"conv"|"user"|"convuser"> <id> <tag>`
 
@@ -40,12 +45,17 @@ Requires plugin: **unittest_tags**
 ```
 /bot tagdel user 100000000000000000000 user-tag
 /bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-/bot tagdel convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+/bot tagdel 
+  convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
 ```
+
+---
 
 `tagindexdump`
 
 * Dumps the state of `bot.tags.indices`, mainly for debugging
+
+---
 
 `tagsuser <user id> [<conv id>]`
 
@@ -53,10 +63,14 @@ Requires plugin: **unittest_tags**
   context of `<conv id>` is important, as a user may have an active **per-conversation-user-override**,
   which can override global tags
 
+---
+
 `tagsuserlist <conv id> [<tag> [<tag>] ...]`
 
 * Returns a list of all user ids and any active tags for `<conv id>`, filtered by `<tag>` if supplied -
   if multiple `<tag>` parameters are supplied, then the user must have all matching `<tag>` items.
+
+---
  
 # `bot.tags`
 
