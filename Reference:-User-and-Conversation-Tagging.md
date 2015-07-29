@@ -51,6 +51,21 @@ Requires plugin: **unittest_tags**
 
 ---
 
+```
+tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
+```
+
+* Purge bot memory of specified object type identified by `<id>`, or everything if `ALL` specified -
+  **HANDLE WITH CARE!**
+* Types:
+  * `user` will purge both global per-user tags **and** per-conversation-user-overrides
+  * `conv` will **not** purge per-conversation-user-overrides
+  * `tag` will purge matching tags in users, conversations and per-conversation-user-overrides - use `usertag`
+    and `convtag` if you only intend to purge one or the other
+  * `ALL` must be specified in ALL-CAPS and will clear all objects of the specified type
+
+---
+
 `tagindexdump`
 
 * Dumps the state of `bot.tags.indices`, mainly for debugging
