@@ -1,6 +1,6 @@
 Tagging allows arbitrary string tokens, otherwise known as "tags", to be attached to users and conversations. These tags can then be retrieved by plugins to [enable/disable special behaviours](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Tags-List). It is intended to reduce the need for customised user/conversation management commands, and eliminate the need for direct editing of `config.json`.
 
-# Tagging Scopes
+# Tag Scopes
 
 The tagging backend supports 3 scopes of tagging:
 * **per-conversation** tagging: tag any conversation
