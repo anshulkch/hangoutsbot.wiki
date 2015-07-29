@@ -39,9 +39,9 @@ As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
     * **[OUTDATED/DEPRECATED]** source code: [receive and post push events into a hangout from github webhook]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
-    * **[OUTDATED/DEPRECATED]** source code: [interbot-messaging (receive replies from Hubot)]
+    * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (receive replies from Hubot)]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
-      (advanced)
+      (advanced)~~
 
 # Obsolete/Deprecated
 
@@ -56,6 +56,6 @@ These items are preserved for record-keeping purposes.
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Hooks)
     * source code: [log all chat events into file]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py)
-    * source code: [interbot-messaging (sends chats to Hubot)]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/hubotsend/post.py)
+    * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (sends chats to Hubot)]
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/hubotsend/post.py)~~
       (advanced)
