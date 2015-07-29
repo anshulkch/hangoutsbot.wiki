@@ -6,6 +6,7 @@
   Configuring this is beyond the scope of this document. Please refer to the
   installation instructions on the GitHub repo.
 * A functional copy of hangoutsbot with the **webbridge_hubot** plugin activated
+* A copy of the [forked hubot-web](https://github.com/hangoutsbot/hubot-web) adapter
 
 # Recommendations
 
@@ -15,15 +16,13 @@
 # Setup
 
 1. `git clone` ALL THE THINGS (as usual).
-2. `git submodule update --init hubot-web` to retrieve the forked copy of
-   hubot-web that is compatible with hangoutsbot.
-3. Proceed to your hubot folder, and execute `npm install hubot-web` - this
+2. Proceed to your hubot folder, and execute `npm install hubot-web` - this
    acquires the dependencies for [hubot-web](https://www.npmjs.com/package/hubot-web)
    and installs the npm version (which we will modify shortly).
-4. Important: Overwrite the installed version of
+3. Important: Overwrite the installed version of
    `hubot/node_modules/hubot-web/index.coffee` with `hubot-web/index.coffee`
-   from the forked version inside the submodule.
-5. You will now add a custom sink configuration by modifying your hangoutsbot `config.json`.
+   from the [forked version](https://github.com/hangoutsbot/hubot-web)
+4. You will now add a custom sink configuration by modifying your hangoutsbot `config.json`.
    As like [any other sink]
     (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)#configuring-sinks), 
    you will need to replace `<path to .pem file>` with the actual path to your SSL/TLS cert 
@@ -46,15 +45,15 @@
    ]
    ```
 
-6. On the console in the hubot server, use the following configuration:
+5. On the console in the hubot server, use the following configuration:
   ```bash
   export HUBOT_HTML_RESPONSE="true"
   export HUBOT_REST_SEND_URL="https://127.0.0.1:8081/"
   ```
 
-7. Restart hubot with `bin/hubot --adapter web`. You will not get a shell
+6. Restart hubot with `bin/hubot --adapter web`. You will not get a shell
    prompt, the server will just start and become non-interactive.
-8. Restart hangupsbot, and ensure that the new sink and hook starts properly.
+7. Restart hangupsbot, and ensure that the new sink and hook starts properly.
 
 # Testing
 
