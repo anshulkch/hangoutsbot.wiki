@@ -7,10 +7,10 @@ As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and si
   * examples/references:
     * **Developer Article:** [Plugin Authoring]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring)
-    * plugin: [adding simple commands and custom triggers] 
+    * **chance** plugin: [adding simple commands and custom triggers] 
       (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
-    * plugin: [adding commands with parameters]
+    * **easteregg** plugin: [adding commands with parameters]
       (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/easteregg.py)
       : `/bot easteregg <parameters ...>`
     * example plugin: [reading and writing user and conversation memory]
