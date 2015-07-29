@@ -4,12 +4,13 @@ The bot stores a persistent memory of all conversations in `memory.json` under t
   The memory of each conversation is updated each time the bot is run and for every event 
   that occurs during the bot's operation. The structure of the "convmem" is directly accessible 
   via `bot.conversations.catalog`, and is as follows:
-```
+
+```py
 bot.conversations.catalog = bot.memory["convmem"] = {
   '<conversation id>' : {
-    "source": "init", // or event
+    "source": "init", # or event
     "title": "<conversation title>",
-    "type": "GROUP", // or ONE_TO_ONE
+    "type": "GROUP", # or ONE_TO_ONE
     "updated": "20150101000000",
     "participants": [
       "<user chat id>",
@@ -26,7 +27,7 @@ The hangups User object is also cached in the "user_data" key in `memory.json`. 
   each time a conversation event occurs, if there are any changes in the user list and/or individual user
   attributes.
 
-```
+```py
 bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   "chat_id": "<user chat id>",
   "gaia_id": "<user gaia id>",
@@ -34,10 +35,10 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   "full_name": "<user full name>",
   "emails": [
     "<user email 1>"
-  ], // or []
-  "photo_url": "<user photo url>", // or null
-  "is_self": false, // true for bot account
-  "is_definitive": false, // true if canonical record from API query or hangups
+  ], # or []
+  "photo_url": "<user photo url>", # or null
+  "is_self": false, # true for bot account
+  "is_definitive": false, # true if canonical record from API query or hangups
   "updated": "20150101000000",
 }
 ```
@@ -88,14 +89,15 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
     * incomplete for less active users
     * additional fields: `emails`, `photo url`, `first_name`
 * each user object in the list will **always** have the following values set properly:
-```
-user
-  .id_
-    .chat_id
-    .gaia_id
-  .full_name
-  .is_self
-```
+  ```Text
+  user
+    .id_
+      .chat_id
+      .gaia_id
+    .full_name
+    .is_self
+  ```
+
 * never returns the bot's own user details, please see [`bot.user_self()`]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/%60bot%60-functions-for-developers)
 
@@ -111,13 +113,14 @@ user
   object from permanent conversation memory if not found. if the user still cannot be found,
   will return a user with name "unknown user"
 * the user object will **always** have the following values set properly:
-```
-user
-  .id_
-    .chat_id
-    .gaia_id
-  .full_name
-  .is_self
-```
+  ```Text
+  user
+    .id_
+      .chat_id
+      .gaia_id
+    .full_name
+    .is_self
+  ```
+
 * depending on the source the user object may also have the following fields set correctly: 
   `emails`, `photo url`, `first_name`
