@@ -60,3 +60,14 @@ You can also activate autoreplies on a per-conversation basis by specifying the 
 
 `/bot autoreply remove [['question'], 'answer']`
 * Bot will remove an autoreply
+
+# Tag Support
+
+The plugin supports the following **per-user** tags:
+* `enable-autoreplies` (higher priority than `config.json`)
+* `disable-autoreplies` (highest priority)
+
+Therefore, you can disable autoreplies globally with `config["autoreplies_enabled"]` or [per-conversation]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations), and still enable
+  individual users with the `enable-autoreplies` tag, or enable autoreplies globally/per-conversation, and
+  disable it on per-user basis with the `disable-autoreplies` tag.
