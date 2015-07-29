@@ -84,23 +84,40 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
 # `bot.tags`
 
 All tagging functions are available from the `bot.tags` object:
-* `bot.tags.add(<"user"|"conv"|"convuser">, "<id>", "<tag>")`
+* `bot.tags.add("<type>", "<id>", "<tag>")`
+  * `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
+    * `user` adds a **global per-user** `<tag>`
+    * `conv` adds a **global per-conversation** `<tag>`
+    * `convuser` adds a **per-conversation-user-override** `<tag>`
+      * `<id>` must be format `convid|userid` e.g. `XYZ|123`
   * returns `True` on successful removal, `False` if nothing is written to storage
-  * setting a **per-conversation-user-override**: `<id>` must be a string of the following 
-    format: `convid|userid` e.g. `bot.tags.add("user", "XYZ|123", "testtag")`
   * exception handling:
     * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
     * raises `ValueError` if `convid`, `userid` does not exist
   * called by **unittest_tags**: `/bot tagset ...`
-* `bot.tags.remove(<"user"|"conv"|"convuser">, "<id>", "<tag>")`
-  * `<id>` and `<tag>` must match an existing entry to remove
+* `bot.tags.remove("<type>", "<id>", "<tag>")`
+  * `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
+    * `user` removes a **global per-user** `<tag>`
+    * `conv` removes a **global per-conversation** `<tag>`
+    * `convuser` removes a **per-conversation-user-override** `<tag>`
+      * `<id>` must be format `convid|userid` e.g. `XYZ|123`
+  * `<id>` and `<tag>` must match an existing entry type to remove
   * returns `True` on successful removal, `False` if nothing is written to storage
-  * removing a **per-conversation-user-override**: `<id>` must be a string of the following 
-    format: `convid|userid` e.g. `bot.tags.remove("user", "XYZ|123", "testtag")`
   * exception handling:
     * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
     * raises `ValueError` if `convid`, `userid` does not exist
   * called by **unittest_tags**: `/bot tagdel ...`
+* `bot.tags.purge(<type>, <id|"ALL">)`
+  * `type` can be string `"user"`, `"conv"`, `"convuser"`, `"tag"`, `"usertag"`, or `"convtag"`:
+    * `user` will purge both global per-user tags **and** per-conversation-user-overrides
+    * `conv` will **not** purge per-conversation-user-overrides
+    * `tag` will purge matching tags in users, conversations and per-conversation-user-overrides - use `usertag`
+       and `convtag` if you only intend to purge one or the other
+    * `ALL` must be specified in ALL-CAPS and will clear all objects of the specified `<type>`
+  * exception handling:
+    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+    * raises `ValueError` if a `convid`, `userid` does not exist
+  * called by **unittest_tags**: `/bot tagspurge ...`
 * `bot.tags.useractive("<user id>", ["<conv id>"])`
    * return list of active tags for specified `<user id>`, or empty list
    * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
