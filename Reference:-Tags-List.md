@@ -1,3 +1,6 @@
+This section lists all tags that can be added on a **per-user** or 
+  **per-conversation-user-override** basis.
+
 # `autoreplies-disable`
 
 [autoreply]
