@@ -12,7 +12,7 @@ If added into a conversation, it will warn the user adding it, then
 Note: In this mode, it is still possible to bypass the check by creating a new
   group conversation, and adding the bot as part of the initial list of users.
 
-# Strict Behaviour (via `config.json` flag)
+## Strict Behaviour
 
 If `config.strict_botkeeper_check` is set to `true` (default: `false`), the 
   bot will also check any conversations it is participating in, every 60 seconds 
@@ -34,6 +34,10 @@ Enabling this mode will effectively only make the bot available to conversations
 * WARNING: removing a botkeeper may cause the bot to leave conversations 
   where no admin or another botkeeper is present
 
+# Tag Support
+
+Supports **per-user** tag: 
+* `botkeeper` 
 
  
 
