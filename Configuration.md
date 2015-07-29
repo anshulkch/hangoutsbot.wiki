@@ -189,27 +189,16 @@ Note: This setting takes precedence over the environment variable `HANGOUTSBOT_L
 Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin)
 
-```
-"mods": [
-  "211111111111111111111",
-  "211111111111111111112"
-]
-```
-
 This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
-Note: Use of the `mod` key is no longer recommended, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as mods instead.
+Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as mods instead.
 
 ## `watch_new_adds`
 
-Turns on user add monitoring [Monitor Adds]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin)
+Determines the state of user add monitoring by the [Monitor Adds]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
 
 This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
-
-```
-"watch_new_adds": true
-```
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
