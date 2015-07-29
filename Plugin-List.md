@@ -1,6 +1,6 @@
 (Note for Developers & Botmins: Plugin file/folder are matched to their actual names e.g. the **default**
-  plugin can be found as `plugins/default.py`; and **image_linker_reddit** files can be found in the 
-  `plugins/image_linker_reddit/` subfolder)
+  plugin can be found as `plugins/default.py`; and the **image_linker_reddit** plugin files can be found 
+  in the `plugins/image_linker_reddit/` subfolder)
 
 # Standard Plugins
 
