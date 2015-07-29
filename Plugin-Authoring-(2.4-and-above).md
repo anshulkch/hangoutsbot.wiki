@@ -196,7 +196,8 @@ Registers a function to handle an `event`:
 * *hangups.ChatMessageEvent*
 * *hangups.RenameEvent*
 * *hangups.MembershipChangeEvent*
-* any string-based `type` supported by `plugins.register_handler`
+* any string-based `type` supported by [`plugins.register_handler`]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#supported-eventshandlers)
 
 The handler function must be of the form `function(bot, event)` - the 2-parameter signature differs from
   the 3-parameter signature of functions registered by `plugins.register_handler`.
