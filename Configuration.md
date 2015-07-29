@@ -37,6 +37,31 @@ After the initial configuration is completed, it is also possible for admins to 
   using the `/bot config` command in the [**default**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin) plugin.
 
+## `autoreplies_enabled`, `autoreplies`
+
+```
+"autoreplies_enabled": true,
+"autoreplies": [
+  [
+    [
+      "hi bot",
+      "hello bot"
+    ],
+    "Hello world!"
+  ]
+]
+
+# auto-replies enabled when bot is first run 
+```
+
+The default configuration for the [**autoreply plugin**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) 
+  will allow the bot to reply any message with containing the phrase 
+  "hi bot" and "hello bot" with "Hello world!"
+
+These keys are supported as [**per-conversation settings**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+
 ## `commands_enabled`
 
 ```
@@ -143,31 +168,6 @@ An **alternate form** that does not require the parent module/folder name is als
 Note: The bot will automatically load all available plugins and sub-plugins if the `plugins` 
   key is unset or `null`.
 
-## `autoreplies_enabled`, `autoreplies`
-
-```
-"autoreplies_enabled": true,
-"autoreplies": [
-  [
-    [
-      "hi bot",
-      "hello bot"
-    ],
-    "Hello world!"
-  ]
-]
-
-# auto-replies enabled when bot is first run 
-```
-
-The default configuration for the [**autoreply plugin**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) 
-  will allow the bot to reply any message with containing the phrase 
-  "hi bot" and "hello bot" with "Hello world!"
-
-These keys are supported as [**per-conversation settings**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
-
 # Others
 
 All other keys that can be added to the bot configuration and that are not set by default.
@@ -183,3 +183,33 @@ Depending on the status of the [translation project](https://github.com/hangouts
   Swedish, etc.
 
 Note: This setting takes precedence over the environment variable `HANGOUTSBOT_LOCALE`
+
+## `mods`
+
+Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin)
+
+```
+"mods": [
+  "211111111111111111111",
+  "211111111111111111112"
+]
+```
+
+This key is supported as a [**per-conversation setting**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+
+Note: Use of the `mod` key is no longer recommended, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as mods instead.
+
+## `watch_new_adds`
+
+Turns on user add monitoring [Monitor Adds]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin)
+
+This key is supported as a [**per-conversation setting**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+
+```
+"watch_new_adds": true
+```
+
