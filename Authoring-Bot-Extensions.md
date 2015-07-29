@@ -23,6 +23,11 @@ As of 2.4, the bot supports two kinds of "extensions": plugins and sinks:
     * handling user typing and watermark (last read) update is demonstrated 
       in the **unittest_statusevents** plugin
     * handling video/voice calls is demonstrated in the **humor_hangoutcalls** plugin
+    * using the [**webbridge**]
+        (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) 
+      feature for two-way communication with [HUBOT](https://hubot.github.com/), essentially
+      [extending hangoutsbot with HUBOT commands]
+        (https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) 
 * [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
