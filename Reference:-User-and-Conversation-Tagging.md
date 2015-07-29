@@ -176,7 +176,7 @@ Due to usage of JSON as part of the bot's data storage and persistence, the bot 
 To aid plugin developers implement tagging support into their code while maintaining support for legacy/original management commands and configuration methods, here are some links with a short description on what was was done:
 
 * `bot.tags.userlist` used to retrieve list of users with a specific tag:
-  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/monitoradds.py#L41
-  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/restrictedadd.py#L29
+  * https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/monitoradds.py#L37
+  * https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/restrictedadd.py#L29
 * `bot.tags.useractive` used to check whether a specific user in a conversation has a specific tag:
-  * https://github.com/hangoutsbot/hangoutsbot/blob/framework/tags/hangupsbot/plugins/autoreply.py#L16
+  * https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/autoreply.py#L16
