@@ -81,7 +81,7 @@ Due to usage of JSON as part of the bot's data storage and persistent, the bot s
 
 **These keys should not be modified directly.** Instead, they are manipulated via internal functions `bot.tags.add_to_index()` and `bot.tags.remove_from_index()`. In most cases, as a developer, you will not have to directly manipulate or access the index. This index is refreshed from `memory.json` on every bot restart and is kept up-to-date automatically by the tagging backend.
 
-# Plugin Source References
+# Plugin Source Examples
 
 To aid plugin developers implement tagging support into their code while maintaining support for legacy/original management commands and configuration methods, here are some links with a short description on what was was done:
 
