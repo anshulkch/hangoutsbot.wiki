@@ -17,14 +17,14 @@ Requires Plugin: **unittest_tags**
 `tagset <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Adds <tag> to specified `conv`ersation or `user` <id>
-* If `convuser` is specified, then <id> must be of format: <conv id>|<user id> - this creates a 
+* If `convuser` is specified, then <id> must be of format: `<conv id>|<user id>` - this creates a 
   **per-conversation-user-override** - the tag will only apply to the user when the user is in the 
   specified conversation
 
 `tagdel <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Removes <tag> from specified `conv`ersation or `user` <id>
-* If `convuser` is specified, then <id> must be of format: <conv id>|<chat id> - this removes a 
+* If `convuser` is specified, then <id> must be of format: `<conv id>|<chat id>` - this removes a 
   **per-conversation-user-override**
 
 `tagindexdump`
