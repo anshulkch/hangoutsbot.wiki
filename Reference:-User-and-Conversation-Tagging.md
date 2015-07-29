@@ -84,18 +84,22 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
 # `bot.tags`
 
 All tagging functions are available from the `bot.tags` object:
-* `bot.tags.add(<"user"|"conv">, "<id>", "<tag>")`
+* `bot.tags.add(<"user"|"conv"|"convuser">, "<id>", "<tag>")`
   * returns `True` on successful removal, `False` if nothing is written to storage
   * setting a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.add("user", "XYZ|123", "testtag")`
-  * raises ValueError if `convid`, `userid` does not exist
+  * exception handling:
+    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+    * raises `ValueError` if `convid`, `userid` does not exist
   * called by **unittest_tags**: `/bot tagset ...`
-* `bot.tags.remove(<"user"|"conv">, "<id>", "<tag>")`
+* `bot.tags.remove(<"user"|"conv"|"convuser">, "<id>", "<tag>")`
   * `<id>` and `<tag>` must match an existing entry to remove
   * returns `True` on successful removal, `False` if nothing is written to storage
   * removing a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.remove("user", "XYZ|123", "testtag")`
-  * raises ValueError if `convid`, `userid` does not exist
+  * exception handling:
+    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+    * raises `ValueError` if `convid`, `userid` does not exist
   * called by **unittest_tags**: `/bot tagdel ...`
 * `bot.tags.useractive("<user id>", ["<conv id>"])`
    * return list of active tags for specified `<user id>`, or empty list
