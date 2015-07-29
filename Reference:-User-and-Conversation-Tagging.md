@@ -83,51 +83,81 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
  
 # `bot.tags`
 
-All tagging functions are available from the `bot.tags` object:
-* `bot.tags.add("<type>", "<id>", "<tag>")`
-  * `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
-    * `user` adds a **global per-user** `<tag>`
-    * `conv` adds a **global per-conversation** `<tag>`
-    * `convuser` adds a **per-conversation-user-override** `<tag>`
-      * `<id>` must be format `convid|userid` e.g. `XYZ|123`
-  * returns `True` on successful removal, `False` if nothing is written to storage
-  * exception handling:
-    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
-    * raises `ValueError` if `convid`, `userid` does not exist
-  * called by **unittest_tags**: `/bot tagset ...`
-* `bot.tags.remove("<type>", "<id>", "<tag>")`
-  * `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
-    * `user` removes a **global per-user** `<tag>`
-    * `conv` removes a **global per-conversation** `<tag>`
-    * `convuser` removes a **per-conversation-user-override** `<tag>`
-      * `<id>` must be format `convid|userid` e.g. `XYZ|123`
-  * `<id>` and `<tag>` must match an existing entry type to remove
-  * returns `True` on successful removal, `False` if nothing is written to storage
-  * exception handling:
-    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
-    * raises `ValueError` if `convid`, `userid` does not exist
-  * called by **unittest_tags**: `/bot tagdel ...`
-* `bot.tags.purge(<type>, <id|"ALL">)`
-  * `type` can be string `"user"`, `"conv"`, `"convuser"`, `"tag"`, `"usertag"`, or `"convtag"`:
-    * `user` will purge both global per-user tags **and** per-conversation-user-overrides
-    * `conv` will **not** purge per-conversation-user-overrides
-    * `tag` will purge matching tags in users, conversations and per-conversation-user-overrides - use `usertag`
-       and `convtag` if you only intend to purge one or the other
-    * `ALL` must be specified in ALL-CAPS and will clear all objects of the specified `<type>`
-  * exception handling:
-    * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
-    * raises `ValueError` if a `convid`, `userid` does not exist
-  * called by **unittest_tags**: `/bot tagspurge ...`
-* `bot.tags.useractive("<user id>", ["<conv id>"])`
-   * return list of active tags for specified `<user id>`, or empty list
-   * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
-     for the `<user id>` and `<conv id>` and is **highly-recommended**
-     * if no `<conv id>` is supplied, only the user's global tags (if any) will be returned
-   * called by **unittest_tags**: `/bot tagsuser ...`
-* `bot.tags.userlist("<conv id>", [[tags]])`
-   * returns dict of participating users to tag list (`<chat id>` to `[tags]`), or empty dict
-   * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
-   * called by **unittest_tags**: `/bot tagsuserlist ...`
+All tagging functions are available from the `bot.tags` object.
+
+## adding a tag
+
+```
+bot.tags.add("<type>", "<id>", "<tag>"
+```
+
+* `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
+  * `user` adds a **global per-user** `<tag>`
+  * `conv` adds a **global per-conversation** `<tag>`
+  * `convuser` adds a **per-conversation-user-override** `<tag>`
+    * `<id>` must be format `convid|userid` e.g. `XYZ|123` 
+* returns `True` on successful removal, `False` if nothing is written to storage
+* exception handling:
+  * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+  * raises `ValueError` if `convid`, `userid` does not exist
+* called by **unittest_tags**: `/bot tagset ...`
+
+## removing a tag
+
+```
+bot.tags.remove("<type>", "<id>", "<tag>")
+```
+
+* `<type>` can be string `"user"`, `"conv"`, or `"convuser"`:
+  * `user` removes a **global per-user** `<tag>`
+  * `conv` removes a **global per-conversation** `<tag>`
+  * `convuser` removes a **per-conversation-user-override** `<tag>`
+    * `<id>` must be format `convid|userid` e.g. `XYZ|123`
+* `<id>` and `<tag>` must match an existing entry type to remove
+* returns `True` on successful removal, `False` if nothing is written to storage
+* exception handling:
+  * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+  * raises `ValueError` if `convid`, `userid` does not exist
+* called by **unittest_tags**: `/bot tagdel ...`
+
+## purging tag groups and object types
+
+```
+bot.tags.purge(<type>, <id|"ALL">)
+```
+
+* `type` can be string `"user"`, `"conv"`, `"convuser"`, `"tag"`, `"usertag"`, or `"convtag"`:
+  * `user` will purge both global per-user tags **and** per-conversation-user-overrides
+  * `conv` will **not** purge per-conversation-user-overrides
+  * `tag` will purge matching tags in users, conversations and per-conversation-user-overrides - use `usertag`
+     and `convtag` if you only intend to purge one or the other
+  * `ALL` must be specified in ALL-CAPS and will clear all objects of the specified `<type>` 
+* exception handling:
+  * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
+  * raises `ValueError` if a `convid`, `userid` does not exist
+* called by **unittest_tags**: `/bot tagspurge ...`
+
+## get active tags for user and conversation
+
+```
+bot.tags.useractive("<user id>", ["<conv id>"])
+```
+
+ * return list of active tags for specified `<user id>`, or empty list
+ * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
+   for the `<user id>` and `<conv id>` and is **highly-recommended**
+   * if no `<conv id>` is supplied, only the user's global tags (if any) will be returned
+ * called by **unittest_tags**: `/bot tagsuser ...`
+
+## get users list with tags (with filter)
+
+```
+bot.tags.userlist("<conv id>", [[tags]])
+```
+
+* returns dict of participating users to tag list (`<chat id>` to `[tags]`), or empty dict
+* supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
+* called by **unittest_tags**: `/bot tagsuserlist ...`
 
 ## `bot.tags.indices`
 
