@@ -187,12 +187,12 @@ Note: This setting takes precedence over the environment variable `HANGOUTSBOT_L
 ## `mods`
 
 Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin)
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
 
 This key is supported as a [**per-conversation setting**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
-Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as mods instead.
+Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as **mod**s instead.
 
 ## `watch_new_adds`
 
