@@ -70,6 +70,8 @@ def _got_a_message(bot, event, command):
     print("something happened")
 ```
 
+##### Supported Handlers
+
 Registers a function to handle a specific `type` of event:
 * `message` - fires on a message received in chat (except for bot's own messages)
   * default handler if `type` not specified
