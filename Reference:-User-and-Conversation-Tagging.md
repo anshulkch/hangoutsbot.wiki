@@ -25,12 +25,9 @@ Requires plugin: **unittest_tags**
 
 **Examples**
 
-```
-/bot tagset user 100000000000000000000 user-tag
-/bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-/bot tagset convuser 
-  AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
-```
+* `/bot tagset user 100000000000000000000 user-tag`
+* `/bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag`
+* `/bot tagset convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv`
 
 ---
 
@@ -42,12 +39,9 @@ Requires plugin: **unittest_tags**
 
 **Examples**
 
-```
-/bot tagdel user 100000000000000000000 user-tag
-/bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
-/bot tagdel 
-  convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
-```
+* `/bot tagdel user 100000000000000000000 user-tag`
+* `/bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag`
+* `/bot tagdel convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv`
 
 ---
 
