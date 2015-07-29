@@ -21,11 +21,27 @@ Requires plugin: **unittest_tags**
   **per-conversation-user-override** - the tag will only apply to the user when the user is in the 
   specified conversation
 
+**Examples**
+
+```
+/bot tagset user 100000000000000000000 user-tag
+/bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
+/bot tagset convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+```
+
 `tagdel <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Removes <tag> from specified `conv`ersation or `user` <id>
 * If `convuser` is specified, then <id> must be of format: `<conv id>|<chat id>` - this removes a 
   **per-conversation-user-override**
+
+**Examples**
+
+```
+/bot tagdel user 100000000000000000000 user-tag
+/bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
+/bot tagdel convuser AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+```
 
 `tagindexdump`
 
