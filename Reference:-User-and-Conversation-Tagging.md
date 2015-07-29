@@ -49,13 +49,15 @@ All tagging functions are available from the `bot.tags` object:
   * returns `True` on successful removal, `False` if nothing is written to storage
   * setting a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.add("user", "XYZ|123", "testtag")`
-   * called by **unittest_tags**: `/bot tagset ...`
+  * raises ValueError if `convid`, `userid` does not exist
+  * called by **unittest_tags**: `/bot tagset ...`
 * `bot.tags.remove(<"user"|"conv">, "<id>", "<tag>")`
   * `<id>` and `<tag>` must match an existing entry to remove
   * returns `True` on successful removal, `False` if nothing is written to storage
   * removing a **per-conversation-user-override**: `<id>` must be a string of the following 
     format: `convid|userid` e.g. `bot.tags.remove("user", "XYZ|123", "testtag")`
-   * called by **unittest_tags**: `/bot tagdel ...`
+  * raises ValueError if `convid`, `userid` does not exist
+  * called by **unittest_tags**: `/bot tagdel ...`
 * `bot.tags.useractive("<user id>", ["<conv id>"])`
    * return list of active tags for specified `<user id>`, or empty list
    * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
