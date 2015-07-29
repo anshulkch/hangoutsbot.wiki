@@ -72,6 +72,8 @@ These are user-centric plugins.
 * **tldr**: Set a tldr for a chat using `/bot tldr <message>` (View using `/bot tldr` and clear using `/bot tldr clear`)
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
+* [**webbridge_hubot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration):
+  An updated plugin that allows integration with [HUBOT](https://hubot.github.com/)
 * **wolframalpha**: Query [WolframAlpha](http://www.wolframalpha.com/) using `/bot ask <term>`. Be sure to grab an API key from the [website](http://products.wolframalpha.com/api/)
 
 # Example Plugins
