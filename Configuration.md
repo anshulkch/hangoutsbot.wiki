@@ -194,9 +194,13 @@ Note: This setting takes precedence over the environment variable `HANGOUTSBOT_L
 When set, overrides the default number of backup files (default: 3) that will be created and
   maintained by the bot on every `memory.json` write
 
+To disable backups entirely, use string `"0"` e.g. `"memory-failsafe_backups": "0"`
+
 ## `memory-save_delay`
 
 When set, overrides the default save delay of `memory.json` of 1 second
+
+To disable the delay entirely, use string `"0"` e.g. `"memory-save_delay": "0"`
 
 ## `mods`
 
