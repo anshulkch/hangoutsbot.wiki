@@ -1,3 +1,5 @@
+Requires plugin: **webbridge_hubot**
+
 **Hubot integration is experimental! So expect things to break**
 
 # Requirements
