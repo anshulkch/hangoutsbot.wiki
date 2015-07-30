@@ -16,6 +16,8 @@ These are user-centric plugins.
   1-to-1s, and groups every 3 hours - so that you know the bot is working
 * [**chance**](https://github.com/hangoutsbot/hangoutsbot/wiki/Chance-Plugin):
   users can roll a dice and flip coins
+* [**chatlogger**](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin):
+  log all chats to individual files, a modernised version of the obsolete chatlogger hooks  
 * [**cleverbot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Cleverbot-Plugin):
   implements (unofficially) [Cleverbot](http://www.cleverbot.com/) replies to user messages
 * [**convtools**]
