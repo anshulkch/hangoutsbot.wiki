@@ -170,6 +170,12 @@ Note: The bot will automatically load all available plugins and sub-plugins if t
 
 ## `watch_new_adds`
 
+``` 
+"watch_new_adds": false
+
+# monitoradds plugin will not monitor user adds/joins
+```
+
 Determines the state of user add monitoring by the [Monitor Adds]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
 
