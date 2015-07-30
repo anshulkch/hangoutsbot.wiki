@@ -100,9 +100,10 @@ Unit-test plugins are used to test key framework features. They are also suitabl
 
 Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 
-* **unittest_convmem**: adds `/bot dumpconv [<search text>]` which lists entries in 
-  [permanent conversation memory]
-    (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem))
+* [**unittest_convmem**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#unittest_convmem): 
+  helper plugin for [permanent conversation memory]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem))
 * **unittest_geticon**: uses hangouts `contact/getentitybyid` API query to retrieve photo url of user
 * **unittest_reprocessor**: test hidden message context and processing
 * **_unittest_memory**: low-level test function for `bot.memory`
