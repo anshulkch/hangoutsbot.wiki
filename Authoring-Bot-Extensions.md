@@ -59,8 +59,8 @@ These items are preserved for record-keeping purposes.
   * examples/references:
     * [hooks introduction for developers]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Hooks)
-    * source code: [log all chat events into file]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py)
+    * **[OBSOLETE/REMOVED]** ~~source code: [log all chat events into file]
+      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/chatlogger/writer.py)~~
     * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (sends chats to Hubot)]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/hooks/hubotsend/post.py)
       (advanced)~~
