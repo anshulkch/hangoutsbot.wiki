@@ -172,6 +172,11 @@ Note: The bot will automatically load all available plugins and sub-plugins if t
 
 All other keys that can be added to the bot configuration and that are not set by default.
 
+## `chatlogger.path`
+
+Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin) 
+  plugin to store conversation logs
+
 ## `language`
 
 Optional key to set the language of the bot. 
