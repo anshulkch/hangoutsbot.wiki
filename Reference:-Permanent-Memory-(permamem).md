@@ -125,11 +125,11 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 * depending on the source the user object may also have the following fields set correctly: 
   `emails`, `photo url`, `first_name`
 
-# Helper Plugin 
+# `unittest_convmem`
 
 Requires plugin: **unittest_convmem**
 
-The helper plugin can be used to perform some diagnostics and memory manipulation.
+This is a helper plugin for permamem that can be used to perform some diagnostics and memory manipulation.
 
 ```
 /bot dumpunknownusers
