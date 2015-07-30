@@ -124,3 +124,42 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 
 * depending on the source the user object may also have the following fields set correctly: 
   `emails`, `photo url`, `first_name`
+
+# Helper Plugin 
+
+Requires plugin: **unittest_convmem**
+
+The helper plugin can be used to perform some diagnostics and memory manipulation.
+
+```
+/bot dumpunknownusers
+```
+
+* prints cached users marked as unknown but definitive
+
+```
+/bot resetunknownusers
+``` 
+
+* removes the `is_definitive` flag from cached but unknown users
+
+```
+/bot refreshusermemory <chat id> [<chat id> [...]]
+```
+
+* attempts to update the designated chat id(s) with the results of [`contact/getentitybyid`]
+ (https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/client.py#L680)
+
+```
+/bot removeconvrecord <convid> [<convid> [...]]
+```
+
+* permanently removes conv record in memory (until next update)
+* use if you a stray conversation data hanging around in `memory.json` even though the 
+  bot has previously left the conversation
+
+```
+/bot makeallusersindefinite 
+```
+* makes all cached user records indefinite (sets `is_definite = False`)
+* use with care - it will take time to rebuild the user list again
