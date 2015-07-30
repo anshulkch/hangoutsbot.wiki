@@ -33,6 +33,10 @@ As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and si
       which essentially [extends hangoutsbot]
         (https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) 
       with [HUBOT](https://hubot.github.com/) commands
+    * using the [**threadmanager** class]
+        (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/threadmanager.py)
+      to periodically run commands such as updating the bot's watermark in the [botalive plugin]
+        (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py)
 * [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
