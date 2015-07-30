@@ -168,6 +168,14 @@ An **alternate form** that does not require the parent module/folder name is als
 Note: The bot will automatically load all available plugins and sub-plugins if the `plugins` 
   key is unset or `null`.
 
+## `watch_new_adds`
+
+Determines the state of user add monitoring by the [Monitor Adds]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
+
+This key is supported as a [**per-conversation setting**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+
 # Others
 
 All other keys that can be added to the bot configuration and that are not set by default.
@@ -211,11 +219,3 @@ This key is supported as a [**per-conversation setting**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
 Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as **mod**s instead.
-
-## `watch_new_adds`
-
-Determines the state of user add monitoring by the [Monitor Adds]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
-
-This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
