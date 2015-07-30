@@ -189,6 +189,15 @@ Depending on the status of the [translation project](https://github.com/hangouts
 
 Note: This setting takes precedence over the environment variable `HANGOUTSBOT_LOCALE`
 
+## `memory-failsafe_backups`
+
+When set, overrides the default number of backup files (default: 3) that will be created and
+  maintained by the bot on every `memory.json` write
+
+## `memory-save_delay`
+
+When set, overrides the default save delay of `memory.json` of 1 second
+
 ## `mods`
 
 Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
@@ -206,4 +215,3 @@ Determines the state of user add monitoring by the [Monitor Adds]
 
 This key is supported as a [**per-conversation setting**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
-
