@@ -6,7 +6,7 @@
   Configuring this is beyond the scope of this document. Please refer to the
   installation instructions on the GitHub repo.
 * A functional copy of hangoutsbot with the **webbridge_hubot** plugin activated
-* A copy of the [forked hubot-web](https://github.com/hangoutsbot/hubot-web) adapter
+* A copy of the [forked hubot-web](https://github.com/hangoutsbot/hubot-web) adapter (`git clone` it!)
 
 # Recommendations
 
