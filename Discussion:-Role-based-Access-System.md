@@ -41,3 +41,59 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
      * `"command_role1": [cmd1, cmd2]`
   2. per-conversation
      * `"command_role1": [cmd1, cmd2]`
+
+# Tag Recipes for Access Levels
+
+Note: Admins can always run all commands
+
+## Permissive
+
+```text
+commands_user: true,
+commands_admin: "<anything>",
+commands_tagged: [ ... ]
+```
+* Users can run ALL commands, except if also listed in `commands_tagged`
+* Tagged users can run matching commands from `commands_tagged`
+
+## Whitelist
+
+```text
+commands_user: [ ... ],
+commands_admin: "<anything>",
+commands_tagged: [ ... ]
+```
+* Users can run any command from `commands_user` list, except if also listed in `commands_tagged`
+* Tagged users can run matching commands from `commands_tagged`
+
+## Restrictive
+
+```text
+commands_user: <false|null>, # or not set
+commands_admin: true,
+commands_tagged: [ ... ]
+```
+* Users cannot run any command
+* Tagged users can run matching commands from `commands_tagged`
+
+## Default (with Tagging)
+
+```text
+commands_user: <false|null>, # or not set
+commands_admin: <false|null`>, # or not set
+commands_tagged: [ ... ]
+```
+* Users can run any plugin-determined user command, except if also listed in `commands_tagged`
+* Tagged users can run matching commands from `commands_tagged`
+
+## Default
+
+```text
+commands_user: <false|null>,  # or not set
+commands_admin: <false|null`>, # or not set
+commands_tagged: <false|null`> # or not set
+
+# default
+```
+* Users can run any plugin-determined user command
+* Tagged users have same access as users 
