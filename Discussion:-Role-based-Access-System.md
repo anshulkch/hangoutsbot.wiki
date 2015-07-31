@@ -5,8 +5,8 @@ Note: Admins can always run all commands
 ## Permissive
 
 ```text
+commands_admin: "<anything>", # or not set
 commands_user: true,
-commands_admin: "<anything>",
 commands_tagged: [ ... ]
 ```
 * Users can run ALL commands, except if also listed in `commands_tagged`
@@ -15,8 +15,8 @@ commands_tagged: [ ... ]
 ## Whitelist
 
 ```text
+commands_admin: "<anything>", # or not set
 commands_user: [ ... ],
-commands_admin: "<anything>",
 commands_tagged: [ ... ]
 ```
 * Users can run any command from `commands_user` list, except if also listed in `commands_tagged`
@@ -25,8 +25,8 @@ commands_tagged: [ ... ]
 ## Restrictive
 
 ```text
-commands_user: <false|null>, # or not set
 commands_admin: true,
+commands_user: <false|null>, # or not set
 commands_tagged: [ ... ]
 ```
 * Users cannot run any command
@@ -35,8 +35,8 @@ commands_tagged: [ ... ]
 ## Default (with Tagging)
 
 ```text
-commands_user: <false|null>, # or not set
 commands_admin: <false|null`>, # or not set
+commands_user: <false|null>, # or not set
 commands_tagged: [ ... ]
 ```
 * Users can run any plugin-determined user command, except if also listed in `commands_tagged`
@@ -45,8 +45,8 @@ commands_tagged: [ ... ]
 ## Default
 
 ```text
-commands_user: <false|null>,  # or not set
 commands_admin: <false|null`>, # or not set
+commands_user: <false|null>,  # or not set
 commands_tagged: <false|null`> # or not set
 
 # default
