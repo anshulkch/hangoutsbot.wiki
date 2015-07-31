@@ -1,4 +1,4 @@
-As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and sinks:
+As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
 
 * [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot commands 
   (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
@@ -6,7 +6,7 @@ As of 2.4 and beyond, the bot supports two kinds of "extensions": plugins and si
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
     * **Developer Article:** [Plugin Authoring for 2.4 and above]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring)
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above))
       * **Developer Article:** [Migrating older plugins for 2.4 and above]
         (https://github.com/hangoutsbot/hangoutsbot/wiki/Migrating-Pre-2.4-Plugins)
     * **chance** plugin: [adding simple commands and custom triggers] 
