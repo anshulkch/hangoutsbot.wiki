@@ -9,10 +9,10 @@
    * leaving both unset will use plugin-determined access levels for commands (**default**) 
 2. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
    * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
-     the correct set of user tags (**conservative**)
+     the correct set of matching tags (**conservative tagging**)
    * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users -
      this setting is more suitable if you intend only to selectively block individuals from using some commands
-     with "deny tags" (**deny-only**)
+     with "deny tags" (**deny-only tagging**)
 3. Use `commands_tags` to assign specific tags to desired commands:
    * `"commands_tags: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
      assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
