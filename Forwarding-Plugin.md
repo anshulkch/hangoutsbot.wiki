@@ -10,7 +10,7 @@ Manual configuration example for `config.json`:
   "conversations": {
     "CONV_ID1": {
       "forwarding_enabled": true,
-      "forward_to": {"CONV_ID2"}
+      "forward_to": [ "CONV_ID2" ]
     }
   }
 ```
