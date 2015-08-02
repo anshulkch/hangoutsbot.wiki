@@ -1,58 +1,93 @@
-# Tag Recipes for Access Levels
+# HOWTO: Custom Access Control
 
-Note: Admins can always run all commands
+1. Determine your base access-levels with either `commands_admin` or `commands_users` - each of these settings
+   are mutually exclusive:
+   * `"commands_admin": true` makes all commands admin-only (**very restrictive**)
+   * `"commands_user": true` makes all commands available to all users (**very permissive**)
+   * `"commands_user": [ <commands list> ]` makes listed commands available to all users (**whitelist**)
+   * `"commands_admin": [ <commands list> ]` makes listed commands admin-only (**blacklist**)
+   * leaving both unset will use plugin-determined access levels for commands (**default**) 
+2. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
+   * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
+     the correct set of user tags (**conservative**)
+   * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users -
+     this setting is more suitable if you intend only to selectively block individuals from using some commands
+     with "deny tags" (**deny-only**)
+3. Use `commands_tags` to assign specific tags to desired commands:
+   * `"commands_tags: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
+     assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
+     the user command into an admin command
 
-## Permissive
 
-```text
-commands_admin: "<anything>", # or not set
-commands_user: true,
-commands_tagged: [ ... ]
-```
-* Users can run ALL commands, except if also listed in `commands_tagged`
-* Tagged users can run matching commands from `commands_tagged`
+# Some Recipes for Access Levels
 
-## Whitelist
+**Note: Admins can always run all commands**
 
-```text
-commands_admin: "<anything>", # or not set
-commands_user: [ ... ],
-commands_tagged: [ ... ]
-```
-* Users can run any command from `commands_user` list, except if also listed in `commands_tagged`
-* Tagged users can run matching commands from `commands_tagged`
+## Default (base `config.json`)
 
-## Restrictive
-
-```text
-commands_admin: true,
-commands_user: <false|null>, # or not set
-commands_tagged: [ ... ]
-```
-* Users cannot run any command
-* Tagged users can run matching commands from `commands_tagged`
-
-## Default (with Tagging)
-
-```text
-commands_admin: <false|null`>, # or not set
-commands_user: <false|null>, # or not set
-commands_tagged: [ ... ]
-```
-* Users can run any plugin-determined user command, except if also listed in `commands_tagged`
-* Tagged users can run matching commands from `commands_tagged`
-
-## Default
-
-```text
-commands_admin: <false|null`>, # or not set
-commands_user: <false|null>,  # or not set
-commands_tagged: <false|null`> # or not set
-
-# default
-```
+* Basically, the starting configuration for new bots
 * Users can run any plugin-determined user command
-* Tagged users have same access as users 
+* No tagging - tagged users will have same access as untagged users
+
+## Default with Deny-Only Tagging
+
+```text
+"commands_tagged": [ ... ]
+```
+* Users can execute any plugin-determined user command
+* Admins can only block users from executing tagged commands
+
+## Default with Conservative Tagging
+
+```text
+"commands.tags.escalate": true,
+"commands_tagged": [ ... ]
+```
+* Users can execute any plugin-determined user command, except if also listed in `commands_tagged`
+* Tagged users can execute matching commands from `commands_tagged`
+* Admins must explicitly assign tags to users to execute commands in `commands_tagged`
+
+## Very Permissive with Deny-Only Tagging
+
+```text
+"commands_user": true,
+"commands_tagged": [ ... ]
+```
+* Users can run ALL commands
+* Admins can only block users from executing tagged commands
+
+## Very Permissive with Conservative Tagging
+
+```text
+"commands_user": true,
+"commands.tags.escalate": true,
+"commands_tagged": [ ... ]
+```
+* Users can run ALL commands, except those listed in `commands_tagged`
+* Tagged users can execute matching commands from `commands_tagged`
+* Admins must explicitly assign tags to users to execute commands in `commands_tagged`
+
+## Whitelist with Conservative Tagging
+
+```text
+"commands_user": [ ... ],
+"commands.tags.escalate": true,
+"commands_tagged": [ ... ]
+```
+* Users can execute any command from `commands_user` list, except if also listed in `commands_tagged`
+* Tagged users can execute matching commands from `commands_tagged`
+* Admins must explicitly assign tags to users to execute commands in `commands_tagged`
+
+## Very Restrictive with Conservative Tagging
+
+```text
+"commands_admin": true,
+"commands.tags.escalate": true, # or not set
+"commands_tagged": [ ... ]
+```
+* Users cannot execute any command
+* Tagged users can execute matching commands from `commands_tagged`
+* Note: Setting "commands.tags.escalate" won't matter, as all commands are already admin-only
 
 ---
 
