@@ -5,15 +5,23 @@ Requires plugin: **forwarding**
 
 # Configuration
 
-Manual configuration example for `config.json`:
+Basic configuration example for `config.json`:
+
 ```
   "conversations": {
-    "CONV_ID1": {
+    "CONV_ID_1": {
       "forwarding_enabled": true,
-      "forward_to": [ "CONV_ID2" ]
+      "forward_to": [ "CONV_ID_2" ]
     }
   }
 ```
 
-The above configuration activates forwarding in a conversation and forwards all messages from CONV_ID1 to CONV_ID2
-You can also activate forwarding globally (not recommended!)
+The above configuration activates forwarding in a conversation and forwards all messages from `CONV_ID_1` to `CONV_ID_2`. 
+
+You can add as many conversation ids as you wish into the `forward_to` key e.g.
+
+```
+"forward_to": [ "CONV_ID_2", "CONV_ID_3", "CONV_ID_4" ]
+```
+
+Forwarding can be activated globally - this is **not recommended**!
