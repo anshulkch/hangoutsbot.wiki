@@ -9,10 +9,13 @@
    * leaving both unset will use plugin-determined access levels for commands (**default**) 
 2. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
    * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
-     the correct set of matching tags (**conservative tagging**)
-   * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users -
-     this setting is more suitable if you intend only to selectively block individuals from using some commands
-     with "deny tags" (**deny-only tagging**)
+     the correct set of matching tags (**conservative tagging**) - setting is suitable for maintaining 
+     restrictive control over tagged commands (since any tagged command is automatically promoted
+     to admin-level access)
+   * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users
+     (**flexible tagging**) - this setting is suitable if you prefer users having closer to default access 
+     for most user-level commands and intend to only selectively block/ban a small portion of users from 
+     using some commands with "deny tags"
 3. Use `commands_tags` to assign specific tags to desired commands:
    * `"commands_tags: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
      assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
@@ -29,7 +32,7 @@
 * Users can run any plugin-determined user command
 * No tagging - tagged users will have same access as untagged users
 
-## Default with Deny-Only Tagging
+## Default with Flexible Tagging
 
 ```text
 "commands_tagged": [ ... ]
@@ -47,7 +50,7 @@
 * Tagged users can execute matching commands from `commands_tagged`
 * Admins must explicitly assign tags to users to execute commands in `commands_tagged`
 
-## Very Permissive with Deny-Only Tagging
+## Very Permissive with Flexible Tagging
 
 ```text
 "commands_user": true,
