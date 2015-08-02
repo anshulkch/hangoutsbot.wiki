@@ -1,7 +1,7 @@
 # HOWTO: Custom Access Control
 
-1. Determine your base access-levels with either `commands_admin` or `commands_users` - each of these settings
-   are mutually exclusive:
+1. Determine your base access-levels with either `commands_admin` or `commands_users` (note: treat these keys
+   as mutually exclusive):
    * `"commands_admin": true` makes all commands admin-only (**very restrictive**)
    * `"commands_user": true` makes all commands available to all users (**very permissive**)
    * `"commands_user": [ <commands list> ]` makes listed commands available to all users (**whitelist**)
