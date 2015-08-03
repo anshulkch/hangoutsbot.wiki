@@ -8,11 +8,12 @@
    * `"commands_admin": [ <commands list> ]` makes listed commands admin-only (**blacklist**)
    * leaving both unset will use plugin-determined access levels for commands (**default**)
 2. With `plugins.tags.auto-register`, determine whether you want to use system presets, or roll your own 
-   access control from scratch:
+   access control from a blank slate:
    * Leaving `plugins.tags.auto-register` as the default (unset) or `"plugins.tags.auto-register": true` will
      automatically register a unique tag for every command - these tags will be combined with any tags that
-     you set in `config["commands_tags"]`
-   * `"plugins.tags.auto-register": false` will allow you to set your own tags in `config["commands_tags"]`
+     you set in `config["commands_tags"]` (**with preset tags**)
+   * `"plugins.tags.auto-register": false` will require you to define own tags in `config["commands_tags"]`
+     (**custom tags**)
 3. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
    * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
      the correct set of matching tags (**conservative tagging**) - setting is suitable for maintaining 
@@ -29,7 +30,6 @@
    * `"commands_tags: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
      assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
      the user command into an admin command
-
 
 # Some Recipes for Access Levels
 
