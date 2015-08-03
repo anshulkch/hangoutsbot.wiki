@@ -19,6 +19,8 @@ yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
 * sends `<string>` to specified `<user id>` as long as the user already has a one-on-one 
   conversation with the bot
 * `<string>` can contain simple html formatting and basic markdown
+* the bot must have at least "seen" the user once in another conversation, otherwise
+  this function will emit a WARNING that the user is "not a valid user"
 
 # send private message to user and (optional) public message simultaneously 
 
