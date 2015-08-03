@@ -6,12 +6,16 @@ bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 ```
 * sends `<string>` to specified `<conversation id>`
 * `<string>` can contain simple html formatting and basic markdown
+* does not obey `/bot optout` if the target conversation is a 1-to-1 that has `/bot optout` active
 
 # send message to specific user via 1-to-1
 
 ```
-bot.send_html_to_user('<user id>', '<string>', context=None):
+yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
 ```
+* replaces DEPRECATED `bot.send_html_to_user('<user id>', '<string>', context=None)`
+* if `config["autocreate-1to1"]: true`, will attempt to create the 1-to-1
+* obeys user `/bot optout` and will output to log if message sending blocked
 * sends `<string>` to specified `<user id>` as long as the user already has a one-on-one 
   conversation with the bot
 * `<string>` can contain simple html formatting and basic markdown
@@ -56,6 +60,13 @@ public_html = {
 
 Functions listed in this section are no longer supported and should not be used in new plugins
 and extension.
+
+```
+bot.send_html_to_user('<user id>', '<string>', context=None)
+```
+* sends `<string>` to specified `<user id>` as long as the user already has a one-on-one 
+  conversation with the bot
+* `<string>` can contain simple html formatting and basic markdown
 
 ```
 bot.external_send_message(conversation_id, text)
