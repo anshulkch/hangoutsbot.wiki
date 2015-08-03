@@ -13,7 +13,7 @@ bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 ```
 yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
 ```
-* replaces DEPRECATED `bot.send_html_to_user('<user id>', '<string>', context=None)`
+* replaces `bot.send_html_to_user('<user id>', '<string>', context=None)`
 * if `config["autocreate-1to1"]: true`, will attempt to create the 1-to-1
 * obeys user `/bot optout` and will output to log if message sending blocked
 * sends `<string>` to specified `<user id>` as long as the user already has a one-on-one 
