@@ -1,4 +1,4 @@
-# send message to arbitrary conversation
+# message arbitrary conversation
  
 ```
 bot.send_message_parsed('<conversation id>', '<string>', context=None)
@@ -8,7 +8,7 @@ bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 * `<string>` can contain simple html formatting and basic markdown
 * does not obey `/bot optout` if the target conversation is a 1-to-1 that has `/bot optout` active
 
-# send message to specific user via 1-to-1
+# message user via 1-to-1
 
 ```
 yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
