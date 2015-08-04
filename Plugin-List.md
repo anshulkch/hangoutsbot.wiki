@@ -100,7 +100,7 @@ Unit-test plugins are used to test key framework features. They are also suitabl
 
 Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 
-* [**unittest_convmem**]
+* **[<2.7]** [**unittest_convmem**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#unittest_convmem): 
   helper plugin for [permanent conversation memory]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem))
