@@ -15,7 +15,10 @@ There is a [separate article on porting/converting pre-2.4 plugins]
 This section addresses things you can do in a *modern* pattern plugin:
 * Perform plugin-specific initialisation tasks during startup
 * Register admin and non-admin commands (i.e. `/bot command`)
+* **[ ver >= 2.7 ]** Optionally register tags for each command, allowing [custom access control]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags)
 * Register handlers to respond to external user actions that are not related to bot commands
+* Share plugin functionality with other plugins
 
 The [example plugin pattern](https://gist.github.com/endofline/03a6318aef18160c2420#file-example_modern-py)
   demonstrates all 3 of these actions and can be used as a reference.
@@ -51,6 +54,20 @@ def goodbyeworld(bot, event, *args):
 Command prototype: `custom_command(bot, event, *args)` - as shown above
 
 A command registered with both functions will always default to an admin-only command.
+
+##### Tags Registration (Optional)
+
+**[ ver >= 2.7 ]** The optional `tags` parameter is available for both `register_user_command`
+  and `register_admin_command`:
+
+```python
+plugins.register_user_command([commandlist], tags=[tagslist])
+plugins.register_admin_command([commandlist], tags=[tagslist])
+```
+
+Adding tagging support to a plugin gives bot administrators additional control over which user can 
+  access and execute commands. For more information, please see the separate article on [Custom Access
+  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags).
 
 #### Registering Handlers
 
@@ -173,6 +190,19 @@ function helloworld(bot, event, *args):
 Command prototype: `custom_command(bot, event, *args)`
 
 Identical in functionality to `plugins.register_user_command` and `plugins.register_admin_command`
+
+#### Tags Registration via Decorator (Optional)
+
+**[ ver >= 2.7 ]** The decorators support the optional `tags` parameter:
+
+```python
+@command.register(admin=True, tags=[tagslist])
+@command.register(admin=False, tags=[tagslist])
+```
+
+Adding tagging support to a plugin gives bot administrators additional control over which user can 
+  access and execute commands. For more information, please see the separate article on [Custom Access
+  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags).
 
 ### Decorator for Handlers
 
