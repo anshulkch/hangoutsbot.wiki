@@ -13,7 +13,7 @@ There is a [separate article on porting/converting pre-2.4 plugins]
   (Migrating-Pre-2.4-Plugins).
 
 This section addresses things you can do in a *modern* pattern plugin:
-* Perform plugin-specific initialisation tasks during startup
+* Perform initialisation tasks during plugin startup
 * Register admin and non-admin commands (i.e. `/bot command`)
 * **[ ver >= 2.7 ]** Optionally register tags for commands for [custom access control]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags)
