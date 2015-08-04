@@ -127,9 +127,9 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 
 # `unittest_convmem`
 
-Requires plugin: **unittest_convmem** (bot version < 2.7, **[ 2.7+ ]** integrated into framework)
+**[ ver < 2.7 ]** Requires plugin: **unittest_convmem**, **[ ver >= 2.7 ]** no plugin dependency
 
-This is a helper plugin for permamem that can be used to perform some diagnostics and memory manipulation.
+Helper commands for **permamem** that can be used to perform some diagnostics and memory manipulation.
 
 ```
 /bot dumpunknownusers
