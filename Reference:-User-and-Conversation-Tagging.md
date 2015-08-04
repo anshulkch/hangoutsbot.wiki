@@ -12,7 +12,7 @@ The tagging backend supports 3 scopes of tagging:
 
 # Basic Tag Manipulation
 
-Requires plugin: **unittest_tags**
+Requires plugin: **unittest_tags** (bot version < 2.7, **[ 2.7+ ]** integrated into framework)
 
 `tagset <"conv"|"user"|"convuser"> <id> <tag>`
 
@@ -20,6 +20,11 @@ Requires plugin: **unittest_tags**
 * If `convuser` is specified, then <id> must be of format: `<conv id>|<user id>` - this creates a 
   **per-conversation-user-override** - the tag will only apply to the user when the user is in the 
   specified conversation
+  * `convuser` tags always override any global user tags
+  * **[ 2.7+ ]** `<conv id>` supports wildcard types `GROUP` and `ONE_TO_ONE`, which matches any GROUP or the
+    user's one-to-one conversation with the bot, respectively. Additionally `<user id>` supports the `*`
+    wildcard which matches any user in the given conversation. These wildcards with each other. For example:
+    `ONE_TO_ONE:*` matches all users in their one-to-one conversations.
 * Usage examples:
 
   ```text
