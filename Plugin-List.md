@@ -104,6 +104,10 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#unittest_convmem): 
   helper plugin for [permanent conversation memory]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem))
+* **[ ver < 2.7 ]** [**unittest_tags**]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+  helper plugin for [users and conversations tagging]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging)
 * **unittest_geticon**: uses hangouts `contact/getentitybyid` API query to retrieve photo url of user
 * **unittest_reprocessor**: test hidden message context and processing
 * **_unittest_memory**: low-level test function for `bot.memory`
