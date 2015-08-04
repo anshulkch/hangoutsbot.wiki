@@ -15,9 +15,9 @@ There is a [separate article on porting/converting pre-2.4 plugins]
 This section addresses things you can do in a *modern* pattern plugin:
 * Perform plugin-specific initialisation tasks during startup
 * Register admin and non-admin commands (i.e. `/bot command`)
-* **[ ver >= 2.7 ]** Optionally register tags for each command, allowing [custom access control]
+* **[ ver >= 2.7 ]** Optionally register tags for commands for [custom access control]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags)
-* Register handlers to respond to external user actions that are not related to bot commands
+* Register handlers to respond to external user actions and bot events
 * Share plugin functionality with other plugins
 
 The [example plugin pattern](https://gist.github.com/endofline/03a6318aef18160c2420#file-example_modern-py)
