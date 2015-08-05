@@ -2,42 +2,52 @@
 
 Please see the open [Pull Request](https://github.com/hangoutsbot/hangoutsbot/pull/293) for updates
 
-# Advanced Features
+# Basic Access Control
 
-* ANY-ALL matching
-  * use a sublist inside the `commands_tagged` key for matching ALL specified tags e.g.
-    ```text
-    "version" :
-    [ 
-      "run-version", 
-      [ "run-version-part-1", "run-version-part-2" ]
-    ]
+**TBD**
 
-    users who can run /bot version
-    * admins (always override tags)
-    * users tagged "run-version"
-    * users tagged "run-version-part-1" AND "run-version-part-2"
-    ```
-* deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version` - deny is 
+# Advanced Access Control
+
+## match all tags instead of any tag
+
+use a sublist inside the `commands_tagged` key for matching ALL specified tags e.g.
+
+```text
+"version" :
+[ 
+  "run-version", 
+  [ "run-version-part-1", "run-version-part-2" ]
+]
+
+users who can run /bot version
+* admins (always override tags)
+* users tagged "run-version"
+* users tagged "run-version-part-1" AND "run-version-part-2"
+```
+
+## deny command access to specific user
+
+deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version` - deny is 
   highest priority. you can change the prefix by specifying it in `config.json` key:
   `"commands.tags.deny-prefix"`. note: you cannot deny commands for admins, as 
   configured admins always bypass this setting
-  * obeys ANY-ALL matching
-  * this feature allows you to assign group/role-like tags (for multiple commands) and still 
-    individually deny access to certain commands for some specific users under a group e.g.
-    ```text
-    commands_tagged: {
-      "whereami": [ "run-whereami", "poweruser" ],
-      "version": [ "run-version", "poweruser" ]
-    }
 
-    /bot tagset user 001 poweruser
-    /bot tagset user 002 poweruser
-    /bot tagset user 002 !run-whereami
+* obeys ANY-ALL matching
+* this feature allows you to assign group/role-like tags (for multiple commands) and still 
+  individually deny access to certain commands for some specific users under a group e.g.
+  ```text
+  commands_tagged: {
+    "whereami": [ "run-whereami", "poweruser" ],
+    "version": [ "run-version", "poweruser" ]
+  }
 
-    user 001 can execute: /bot whereami and /bot version
-    user 002 can execute: /bot version 
-    ```
+  /bot tagset user 001 poweruser
+  /bot tagset user 002 poweruser
+  /bot tagset user 002 !run-whereami
+
+  user 001 can execute: /bot whereami and /bot version
+  user 002 can execute: /bot version 
+  ```
 
 # Optional Configuration
 
