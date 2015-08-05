@@ -81,7 +81,7 @@ The tag patterns can be overridden by specifying a list of tag patterns for `plu
 
 In the above example `ping` would receive 3 preset tags: `execute-basic-user-ping`, `all-user` and `everything`
 
-Supported keywords for presets are as follow:
+Supported **named presets** are as follow:
 
 * `{plugin}` - the current plugin being loaded
 * `{command}` - the actual command name
