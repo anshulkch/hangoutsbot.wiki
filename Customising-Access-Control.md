@@ -1,4 +1,4 @@
-This page deals with methods to customise tags-based access control for the bot.
+This page deals with methods to customise [tags-based access control](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) for the bot.
 
 It consist of reference documentation on related [`config.json` keys](#configuration), as well as a [guide to rolling your own access control sytem](#rolling-your-own-access-control) from scratch - this is considered a fairly advanced topic and some advanced planning and thought is most definitely required.
 
