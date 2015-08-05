@@ -123,6 +123,8 @@ deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version`
   user 002 can execute: /bot version 
   ```
 
+Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+
 ## fully-customised access control
 
 Please see the [separate article](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control).
