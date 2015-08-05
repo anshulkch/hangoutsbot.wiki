@@ -25,9 +25,9 @@ With the default configuration, there is still a difference between user and adm
 
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. The preset tags will be of the following pattern: `<plugin name>-<command name>` and `<plugin name>-<command access level>`. Thus, the user-level `ping` command would be auto-tagged as `basic-ping` and `basic-user`; whereas the admin-level `rename` command in the *default* plugin would be auto-tagged: `default-rename` and `default-admin`
 
-To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control#pluginstagsauto-register)
+To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
 
-Want further customisation or roll your own access control? There is an [article for that](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control)
+Want further customisation or roll your own access control? There is an [step-by-step guide for that](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
 
 ## Granting/Removing User Access
 
