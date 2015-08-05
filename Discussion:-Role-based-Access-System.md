@@ -4,7 +4,7 @@
 
 # Some Recipes for Access Levels
 
-Some of these may be out-of-date, feel free to modify this page based on your experiences and observations with the tags-based access control mechanism.
+Some of these may be out-of-date, feel free to modify this page based on your [experiences and observations](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control) with the [tags-based access control](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) mechanism.
 
 **Note: Admins can always run all commands**
 
