@@ -41,6 +41,22 @@ Available as a [discussion page](https://github.com/hangoutsbot/hangoutsbot/wiki
 
 # Configuration
 
+## `commands_tagged`
+
+Add additional custom tags to commands. Default is not set.
+
+## `commands.tags.deny-prefix`
+
+Modifies the prefix used for denying tagged command access. 
+
+Default (when not set) is `"!"` 
+
+## `commands.tags.escalate`
+
+Changes the behaviour of how the bot handles tagged commands. Default (when not set) is boolean `false` - maintain the original access level of the tagged command - therefore, a user-level command will remain generally available to all users regardless of whether its been tagged or not. 
+
+Setting this key to `"commands.tags.escalate": true` will make the bot raise (i.e. "escalate") the access level of any tagged command to admin-level. Thus, any user-level command that is tagged will automatically becomes available only to admins and users with the appropriate tags.
+
 ## `plugins.tags.auto-register`
 
 Automatically registers preset tags for all loaded commands. The default value for this setting when not set is boolean `true`, which will auto-tag all loaded commands with the following preset tag patterns:
@@ -71,15 +87,3 @@ Supported keywords for presets are as follow:
 Setting `"plugins.tags.auto-register": false` will prevent auto-registration of any presets.
 
 **CAUTION:** The default setting with `"commands.tags.escalate": true` will make all commands accessible only to admins and users with the appropriate tags.
-
-## `commands.tags.deny-prefix`
-
-Modifies the prefix used for denying tagged command access. 
-
-Default (when not set) is `"!"` 
-
-## `commands.tags.escalate`
-
-Changes the behaviour of how the bot handles tagged commands. Default (when not set) is boolean `false` - maintain the original access level of the tagged command - therefore, a user-level command will remain generally available to all users regardless of whether its been tagged or not. 
-
-Setting this key to `"commands.tags.escalate": true` will make the bot raise (i.e. "escalate") the access level of any tagged command to admin-level. Thus, any user-level command that is tagged will automatically becomes available only to admins and users with the appropriate tags.
