@@ -1,7 +1,3 @@
-# HOWTO: Custom Access Control
-
-[Moved](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
-
 # Some Recipes for Access Levels
 
 Some of these may be out-of-date, feel free to modify this page based on your [experiences and observations](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control) with the [tags-based access control](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) mechanism.
@@ -79,6 +75,10 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 **Note: Following section is older documentation, preserved for reference - out of date**
 
 ---
+
+# HOWTO: Custom Access Control
+
+[Moved](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
 
 # Default Behaviour
 
