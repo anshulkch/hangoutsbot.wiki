@@ -15,8 +15,8 @@ Here is a step-by-step guide:
    access control from a blank slate:
    * Leaving `plugins.tags.auto-register` as the default (unset) or `"plugins.tags.auto-register": true` will
      automatically register a unique tag for every command - these tags will be combined with any tags that
-     you set in `config["commands_tags"]` (**with preset tags**)
-   * `"plugins.tags.auto-register": false` will require you to define own tags in `config["commands_tags"]`
+     you set in `config["commands_tagged"]` (**with preset tags**)
+   * `"plugins.tags.auto-register": false` will require you to define own tags in `config["commands_tagged"]`
      (**custom tags**)
 3. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
    * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
@@ -30,8 +30,8 @@ Here is a step-by-step guide:
      (**flexible tagging**) - this setting is suitable if you prefer users having closer to default access 
      for most user-level commands and intend to only selectively block/ban a small portion of users from 
      using some commands with "deny tags"
-4. Use `commands_tags` to assign specific tags to desired commands:
-   * `"commands_tags: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
+4. Use `commands_tagged` to assign specific tags to desired commands:
+   * `"commands_tagged: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
      assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
      the user command into an admin command
 
