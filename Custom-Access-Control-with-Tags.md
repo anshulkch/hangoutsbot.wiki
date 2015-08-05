@@ -52,8 +52,12 @@ Thus, user commands such as `ping` will be auto-tagged `basic-ping` and `basic-u
 
 The tag patterns can be overridden by specifying a list of tag patterns for `plugins.tags.auto-register`:
 
-```
-"plugins.tags.auto-register": [ "execute-{plugin}-{type}-{command}", "all-{type}", "everything" ]
+```json
+"plugins.tags.auto-register": [ 
+  "execute-{plugin}-{type}-{command}", 
+  "all-{type}", 
+  "everything" 
+]
 ```
 
 In the above example `ping` would receive 3 preset tags: `execute-basic-user-ping`, `all-user` and `everything`
