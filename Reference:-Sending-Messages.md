@@ -1,14 +1,18 @@
-# message arbitrary conversation
- 
+# Available Functionality
+
+## messaging arbitrary conversation 
+
 ```
 bot.send_message_parsed('<conversation id>', '<string>', context=None)
 bot.send_html_to_conversation('<conversation id>', '<string>', context=None):
 ```
+
 * sends `<string>` to specified `<conversation id>`
 * `<string>` can contain simple html formatting and basic markdown
 * does not obey `/bot optout` if the target conversation is a 1-to-1 that has `/bot optout` active
+* for info on `context`, see the next section
 
-# message user via 1-to-1
+## messaging user via 1-to-1
 
 ```
 yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
@@ -21,8 +25,9 @@ yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
 * `<string>` can contain simple html formatting and basic markdown
 * the bot must have at least "seen" the user once in another conversation, otherwise
   this function will emit a WARNING that the user is "not a valid user"
+* for info on `context`, see the next section
 
-# send private message to user and (optional) public message simultaneously 
+## send private message to user and (optional) public message simultaneously 
 
 ```
 yield from bot.coro_send_to_user_and_conversation(
@@ -45,18 +50,37 @@ yield from bot.coro_send_to_user_and_conversation(
     one-to-ones will still be relayed publicly unless explicitly disabled with a `dict` or `list`-based
     parameter
   * `dict` or `list` containing the public message strings
-```
-public_html = {
-  "standard": "I sent you a message privately!",
-  "optout": "You are opted-out and I can't send you anything!",
-  "no1to1": "I don't have a 1-to-1 with you. Please message me!"
-}
+  ```python
+  public_html = {
+    "standard": "I sent you a message privately!",
+    "optout": "You are opted-out and I can't send you anything!",
+    "no1to1": "I don't have a 1-to-1 with you. Please message me!"
+  }
 
-1. setting any key to False will disable that message response
-2. a list can also be supplied in the same sequence as the above dict 
-   example - supplying less list items than the keys will result in 
-   default messages being used
+  1. setting any key to False will disable that message response
+  2. a list can also be supplied in the same sequence as the above dict 
+     example - supplying less list items than the keys will result in 
+     default messages being used
+  ```
+* for info on `context`, see the next section
+
+# The `context` Parameter
+
+Most messaging functionality accepts an optional named parameter `context`, which (if set) is a `dict`. 
+
+The `context` variable is used by some plugins for advanced pre-processing and/or post-processing of messages.
+  This section outlines useful `context` keys that can be used by plugin devs.
+
+## force Off-The-Record (OTR) flag
+
+```python
+context["history"] = True # force history ON for current message
+context["history"] = False # force history OFF for current message
 ```
+
+This only works for the single message being sent - it does not change the global OTR flag for a chat.
+
+---
 
 # Legacy
 
