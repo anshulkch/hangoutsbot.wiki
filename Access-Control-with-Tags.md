@@ -1,11 +1,10 @@
-Related articles:
-* [Technical Reference: User & Conversation Tagging]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) -
-  includes section on [tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) 
-* Know the basics and want to modify the global behaviour of the tagging system?
-  [Fully Customised Access Control]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control) -
-  includes section on [`config.json` keys](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control#configuration)
+This section details getting started with access control with the new [User & Conversation Tagging](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) feature officially introduced in bot version 2.7 and above.
+
+[Basic tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) are also outlined in the aforementioned article 
+
+A read-through of this page is strongly recommended if you are new to the concept of tagging.
+
+Once you are thoroughly familiar with the basics and desire to fully customise the access control system, a proper reference for altering the behaviour of the bot via [`config.json keys`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#configuration) is available, along with a [step-by-step guide on things you need to consider](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control) 
 
 # Basic Access Control
 
