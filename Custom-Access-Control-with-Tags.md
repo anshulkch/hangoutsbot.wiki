@@ -2,7 +2,7 @@
 
 Please see the open [Pull Request](https://github.com/hangoutsbot/hangoutsbot/pull/293) for updates
 
-# Advanced Features:
+# Advanced Features
 
 * ANY-ALL matching
   * use a sublist inside the `commands_tagged` key for matching ALL specified tags e.g.
