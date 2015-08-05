@@ -4,9 +4,74 @@ Please see the open [Pull Request](https://github.com/hangoutsbot/hangoutsbot/pu
 
 # Basic Access Control
 
-**TBD**
+Commands and users can be tagged - allowing bot administrators to grant/block access to specific commands.
+
+Bot administrators are not subject to tag-based access control, as they will always bypass any tag checks.
+
+## Default Configuration
+
+With the default bot configuration, commands are automatically assigned preset tags, which can be immediately used to grant user access to admin-level commands or block user access to user-level commands.
+
+With the default configuration, there is still a difference between user and admin commands that are automatically registered by loaded plugins. As before, user commands can be run by any user, and admin commands can only be executed by bot administrators. Now with the default tagging configuration, you can also:
+
+* Block specific users from running specific user commands
+* Grant specific users access to specific admin commands
+
+This is made possible because the default configuration automatically registers preset tags for all loaded commands. The preset tags will be of the following pattern: `<plugin name>-<command name>` and `<plugin name>-<command access level>`. Thus, the user-level `ping` command would be auto-tagged as `basic-ping` and `basic-user`; whereas the admin-level `rename` command in the *default* plugin would be auto-tagged: `default-rename` and `default-admin`
+
+## Granting/Removing User Access
+
+To grant access to a set of tagged commands, tag users with the matching tag(s):
+
+```text
+/bot tagset user <user id> default-rename
+
+# grants access to admin-level /bot rename
+
+/bot tagset user <user id> default-admin
+
+# grants access to all admin-level commands in default plugin 
+```
+
+To remove user access that was granted from previous tagging:
+
+```
+/bot tagdel user <user id> default-rename
+
+# removes tag "default-rename" from <user id>
+# the tag and user must exist for this to work
+
+/bot tagdel user <user id> default-admin
+
+# removes tag "default-admin" from <user id>
+# the tag and user must exist for this to work
+```
+
+Other advanced grant/block methods are detailed in the section:
+* [Grant/block on a per-conversation basis]
+  (#grantblock-per-conversation)
+* [Explicitly deny command access]
+  (#explicit-command-denial)
+
+Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
 # Advanced Access Control
+
+## grant/block per-conversation
+
+You can grant a per-conversation user tag:
+
+``` 
+/bot tagset convuser <conv id>|<user id> default-rename
+```
+
+To remove a per-conversation user tag:
+
+```text
+/bot tagdel convuser <conv id>|<user id> default-rename
+```
+
+Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
 ## match all tags instead of any tag
 
@@ -25,7 +90,7 @@ users who can run /bot version
 * users tagged "run-version-part-1" AND "run-version-part-2"
 ```
 
-## deny command access to specific user
+## explicit command denial
 
 deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version` - deny is 
   highest priority. you can change the prefix by specifying it in `config.json` key:
