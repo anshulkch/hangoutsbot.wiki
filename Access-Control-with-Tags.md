@@ -6,6 +6,8 @@ A read-through of this page is strongly recommended if you are new to the concep
 
 Once you are thoroughly familiar with the basics and desire to fully customise the access control system, a proper reference for altering the behaviour of the bot via [`config.json keys`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#configuration) is available, along with a [step-by-step guide on things you need to consider](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control) 
 
+**Plugin Developers:** The article on [Plugin Authoring](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)) has been updated to reflect tools that can be used to add tag support to your plugins utilising the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional)
+
 # Basic Access Control
 
 Commands and users can be tagged - allowing bot administrators to grant/block access to specific commands.
@@ -130,4 +132,4 @@ There is a [step-by-step guide on what you need to do](https://github.com/hangou
 
 ## plugin development
 
-The article on [Plugin Authoring](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)) has been updated to reflect tools that can be used to add tag support to your plugins utilising the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or the [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional)
+The article on [Plugin Authoring](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)) has been updated to reflect tools that can be used to add tag support to your plugins utilising the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional)
