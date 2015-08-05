@@ -1,3 +1,5 @@
+Looking for [`config.json` keys](#configuration)?
+
 # Rolling your own access control
 
 Here is a step-by-step guide:
@@ -35,7 +37,7 @@ Here is a step-by-step guide:
 
 ## Example Recipes
 
-Available as a [discussion page](#some-recipes-for-access-level)
+Available as a [discussion page](https://github.com/hangoutsbot/hangoutsbot/wiki/Discussion:-Role-based-Access-System#some-recipes-for-access-levels)
 
 # Configuration
 
