@@ -1,10 +1,11 @@
 Related articles:
 * [Technical Reference: User & Conversation Tagging]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) -
-  also includes section on [tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) 
+  includes section on [tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) 
 * Know the basics and want to modify the global behaviour of the tagging system?
   [Fully Customised Access Control]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control)
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control) -
+  includes section on [`config.json` keys](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control#configuration)
 
 # Basic Access Control
 
@@ -23,7 +24,7 @@ With the default configuration, there is still a difference between user and adm
 
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. The preset tags will be of the following pattern: `<plugin name>-<command name>` and `<plugin name>-<command access level>`. Thus, the user-level `ping` command would be auto-tagged as `basic-ping` and `basic-user`; whereas the admin-level `rename` command in the *default* plugin would be auto-tagged: `default-rename` and `default-admin`
 
-To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](#pluginstagsauto-register)
+To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control#pluginstagsauto-register)
 
 Want further customisation or roll your own access control? There is an [article for that](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control)
 
@@ -125,48 +126,3 @@ deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version`
 ## fully-customised access control
 
 Please see the [separate article](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control).
-
-# Optional Configuration
-
-## `plugins.tags.auto-register`
-
-Automatically registers preset tags for all loaded commands. The default value for this setting when not set is boolean `true`, which will auto-tag all loaded commands with the following preset tag patterns:
-
-* `{plugin}-{command}`
-* `{plugin}-{type}`
-
-Thus, user commands such as `ping` will be auto-tagged `basic-ping` and `basic-user`; whereas admin commands such as `leave` will be auto-tagged `default-leave` and `default-admin`.
-
-The tag patterns can be overridden by specifying a list of tag patterns for `plugins.tags.auto-register`:
-
-```json
-"plugins.tags.auto-register": [ 
-  "execute-{plugin}-{type}-{command}", 
-  "all-{type}", 
-  "everything" 
-]
-```
-
-In the above example `ping` would receive 3 preset tags: `execute-basic-user-ping`, `all-user` and `everything`
-
-Supported keywords for presets are as follow:
-
-* `{plugin}` - the current plugin being loaded
-* `{command}` - the actual command name
-* `{type}` - the command type (user or admin)
-
-Setting `"plugins.tags.auto-register": false` will prevent auto-registration of any presets.
-
-**CAUTION:** The default setting with `"commands.tags.escalate": true` will make all commands accessible only to admins and users with the appropriate tags.
-
-## `commands.tags.deny-prefix`
-
-Modifies the prefix used for denying tagged command access. 
-
-Default (when not set) is `"!"` 
-
-## `commands.tags.escalate`
-
-Changes the behaviour of how the bot handles tagged commands. Default (when not set) is boolean `false` - maintain the original access level of the tagged command - therefore, a user-level command will remain generally available to all users regardless of whether its been tagged or not. 
-
-Setting this key to `"commands.tags.escalate": true` will make the bot raise (i.e. "escalate") the access level of any tagged command to admin-level. Thus, any user-level command that is tagged will automatically becomes available only to admins and users with the appropriate tags.
