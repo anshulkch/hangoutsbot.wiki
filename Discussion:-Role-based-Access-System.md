@@ -1,8 +1,10 @@
 # HOWTO: Custom Access Control
 
-[Moved](#rolling-your-own-access-control)
+[Moved](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
 
 # Some Recipes for Access Levels
+
+Some of these may be out-of-date, feel free to modify this page based on your experiences and observations with the tags-based access control mechanism.
 
 **Note: Admins can always run all commands**
 
