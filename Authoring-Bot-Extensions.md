@@ -5,6 +5,8 @@ As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
+    * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags]
+      (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
     * **Developer Article:** [Plugin Authoring for 2.4 and above]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above))
       * **Developer Article:** [Migrating older plugins for 2.4 and above]
