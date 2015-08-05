@@ -16,8 +16,9 @@ This section addresses things you can do in a *modern* pattern plugin:
 
 1. Perform initialisation tasks during plugin startup
 2. Register admin and non-admin commands (i.e. `/bot command`)
-3. **[ ver >= 2.7 ]** Optionally register tags for commands for [custom access control]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags)
+3. **[ ver >= 2.7 ]** Optionally register [access control tags]
+   (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
+   for commands
 4. Register handlers to respond to external user actions and bot events
 5. Share plugin functionality with other plugins
 
@@ -69,8 +70,8 @@ plugins.register_admin_command([commandlist], tags=[tagslist])
 ```
 
 Adding tagging support to a plugin gives bot administrators additional control over which user can 
-  access and execute commands. For more information, please see the separate article on [Custom Access
-  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags).
+  access and execute commands. For more information, please see the separate article on [Access
+  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags).
 
 #### Registering Handlers
 
@@ -204,8 +205,8 @@ Identical in functionality to `plugins.register_user_command` and `plugins.regis
 ```
 
 Adding tagging support to a plugin gives bot administrators additional control over which user can 
-  access and execute commands. For more information, please see the separate article on [Custom Access
-  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags).
+  access and execute commands. For more information, please see the separate article on [Access
+  Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags).
 
 ### Decorator for Handlers
 
