@@ -126,4 +126,8 @@ Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hango
 
 ## fully-customised access control
 
-Please see the [separate article](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control).
+There is a [step-by-step guide on what you need to do](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control). Familiarity with the tag system is recommended.
+
+## plugin development
+
+The article on [Plugin Authoring](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)) has been updated to reflect tools that can be used to add tag support to your plugins utilising the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or the [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional)
