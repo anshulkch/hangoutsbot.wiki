@@ -72,7 +72,8 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 
 ---
 
-**Note: Following section is older documentation, preserved for reference - out of date**
+**Note: Following section is older documentation, and is preserved for reference purposes - 
+  most likely out of date**
 
 ---
 
