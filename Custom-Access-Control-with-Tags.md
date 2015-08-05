@@ -1,6 +1,10 @@
-**WORK IN PROGRESS**
-
-Please see the open [Pull Request](https://github.com/hangoutsbot/hangoutsbot/pull/293) for updates
+Related articles:
+* [Technical Reference: User & Conversation Tagging]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) -
+  also includes section on [tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) 
+* Know the basics and want to modify the global behaviour of the tagging system?
+  [Fully Customised Access Control]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control)
 
 # Basic Access Control
 
@@ -18,6 +22,10 @@ With the default configuration, there is still a difference between user and adm
 * Grant specific users access to specific admin commands
 
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. The preset tags will be of the following pattern: `<plugin name>-<command name>` and `<plugin name>-<command access level>`. Thus, the user-level `ping` command would be auto-tagged as `basic-ping` and `basic-user`; whereas the admin-level `rename` command in the *default* plugin would be auto-tagged: `default-rename` and `default-admin`
+
+To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](#pluginstagsauto-register)
+
+Want further customisation or roll your own access control? There is an [article for that](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control)
 
 ## Granting/Removing User Access
 
@@ -113,6 +121,10 @@ deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version`
   user 001 can execute: /bot whereami and /bot version
   user 002 can execute: /bot version 
   ```
+
+## fully-customised access control
+
+Please see the [separate article](https://github.com/hangoutsbot/hangoutsbot/wiki/Fully-Customised-Access-Control).
 
 # Optional Configuration
 
