@@ -1,49 +1,42 @@
-Looking for [`config.json` keys](#configuration)?
+Quick-Links:
+* Looking for [`config.json` keys](#configuration)?
+* Guide to [rolling your own access control](#rolling-your-own-access-control)
 
-# Rolling your own access control
-
-Here is a step-by-step guide:
-
-1. Determine your base access-levels with either `commands_admin` or `commands_users` (note: treat these keys
-   as mutually exclusive):
-   * `"commands_admin": true` makes all commands admin-only (**very restrictive**)
-   * `"commands_user": true` makes all commands available to all users (**very permissive**)
-   * `"commands_user": [ <commands list> ]` makes listed commands available to all users (**whitelist**)
-   * `"commands_admin": [ <commands list> ]` makes listed commands admin-only (**blacklist**)
-   * leaving both unset will use plugin-determined access levels for commands (**default**)
-2. With `plugins.tags.auto-register`, determine whether you want to use system presets, or roll your own 
-   access control from a blank slate:
-   * Leaving `plugins.tags.auto-register` as the default (unset) or `"plugins.tags.auto-register": true` will
-     automatically register a unique tag for every command - these tags will be combined with any tags that
-     you set in `config["commands_tagged"]` (**with preset tags**)
-   * `"plugins.tags.auto-register": false` will require you to define own tags in `config["commands_tagged"]`
-     (**custom tags**)
-3. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
-   * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
-     the correct set of matching tags (**conservative tagging**) - setting is suitable for maintaining 
-     restrictive control over tagged commands (since any tagged command is automatically promoted
-     to admin-level access)
-     * **CAUTION:** Using this together with `plugins.tags.auto-register` unset or 
-       `"plugins.tags.auto-register": true` will cause every command to be promoted to admin-level, thus 
-       barring untagged users from accessing any command whatsoever unless explicitly granted access. 
-   * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users
-     (**flexible tagging**) - this setting is suitable if you prefer users having closer to default access 
-     for most user-level commands and intend to only selectively block/ban a small portion of users from 
-     using some commands with "deny tags"
-4. Use `commands_tagged` to assign specific tags to desired commands:
-   * `"commands_tagged: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
-     assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
-     the user command into an admin command
-
-## Example Recipes
-
-Available as a [discussion page](https://github.com/hangoutsbot/hangoutsbot/wiki/Discussion:-Role-based-Access-System#some-recipes-for-access-levels)
 
 # Configuration
 
 ## `commands_tagged`
 
 Add additional custom tags to commands. Default is not set.
+
+General format is a `{dictionary}` with command names as keys and tag list as corresponding values:
+
+```text
+"commands_tagged": {
+  "whereami" : [
+    "group-a",
+    "group-b",
+    "xyz"
+  ]
+}
+
+# matches ANY tag: "group-a", "group-b" OR "xyz"
+```
+
+Also supports [matching ALL tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Custom-Access-Control-with-Tags#match-all-tags-instead-of-any-tag):
+
+```text
+"commands_tagged": {
+  "version" : [
+    [ "group-a", "group-b" ],
+    "xyz"
+  ]
+}
+
+# must match BOTH "group-a" AND "group-b", OR "xyz"
+```
+
+If [`plugins.tags.auto-register`](#pluginstagsauto-register) is activated, preset tags will be **combined** with any other tags specified in this key.
 
 ## `commands.tags.deny-prefix`
 
@@ -87,3 +80,42 @@ Supported keywords for presets are as follow:
 Setting `"plugins.tags.auto-register": false` will prevent auto-registration of any presets.
 
 **CAUTION:** The default setting with `"commands.tags.escalate": true` will make all commands accessible only to admins and users with the appropriate tags.
+
+# Rolling your own access control
+
+Here is a step-by-step guide:
+
+1. Determine your base access-levels with either `commands_admin` or `commands_users` (note: treat these keys
+   as mutually exclusive):
+   * `"commands_admin": true` makes all commands admin-only (**very restrictive**)
+   * `"commands_user": true` makes all commands available to all users (**very permissive**)
+   * `"commands_user": [ <commands list> ]` makes listed commands available to all users (**whitelist**)
+   * `"commands_admin": [ <commands list> ]` makes listed commands admin-only (**blacklist**)
+   * leaving both unset will use plugin-determined access levels for commands (**default**)
+2. With `plugins.tags.auto-register`, determine whether you want to use system presets, or roll your own 
+   access control from a blank slate:
+   * Leaving `plugins.tags.auto-register` as the default (unset) or `"plugins.tags.auto-register": true` will
+     automatically register a unique tag for every command - these tags will be combined with any tags that
+     you set in `config["commands_tagged"]` (**with preset tags**)
+   * `"plugins.tags.auto-register": false` will require you to define own tags in `config["commands_tagged"]`
+     (**custom tags**)
+3. Use `commands.tags.escalate` to determine how the bot will treat tagged commands:
+   * `"commands.tags.escalate": true` will make tagged user commands available only to admins and users with
+     the correct set of matching tags (**conservative tagging**) - setting is suitable for maintaining 
+     restrictive control over tagged commands (since any tagged command is automatically promoted
+     to admin-level access)
+     * **CAUTION:** Using this together with `plugins.tags.auto-register` unset or 
+       `"plugins.tags.auto-register": true` will cause every command to be promoted to admin-level, thus 
+       barring untagged users from accessing any command whatsoever unless explicitly granted access. 
+   * `"commands.tags.escalate": false` or unset will leave user commands still available to untagged users
+     (**flexible tagging**) - this setting is suitable if you prefer users having closer to default access 
+     for most user-level commands and intend to only selectively block/ban a small portion of users from 
+     using some commands with "deny tags"
+4. Use `commands_tagged` to assign specific tags to desired commands:
+   * `"commands_tagged: [ <command list> ]"` allows you to assign tags to user and admin commands - reminder: 
+     assigning tags for a user command when `"commands.tags.escalate": true` will automatically convert 
+     the user command into an admin command
+
+## Example Recipes
+
+Available as a [discussion page](https://github.com/hangoutsbot/hangoutsbot/wiki/Discussion:-Role-based-Access-System#some-recipes-for-access-levels)
