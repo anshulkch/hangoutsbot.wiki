@@ -84,7 +84,9 @@ Setting `"plugins.tags.auto-register": false` will prevent auto-registration of 
 
 ## `commands.tags.deny-prefix`
 
-Modifies the prefix used for denying tagged command access. Default (when not set) is `"!"` 
+Modifies the prefix used for denying tagged command access. 
+
+Default (when not set) is `"!"` 
 
 ## `commands.tags.escalate`
 
