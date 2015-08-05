@@ -1,9 +1,11 @@
-Quick-Links:
-* Looking for [`config.json` keys](#configuration)?
-* Guide to [rolling your own access control](#rolling-your-own-access-control)
+This page deals with methods to customise tags-based access control for the bot.
 
+It consist of reference documentation on related [`config.json` keys](#configuration), as well as a [guide to rolling your own access control sytem](#rolling-your-own-access-control) from scratch - this is considered a fairly advanced topic and some advanced planning and thought is most definitely required.
 
 # Configuration
+
+This section list all `config.json` keys that are related to [Access Control with Tags]
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
 
 ## `commands_tagged`
 
