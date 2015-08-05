@@ -70,6 +70,14 @@ Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hango
 
 # Advanced Access Control
 
+## adding tags to commands
+
+You can add extra tags to commands by using the [`commands_tagged`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged) key in `config.json`
+
+These tags will be combined with the existing preset tags if [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) is activated.
+
+Plugin developers can also use the new optional `tags` parameter in the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional) to register tags during plugin initialisation.
+
 ## grant/block per-conversation
 
 You can grant a per-conversation user tag:
