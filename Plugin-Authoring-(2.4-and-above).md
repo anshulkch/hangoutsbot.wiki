@@ -73,6 +73,10 @@ Adding tagging support to a plugin gives bot administrators additional control o
   access and execute commands. For more information, please see the separate article on [Access
   Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags).
 
+Note: You can use named presets for the `tagslist` in the same way that [`plugins.tags.auto-register`] 
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
+  uses them to dynamically generate different tags for each command.
+
 #### Registering Handlers
 
 ```
@@ -207,6 +211,10 @@ Identical in functionality to `plugins.register_user_command` and `plugins.regis
 Adding tagging support to a plugin gives bot administrators additional control over which user can 
   access and execute commands. For more information, please see the separate article on [Access
   Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags).
+
+Note: You can use named presets for the `tagslist` in the same way that [`plugins.tags.auto-register`] 
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
+  uses them to dynamically generate different tags for each command.
 
 ### Decorator for Handlers
 
