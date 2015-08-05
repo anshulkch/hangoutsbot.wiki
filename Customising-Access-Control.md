@@ -40,6 +40,8 @@ Also supports [matching ALL tags](https://github.com/hangoutsbot/hangoutsbot/wik
 
 If [`plugins.tags.auto-register`](#pluginstagsauto-register) is activated, preset tags will be **combined** with any other tags specified in this key.
 
+Note: `/bot plugininfo` does not list tags loaded with this key
+
 ## `commands.tags.deny-prefix`
 
 Modifies the prefix used for denying tagged command access. 
