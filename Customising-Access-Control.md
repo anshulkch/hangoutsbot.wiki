@@ -11,6 +11,8 @@ This section list all `config.json` keys that are related to [Access Control wit
 
 Add additional custom tags to commands. This key is not set by default.
 
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+
 General format is a `{dictionary}` with command names as keys and tag list as corresponding values:
 
 ```text
