@@ -31,16 +31,18 @@ This section lists common tasks that can be performed with tag-related `/bot` co
   specified conversation
   * `convuser` tags always override any global user tags
   *  **[ ver >= 2.7 ]** `<conv id>` supports wildcard types `GROUP` and `ONE_TO_ONE`, which matches any 
-    GROUP or the user's one-to-one conversation with the bot, respectively. Additionally `<user id>` 
-    supports the `*` wildcard which matches any user in the given conversation. These wildcards with 
-    each other. For example: `ONE_TO_ONE:*` matches all users in their one-to-one conversations.
+    group chat or the user's one-to-one conversation with the bot, respectively. Additionally  the `*` 
+    wildcard is supported in `<user id>`, which matches any user in the given conversation. 
+    These wildcards can be combined with each other e.g. `ONE_TO_ONE:*` matches all users in their 
+    one-to-one conversations.
 * Usage examples:
 
   ```text
   /bot tagset user 100000000000000000000 user-tag
   /bot tagset conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
   /bot tagset convuser 
-      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 
+      user-tag-in-conv
   ```
 
 ---
@@ -58,7 +60,8 @@ This section lists common tasks that can be performed with tag-related `/bot` co
   /bot tagdel user 100000000000000000000 user-tag
   /bot tagdel conv AAAAAAAAAAAAAAAAAAAAAAAAAA conv-tag
   /bot tagdel convuser 
-      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
+      AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 
+      user-tag-in-conv
   ```
 
 ---
