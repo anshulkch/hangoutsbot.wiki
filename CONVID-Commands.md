@@ -8,7 +8,7 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
 
 `convfilter <search term>`
 
-* works like bash `pgrep` for `pkill` - *use this command to test your convfilter search terms before using it for other conv-commands*
+* works like bash `pgrep` for `pkill` - *use this command to test your convfilter search terms before using it for other convid-commands*
 * lists filtered conversation by id, title and number of users
 * `<search term>` can be:
   * `id:<convid>` or `<convid>` - returns single matching conversation
