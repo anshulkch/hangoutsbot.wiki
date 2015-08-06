@@ -192,35 +192,19 @@ Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/C
 
 ## `commands_admin`
 
-Makes listed commands admin-only, ignoring plugin settings
-
-This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
-
-In the following example, `ping` and `echo` are originally user-level commands which have been made admin-only, and "whereami" remains unchanged as an admin-level command:
-```json
-"commands_admin": ["ping", "echo", "whereami"]
-``` 
-
-Used in some advanced configurations with [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
+[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_admin)
 
 ## `commands_tagged`
 
-This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
-
 [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
 ## `commands_user`
 
-Makes listed commands available to users and all other unlisted commands admin-only,  ignoring plugins settings
+[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
 
 This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
-
-In the following example, only `help`, `whoami`, `whereami` and `optout` will be commands available to users:
-```json
-"commands_user": ["help", "whoami", "whereami", "optout"]
-``` 
-
-Used in some advanced configurations with [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
 
 ## `commands.tags.deny-prefix`
 
