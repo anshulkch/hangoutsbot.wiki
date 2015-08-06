@@ -65,7 +65,12 @@ Other advanced grant/block methods are detailed in the section:
 
 > Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
-# Advanced Access Control
+# Common Access Control Tasks
+###### Advanced Access Control
+
+This section outlines several common tasks that bot administrators and/or plugin developers might need to perform.
+
+Note: A full reading of the reference documentation for [User and Conversation Tagging](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) is recommended.
 
 ## adding tags to commands
 
@@ -132,6 +137,10 @@ deny access to tagged commands by prefixing the tag with `!` e.g. `!run-version`
   ```
 
 > Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+
+## remove multiple tags at once (purge)
+
+Please see [batch tags removal](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#batch-tags-removal)
 
 ## fully-customised access control
 
