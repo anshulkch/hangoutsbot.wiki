@@ -138,7 +138,7 @@ bot.tags.add("<type>", "<id>", "<tag>"
 * exception handling:
   * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
   * raises `ValueError` if `convid`, `userid` does not exist
-* called by **unittest_tags**: `/bot tagset ...`
+* used in `/bot tagset ...`
 
 ### remove a tag
 
@@ -156,7 +156,7 @@ bot.tags.remove("<type>", "<id>", "<tag>")
 * exception handling:
   * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
   * raises `ValueError` if `convid`, `userid` does not exist
-* called by **unittest_tags**: `/bot tagdel ...`
+* used in `/bot tagdel ...`
 
 ### batch remove various tag types
 
@@ -173,7 +173,7 @@ bot.tags.purge(<type>, <id|"ALL">)
 * exception handling:
   * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
   * raises `ValueError` if a `convid`, `userid` does not exist
-* called by **unittest_tags**: `/bot tagspurge ...`
+* used in `/bot tagspurge ...`
 
 ### retrieve active tags for user and conversation
 
@@ -185,7 +185,7 @@ bot.tags.useractive("<user id>", ["<conv id>"])
  * supplying `<conv id>` takes advantage of any **per-conversation-user-override** set
    for the `<user id>` and `<conv id>` and is **highly-recommended**
    * if no `<conv id>` is supplied, only the user's global tags (if any) will be returned
- * called by **unittest_tags**: `/bot tagsuser ...`
+ * used in `/bot tagsuser ...`
 
 ### retrieve users list with tags (with filter)
 
@@ -195,7 +195,7 @@ bot.tags.userlist("<conv id>", [[tags]])
 
 * returns dict of participating users to tag list (`<chat id>` to `[tags]`), or empty dict
 * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
-* called by **unittest_tags**: `/bot tagsuserlist ...`
+* used in `/bot tagsuserlist ...`
 
 ## `bot.tags.indices`
 
