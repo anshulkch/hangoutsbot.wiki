@@ -110,10 +110,9 @@ users who can run /bot version
 
 ## explicit command denial
 
-deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version` - deny is 
-  highest priority. you can change the prefix by specifying it in `config.json` key:
-  `"commands.tags.deny-prefix"`. note: you cannot deny commands for admins, as 
-  configured admins always bypass this setting
+deny access to tagged commands by prefixing the tag with `!` e.g. `!run-version` - deny has the highest priority. you can change this prefix by specifying it in `config.json` key: [`commands.tags.deny-prefix`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix). 
+
+> note: you cannot deny commands for admins, as configured admins always bypass this setting
 
 * obeys ANY-ALL matching
 * this feature allows you to assign group/role-like tags (for multiple commands) and still 
