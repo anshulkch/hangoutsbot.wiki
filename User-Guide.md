@@ -32,7 +32,7 @@ You can only @mention users in the same hangout as you.
 
 You can turn this feature off for yourself temporarily with a [Do-Not-Disturb command](#do-not-disturb-dnd).
 
-More info: [Mentions Plugin](https://github.com/nylonee/hangupsbot/wiki/Mentions-Plugin)
+> More info: [Mentions Plugin](https://github.com/nylonee/hangupsbot/wiki/Mentions-Plugin)
 
 ## Word/phrase subscriptions
 Sometimes, you only want to monitor a hangout for specific words and/or phrases. One common scenario is "swag" ;)
@@ -46,7 +46,7 @@ word/phrase subscriptions and trolling you by saying them repeatedly in a chat.
 
 You can turn this feature off for yourself temporarily with a [Do-Not-Disturb command](#do-not-disturb-dnd).
 
-More info: [Subscribe Plugin](https://github.com/nylonee/hangupsbot/wiki/Subscribe-Plugin)
+> More info: [Subscribe Plugin](https://github.com/nylonee/hangupsbot/wiki/Subscribe-Plugin)
 
 ## Do Not Disturb (DND)
 To turn off alerts for @mentions and subscriptions temporarily, you can issue a Do-Not-Disturb (DND) command to the bot. This will temporarily stop any alerts and notifications.
@@ -62,7 +62,7 @@ Toggle an active DND off by simply re-issuing the standard command: `/bot dnd`
 
 The bot will inform you of the duration of the DND, and whether or not it has been toggled on or off after each time you issue the above DND command.
 
-More info: [DND Plugin](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin)
+> More info: [DND Plugin](https://github.com/nylonee/hangupsbot/wiki/DND-Plugin)
 
 # *Moar!*
 Each bot you encounter may have [different features and plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-List) based on the whims of the bot administrator(s).
