@@ -126,6 +126,7 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   `emails`, `photo url`, `first_name`
 
 # Permamem Diagnostics & Repair
+###### unittest_convmem
 
 **[ ver < 2.7 ]** Requires plugin: **unittest_convmem**, **[ ver >= 2.7 ]** no plugin dependency
 
