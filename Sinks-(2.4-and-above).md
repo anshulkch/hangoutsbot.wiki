@@ -84,7 +84,7 @@ python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --ima
 # replace <conv id> and <image file path> appropriately
 ```
 
-Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may prevent this test script from working as intended with those custom sinks.
+Note: Custom sink developers may override the default functionality of `BaseBotRequestHandler`, preventing the test script from working as intended
 
 # Reference Documentation
 
