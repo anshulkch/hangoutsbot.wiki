@@ -1,9 +1,9 @@
 Sinks allow the bot to receive external events in the form of JSON-based web requests.
 
 In 2.4 sinks are based on [`BaseBotRequestHandler`]
-  (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py)
-  ([class reference]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)).
+  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+  ([source]
+  (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py))
 
 This base class provides all the necessary functionality requires to create a simple sink. In fact,
   a new sink can easily be created just by [sub-classing the sink with no changes]
@@ -21,9 +21,7 @@ class SimpleMessagePoster(BaseBotRequestHandler):
     # add class method overrides here
 ```
 
-For more information about overridable methods, please see the [class documentation]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class))
-  for the `BaseBotRequestHandler`
+> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
 
 # Configuring Sinks
 
@@ -63,10 +61,7 @@ There is also a set of [simple sink tests]
 
 ## [base-send.py](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py)
 
-A simple script that can be executed directly from the Python3 interpreter and used to send messages
-  and an optional picture to sinks based on `BaseBotRequestHandler` such as 
-  [**sinks.generic.SimpleMessagePoster**]
-    (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
+A simple script that can be executed directly from the Python3 interpreter and used to send messages and an optional picture to sinks based on `BaseBotRequestHandler` such as [`sinks.generic.SimpleMessagePoster`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py)
 
 ```
 usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
@@ -89,10 +84,8 @@ python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --ima
 # replace <conv id> and <image file path> appropriately
 ```
 
-Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may
-  prevent this test script from working as intended with those custom sinks.
+Note: Sink developers may override the default functionality of the `BaseBotRequestHandler`, this may prevent this test script from working as intended with those custom sinks.
 
 # Reference Documentation
 
-Please the [class reference for `BaseBotRequestHandler`]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+* [`BaseBotRequestHandler` class reference](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
