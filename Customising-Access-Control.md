@@ -7,6 +7,21 @@ It consist of reference documentation on related [`config.json` keys](#configura
 This section list all `config.json` keys that are related to [Access Control with Tags]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
 
+## `commands_admin`
+
+Makes listed commands admin-only, ignoring plugin settings
+
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+
+In the following example, `ping` and `echo` are originally user-level commands which have been made admin-only, and "whereami" remains unchanged as an admin-level command:
+```json
+"commands_admin": ["ping", "echo", "whereami"]
+``` 
+
+Setting this key to `"commands_admin": true` makes ALL loaded commands admin-only
+
+---
+
 ## `commands_tagged`
 
 Add additional custom tags to commands. This key is not set by default.
@@ -43,6 +58,21 @@ Also supports [matching ALL tags](https://github.com/hangoutsbot/hangoutsbot/wik
 If [`plugins.tags.auto-register`](#pluginstagsauto-register) is activated, preset tags will be **combined** with any other tags specified in this key.
 
 Note: `/bot plugininfo` does not list tags loaded with this key
+
+---
+
+## `commands_user`
+
+Makes listed commands available to users and all other unlisted commands admin-only,  ignoring plugins settings
+
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+
+In the following example, only `help`, `whoami`, `whereami` and `optout` will be commands available to users:
+```json
+"commands_user": ["help", "whoami", "whereami", "optout"]
+``` 
+
+Setting this key to `"commands_user": true` makes ALL loaded commands available to ALL users - except if [`"commands_admin": true`](#commands_admin) - the latter has higher priority
 
 ---
 
