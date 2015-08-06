@@ -128,7 +128,12 @@ bot.tags.add("<type>", "<id>", "<tag>"
   * `user` adds a **global per-user** `<tag>`
   * `conv` adds a **global per-conversation** `<tag>`
   * `convuser` adds a **per-conversation-user-override** `<tag>`
-    * `<id>` must be format `convid|userid` e.g. `XYZ|123` 
+    * `<id>` must be format `convid|userid` e.g. `XYZ|123`
+    *  **[ ver >= 2.7 ]** `<conv id>` supports wildcard types `GROUP` and `ONE_TO_ONE`, which matches any 
+       group chat or the user's one-to-one conversation with the bot, respectively. Additionally  the `*` 
+       wildcard is supported in `<user id>`, which matches any user in the given conversation. 
+       These wildcards can be combined with each other e.g. `ONE_TO_ONE:*` matches all users in their 
+       one-to-one conversations.
 * returns `True` on successful removal, `False` if nothing is written to storage
 * exception handling:
   * raises `TypeError` if unrecognised tag type (not `user`, `conv` or `convuser`)
