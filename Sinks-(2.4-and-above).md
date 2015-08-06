@@ -13,30 +13,30 @@ This base class provides all the necessary functionality requires to create a si
 
 1. Create a new sub-folder in the `hangupsbot/sinks/` folder
 2. Create an `__init__.py` file inside the sub-folder with the following base pattern:
-```
-from sinks import BaseBotRequestHandler
+   ```python
+   from sinks import BaseBotRequestHandler
 
-class SimpleMessagePoster(BaseBotRequestHandler):
-    # replace the classname with any valid name of your own choosing
-    # add class method overrides here
-```
+   class SimpleMessagePoster(BaseBotRequestHandler):
+       # replace the classname with any valid name of your own choosing
+       # add class method overrides here
+   ```
 
 > For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
 
 # Configuring Sinks
 
 In `config.json`, you can add the new sink to the `jsonrpc` key:
-```
+
+```json
 "jsonrpc":
-    { ...other sinks... },
     {
       "certfile": "/root/server.pem",
       "module": "sinks.generic.SimpleMessagePoster",
       "name": "127.0.0.1",
       "port": 9002
-    },
-    { ...other sinks... }
+    }
 ```
+
 * The path to a valid `.pem` file for SSL/TLS must be provided in `certfile`. **This is mandatory** 
   as the sink will refuse to start without SSL/TLS. 
   A self-signed certificate will do:
@@ -63,7 +63,7 @@ There is also a set of [simple sink tests]
 
 A simple script that can be executed directly from the Python3 interpreter and used to send messages and an optional picture to sinks based on `BaseBotRequestHandler` such as [`sinks.generic.SimpleMessagePoster`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py)
 
-```
+```bash
 usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
 positional arguments:
   url                   url to send the data
@@ -77,7 +77,7 @@ optional arguments:
 ```
 
 Examples:
-```
+```bash
 python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!"
 
 python3 tests/base-send.py \
