@@ -110,7 +110,7 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
 
 ---
 
-# Technical Documentation for Developers 
+# Framework Documentation 
 
 The framework exposes the `bot.tags` object for use by plugins.
 
