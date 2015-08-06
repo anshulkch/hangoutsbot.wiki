@@ -125,7 +125,7 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 * depending on the source the user object may also have the following fields set correctly: 
   `emails`, `photo url`, `first_name`
 
-# `unittest_convmem`
+# Permamem Diagnostics & Repair
 
 **[ ver < 2.7 ]** Requires plugin: **unittest_convmem**, **[ ver >= 2.7 ]** no plugin dependency
 
