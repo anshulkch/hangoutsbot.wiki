@@ -19,6 +19,10 @@ The tagging backend supports 3 scopes of tagging:
 
 **[ ver < 2.7 ]** Requires plugin: **unittest_tags**, **[ ver >= 2.7 ]** no plugin dependency
 
+This section lists common tasks that can be performed with tag-related `/bot` commands.
+
+## add single tag
+
 `tagset <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Adds <tag> to specified `conv`ersation or `user` <id>
@@ -39,6 +43,10 @@ The tagging backend supports 3 scopes of tagging:
       AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
   ```
 
+---
+
+## remove single tag
+
 `tagdel <"conv"|"user"|"convuser"> <id> <tag>`
 
 * Removes <tag> from specified `conv`ersation or `user` <id>
@@ -53,6 +61,10 @@ The tagging backend supports 3 scopes of tagging:
       AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000 user-tag-in-conv
   ```
 
+---
+
+## batch tags removal
+
 ```
 tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
 ```
@@ -66,9 +78,9 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
     and `convtag` if you only intend to purge one or the other
   * `ALL` must be specified in ALL-CAPS and will clear all objects of the specified type
 
-`tagindexdump`
+---
 
-* Dumps the state of `bot.tags.indices`, mainly for debugging
+## view active user tags
 
 `tagsuser <user id> [<conv id>]`
 
@@ -76,16 +88,34 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
   context of `<conv id>` is important, as a user may have an active **per-conversation-user-override**,
   which can override global tags
 
+---
+
+## user list with active tags
+
 `tagsuserlist <conv id> [<tag> [<tag>] ...]`
 
 * Returns a list of all user ids and any active tags for `<conv id>`, filtered by `<tag>` if supplied -
   if multiple `<tag>` parameters are supplied, then the user must have all matching `<tag>` items.
 
-# `bot.tags`
+---
+
+## view raw tags
+
+`tagindexdump`
+
+* Dumps the state of `bot.tags.indices`, mainly for debugging
+
+---
+
+# Technical Documentation for Developers 
+
+The framework exposes the `bot.tags` object for use by plugins.
+
+## `bot.tags`
 
 All tagging functions are available from the `bot.tags` object.
 
-## adding a tag
+### add a tag
 
 ```
 bot.tags.add("<type>", "<id>", "<tag>"
@@ -102,7 +132,7 @@ bot.tags.add("<type>", "<id>", "<tag>"
   * raises `ValueError` if `convid`, `userid` does not exist
 * called by **unittest_tags**: `/bot tagset ...`
 
-## removing a tag
+### remove a tag
 
 ```
 bot.tags.remove("<type>", "<id>", "<tag>")
@@ -120,7 +150,7 @@ bot.tags.remove("<type>", "<id>", "<tag>")
   * raises `ValueError` if `convid`, `userid` does not exist
 * called by **unittest_tags**: `/bot tagdel ...`
 
-## purging tag groups and object types
+### batch remove various tag types
 
 ```
 bot.tags.purge(<type>, <id|"ALL">)
@@ -137,7 +167,7 @@ bot.tags.purge(<type>, <id|"ALL">)
   * raises `ValueError` if a `convid`, `userid` does not exist
 * called by **unittest_tags**: `/bot tagspurge ...`
 
-## get active tags for user and conversation
+### retrieve active tags for user and conversation
 
 ```
 bot.tags.useractive("<user id>", ["<conv id>"])
@@ -149,7 +179,7 @@ bot.tags.useractive("<user id>", ["<conv id>"])
    * if no `<conv id>` is supplied, only the user's global tags (if any) will be returned
  * called by **unittest_tags**: `/bot tagsuser ...`
 
-## get users list with tags (with filter)
+### retrieve users list with tags (with filter)
 
 ```
 bot.tags.userlist("<conv id>", [[tags]])
@@ -159,9 +189,10 @@ bot.tags.userlist("<conv id>", [[tags]])
 * supply optional list of tags to filter the list  - if tag list supplied, user must have all specified tags
 * called by **unittest_tags**: `/bot tagsuserlist ...`
 
-# `bot.tags.indices`
+## `bot.tags.indices`
 
-Due to usage of JSON as part of the bot's data storage and persistence, the bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
+The bot stores an in-memory index of tags-to-objects and objects-to-tags. This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. The in-memory index has the following keys:
+
 ```
 * `bot.tags.indices["user-tags"]`
 * `bot.tags.indices["tag-users"]`
@@ -171,9 +202,9 @@ Due to usage of JSON as part of the bot's data storage and persistence, the bot 
 
 **These keys should not be modified directly.** Instead, they are manipulated via internal functions `bot.tags.add_to_index()` and `bot.tags.remove_from_index()`. In most cases plugin developers will not have to directly manipulate or access the index. This index is refreshed from `memory.json` on every bot restart and is kept up-to-date automatically by the tagging backend.
 
-# Plugin Source Examples
+## Plugin Source Examples
 
-To aid plugin developers implement tagging support into their code while maintaining support for legacy/original management commands and configuration methods, here are some links with a short description on what was was done:
+To help plugin developers implement tagging support into their code while maintaining support for legacy/original management commands and configuration methods, here are some links with a short description on what was was done:
 
 * `bot.tags.userlist` used to retrieve list of users with a specific tag:
   * https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/monitoradds.py#L37
