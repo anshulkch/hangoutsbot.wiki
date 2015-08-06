@@ -1,7 +1,13 @@
 This is the method documentation for `BaseBotRequestHandler` class, which is the base class
   used by [sinks](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)).
 
-`BaseBotRequestHandler.do_POST()`
+# Methods
+
+## `do_POST`
+
+```python
+def do_POST()
+```
 
 * processes incoming POST request
 * pseudo-code:
@@ -11,7 +17,13 @@ This is the method documentation for `BaseBotRequestHandler` class, which is the
     * `content` - string payload in the body of the request (expected to be JSON)
   * calls `BaseBotRequestHandler.send_data`
 
-`BaseBotRequestHandler.process_request(path, query_string, content)`
+## `process_request`
+
+```python
+def process_request( path, 
+                     query_string, 
+                     content )
+```
 
 * if overridden, decorate with `@asyncio.coroutine`
 * pseudo-code:
@@ -29,7 +41,14 @@ This is the method documentation for `BaseBotRequestHandler` class, which is the
             extension with a name based on the current date and time
   * calls `send_data(conversation_id, html, image_data=None, image_filename=None)`
 
-`BaseBotRequestHandler.send_data(conversation_id, html, image_data=None, image_filename=None)`
+## `send_data`
+
+```python
+def send_data( conversation_id, 
+               html, 
+               image_data=None, 
+               image_filename=None )
+```
 
 * sends a message containing html-formatted text and/or an image to a conversation
 * if overridden, decorate with `@asyncio.coroutine`
