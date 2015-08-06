@@ -78,7 +78,7 @@ Setting this key to `"commands_user": true` makes ALL loaded commands available 
 
 ## `commands.tags.deny-prefix`
 
-Modifies the prefix used for denying tagged command access. 
+Modifies the prefix used for [denying access to a tagged command](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags#explicit-command-denial). 
 
 Default (when not set) is `"!"` 
 
