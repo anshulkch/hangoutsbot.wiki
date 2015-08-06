@@ -188,8 +188,17 @@ All other keys that can be added to the bot configuration and that are not set b
 
 ## `chatlogger.path`
 
-Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin) 
-  plugin to store conversation logs
+Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin) plugin to store conversation logs
+
+## `commands_tagged`
+
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+
+[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+
+## `commands.tags.deny-prefix`
+
+[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
 
 ## `language`
 
@@ -221,7 +230,10 @@ To disable the delay entirely, use string `"0"` e.g. `"memory-save_delay": "0"`
 Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
 
-This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
 Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as **mod**s instead.
+
+## `plugins.tags.auto-register`
+
+[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures tag auto-registration settings](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
