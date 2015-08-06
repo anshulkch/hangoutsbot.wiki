@@ -18,8 +18,7 @@ Bot administrators are not subject to tag-based access control, as they will alw
 
 With the default bot configuration, commands are automatically assigned preset tags, which can be immediately used to grant user access to admin-level commands or block user access to user-level commands.
 
-Hint: You can list preset tags with `/bot plugininfo` - please note that this list will be incomplete
-if you are loading customised tags via [`commands_tagged`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+> Hint: You can list preset tags with `/bot plugininfo` - please note that this list will be incomplete if you are loading customised tags via [`commands_tagged`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
 
 With the default configuration, there is still a difference between user and admin commands that are automatically registered by loaded plugins. As before, user commands can be run by any user, and admin commands can only be executed by bot administrators. Now with the default tagging configuration, you can also:
 
@@ -28,9 +27,7 @@ With the default configuration, there is still a difference between user and adm
 
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. The preset tags will be of the following pattern: `<plugin name>-<command name>` and `<plugin name>-<command access level>`. Thus, the user-level `ping` command would be auto-tagged as `basic-ping` and `basic-user`; whereas the admin-level `rename` command in the *default* plugin would be auto-tagged: `default-rename` and `default-admin`
 
-To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
-
-Want further customisation or roll your own access control? There is an [step-by-step guide for that](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
+> To learn more about modifying the default preset patterns or switching it off entirely, please see [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
 
 ## Granting/Removing User Access
 
@@ -66,7 +63,7 @@ Other advanced grant/block methods are detailed in the section:
 * [Explicitly deny command access]
   (#explicit-command-denial)
 
-Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
 # Advanced Access Control
 
@@ -92,7 +89,7 @@ To remove a per-conversation user tag:
 /bot tagdel convuser <conv id>|<user id> default-rename
 ```
 
-Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
 ## match all tags instead of any tag
 
@@ -135,7 +132,7 @@ deny access to tagged commands by prefixing the tag with "!" e.g. `!run-version`
   user 002 can execute: /bot version 
   ```
 
-Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
 
 ## fully-customised access control
 
