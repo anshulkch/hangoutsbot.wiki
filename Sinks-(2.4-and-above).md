@@ -79,7 +79,11 @@ optional arguments:
 Examples:
 ```
 python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!"
-python3 tests/base-send.py https://127.0.0.1:9999/<conv id> "Hello World!" --imagepath <image file path>
+
+python3 tests/base-send.py \
+  https://127.0.0.1:9999/<conv id> \ 
+  "Hello World!" \
+  --imagepath <image file path>
 
 # replace <conv id> and <image file path> appropriately
 ```
