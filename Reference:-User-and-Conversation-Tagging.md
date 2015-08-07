@@ -93,7 +93,7 @@ tagspurge <"user"|"conv"|"convuser"|"tag"|"usertag"|"convtag"> <id|"ALL">
 
 * Outputs all applicable tags for specified `<command name>`, also indicates the tag definition source (i.e. from plugin, global or per-conversation configuration)
 * More complete than `/bot plugininfo` from [Basic Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#basic-commands), as this command also detects and list tag definitions registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#commands_tagged)
-* Useful for bot administrators who need to assign command access rights to users
+* Useful for bot administrators who need to assign [command access rights to users](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
 
 ---
 
