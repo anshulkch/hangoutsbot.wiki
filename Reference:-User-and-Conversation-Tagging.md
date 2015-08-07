@@ -35,7 +35,7 @@ This section lists common tasks that can be performed with tag-related `/bot` co
     wildcard is supported in `<user id>`, which matches any user in the given conversation. 
     These wildcards can be combined with each other e.g. `ONE_TO_ONE:*` matches all users in their 
     one-to-one conversations.
-* Allowed characters in `<tag>`: letters, numbers, underscore `_`, dash `-` and the [deny prefix](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix) (default: `!`) 
+* **[ ver >= 2.7 ]** Allowed characters in `<tag>`: letters, numbers, underscore `_`, dash `-` and the [deny prefix](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix) (default: `!`) 
 * Usage examples:
 
   ```text
