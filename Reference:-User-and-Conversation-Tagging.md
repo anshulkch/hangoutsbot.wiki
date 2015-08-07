@@ -4,7 +4,7 @@ Tags are used to...
 * [Enable/disable special plugin behaviours](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Tags-List)
 * **[ ver >= 2.7 ]** Provide [fine-grained access controls to plugins and loaded commands]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
-* **[ ver >= 2.7 ]** [Retrieve and filtering tagged conversations](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#retrieving-and-filtering-the-conversations-catalog)
+* **[ ver >= 2.7 ]** [Retrieve list of conversations with matching tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#retrieving-and-filtering-the-conversations-catalog)
 
 # Tag Scopes
 
