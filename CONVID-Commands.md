@@ -17,6 +17,9 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
   * `""` (or not supplied) - returns all conversations (no filter)
   * `chat_id:<chatid>` - returns conversations where `chatid` is a participant
   * **[ ver >= 2.7 ]** `tag:<conversation tag>` - returns [conversations with matching tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging)
+  * **[ ver >= 2.7 ]** `type:ONE_TO_ONE` or `type:GROUP` - returns conversations matching type (case-insensitive)
+  * **[ ver >= 2.7 ]** `minusers:<num>` - returns conversations with at least `<num>` users
+  * **[ ver >= 2.7 ]** `maxusers:<num>` - returns conversations with at most `<num>` users
 * **[ ver >= 2.7 ]** supports [multiple filter terms with sequential boolean operations](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#accessing-conversations-list)
 * for more information, please see the [documentation for the underlying function](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#accessing-conversations-list) this command uses - the parameter list and usage is identical
 
