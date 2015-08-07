@@ -8,6 +8,7 @@ Registered in system plugin: `commands.basic`
 
 * Bot lists all available commands in a private message with the user
 * The available commands list may differ from conversation-to-conversation depending on configured access controls
+* **[ ver >= 2.7 ]** **([Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags))** Help supports subcommand `impersonate` which allows configured bot administrators to impersonate another user in other conversations to see what commands are available to them - this subcommand is useful for diagnostics and **cannot be used** to run other commands under a different identity. Usage: `/bot help impersonate <user id> [<conv id>]`
 
 `locale <language code>`
 
