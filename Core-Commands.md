@@ -4,6 +4,8 @@ Framework 2.7+ introduces the concept of **core plugins**. These are system plug
 
 Registered in system plugin: `commands.basic`
 
+## getting help
+
 `help [<command name>]`
 
 * Without `<command name>`, the bot will list all available commands in a private message with the user
@@ -11,10 +13,14 @@ Registered in system plugin: `commands.basic`
 * When a `<command name>` is supplied, the bot will try and retrieve any available command-specific help
 * **[ ver >= 2.7 ]** An `impersonate` sub-command is available for [configured bot administrators](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#admins) to impersonate another user in other conversations to see what commands are available to them - this subcommand is useful for diagnostics and **cannot be used** to run other commands under a different identity. Usage: `/bot help impersonate <user id> [<conv id>]`
 
+## switching language
+
 `locale <language code>`
 
 * Temporarily switches the bot language to a supported language from the [translation project](https://github.com/hangoutsbot/hangoutsbot-locales)
 * Resets to English (untranslated) on bot restart
+
+## stop using bot features
 
 `optout`
 
@@ -23,15 +29,21 @@ Registered in system plugin: `commands.basic`
   * Bot will continue responding to the user in a group chat, but any feature/plugin which requires a 1-on-1 chat is effectively disabled when toggled ON
 * Sending a private message to the bot when you are opted-out will automatically toggle opt-out OFF
 
+## checking the bot is running
+
 `ping`
 
 * Bot replies with a `pong`
+
+## display plugin info
 
 `plugininfo [<search string>]`
 
 * Bot outputs plugin details, filtered by the optional `<search string>`
 * Details include: plugin module name; list of register user, admin; registered handlers; and shared objects
   * **[ ver >= 2.7 ]** Also lists [tagged commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) if auto-registered via [`config["plugins.tags.auto-register"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) and/or the [plugin itself](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional). Does not include tags that were registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged). To see all tags that are associated with a command, use [`tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference%3A-User-and-Conversation-Tagging/#view-applicable-command-tags)
+
+## getting bot version
 
 `version`
 
