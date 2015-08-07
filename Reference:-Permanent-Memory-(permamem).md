@@ -45,7 +45,8 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 
 # Helper Functions
 
-## retrieving and filtering the conversations catalog
+## accessing conversations list
+###### retrieving and filtering the conversations catalog
 
 `bot.conversations.get([<convfilter>])`
 
