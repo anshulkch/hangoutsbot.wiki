@@ -4,11 +4,12 @@ Framework 2.7+ introduces the concept of **core plugins**. These are system plug
 
 Registered in system plugin: `commands.basic`
 
-`help`
+`help [<command name>]`
 
-* Bot lists all available commands in a private message with the user
-* The available commands list may differ from conversation-to-conversation depending on configured access controls
-* **[ ver >= 2.7 ]** **([Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags))** Help supports subcommand `impersonate` which allows configured bot administrators to impersonate another user in other conversations to see what commands are available to them - this subcommand is useful for diagnostics and **cannot be used** to run other commands under a different identity. Usage: `/bot help impersonate <user id> [<conv id>]`
+* Without `<command name>`, the bot will list all available commands in a private message with the user
+  * **[ ver >= 2.7 ]** The available commands list may differ from conversation-to-conversation depending on configured [access controls](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
+* When a `<command name>` is supplied, the bot will try and retrieve any available command-specific help
+* **[ ver >= 2.7 ]** An `impersonate` sub-command is available for [configured bot administrators](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#admins) to impersonate another user in other conversations to see what commands are available to them - this subcommand is useful for diagnostics and **cannot be used** to run other commands under a different identity. Usage: `/bot help impersonate <user id> [<conv id>]`
 
 `locale <language code>`
 
