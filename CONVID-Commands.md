@@ -10,14 +10,17 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
 
 * works like bash `pgrep` for `pkill` - *use this command to test your convfilter search terms before using it for other convid-commands*
 * lists filtered conversation by id, title and number of users
-* `<search term>` can be:
-  * `id:<convid>` or `<convid>` - returns single matching conversation
-  * `text:<text fragment>` - return multiple conversations with matching fragment in title
-  * `""` - returns all conversations (no filter)
-  * `chat_id:<chatid>` - returns all conversation where `chatid` is a participant
 * enclose `<search term>` with double-quotes if it contains spaces, and/or special characters
-* implemented in `bot.conversations.get(filter=False)` - a replacement function for all instances where legacy `bot.list_conversations()` is required
+* `<convfilter>` can be:
+  * `id:<convid>` or `<convid>` - returns single matching conversation
+  * `text:<text fragment>` - return conversations with matching fragment in title
+  * `""` (or not supplied) - returns all conversations (no filter)
+  * `chat_id:<chatid>` - returns conversations where `chatid` is a participant
+  * **[ ver >= 2.7 ]** `tag:<conversation tag>` - returns [conversations with matching tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging)
+* **[ ver >= 2.7 ]** supports [multiple filter terms with sequential boolean operations](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#accessing-conversations-list)
+* for more information, please see the [documentation for the underlying function](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#accessing-conversations-list) this command uses - the parameter list and usage is identical
 
+---
 `convecho <convfilter: search term> <text>`
 
 * echo back `<text>` into filterered conversation(s)
@@ -28,12 +31,16 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
 * `/bot echo` and `/bot echoparsed` remapped to this command internally
   * note: `/bot echoparsed` obsoleted
 
+---
+
 `convrename <convfilter: search term> <title>`
 
 * renames a single matched conversation
 * if `<convfilter: search term>` matches multiple conversations, only the first one will be renamed - therefore, it is not recommended to use "fuzzy" search terms
 * both parameters can be optionally enclosed by double-quotes - highly recommended if they contain spaces, and/or special characters
 * `/bot rename` remapped to this command internally
+
+---
 
 `convusers <convfilter: search term>`
 
@@ -42,6 +49,8 @@ Note: These commands use a POSIX-style lexer to process parameters. Each paramet
 * to avoid generating excessively large messages, `""` as a `<convfilter: search term>` is blocked
 * `<convfilter: search term>` can be optionally enclosed by double-quotes - highly recommended if it contains spaces, and/or special characters
 * `/bot users` remapped to this command internally
+
+---
 
 `convleave <convfilter: search term> [quietly]`
 
