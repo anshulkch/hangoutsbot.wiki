@@ -72,11 +72,9 @@ This section outlines several common tasks that bot administrators and/or plugin
 
 Note: A full reading of the reference documentation for [User and Conversation Tagging](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) is recommended.
 
-## checking user access and tags
+## reviewing user access and tags
 
-If you want to see which tags are available for commands, you can use [`/bot tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags); and [`/bot plugininfo`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#display-plugin-info) - note that the former has more complete output than the latter, which is more useful for plugin developers
-
-If you want to review tags which are assigned to users, you can use [`/bot tagsuser`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-active-user-tags); [`/bot tagsuserlist`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#user-list-with-active-tags); and even the impersonate sub-command with [`/bot help impersonate`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#getting-help)
+To review tags which are assigned to users, you can use [`/bot tagsuser`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-active-user-tags); [`/bot tagsuserlist`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#user-list-with-active-tags); and even the impersonate sub-command with [`/bot help impersonate`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#getting-help)
 
 ## adding tags to commands
 
@@ -85,6 +83,10 @@ You can add extra tags to commands by using the [`commands_tagged`](https://gith
 These tags will be combined with the existing preset tags if [`plugins.tags.auto-register`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) is activated.
 
 Plugin developers can also use the new optional `tags` parameter in the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional) to register tags during plugin initialisation.
+
+## reviewing/listing tagged commands
+
+To see which tags are available for commands, you can use [`/bot tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags); and [`/bot plugininfo`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#display-plugin-info) - note that the former has more complete output than the latter, which is more useful for plugin developers
 
 ## grant/block per-conversation
 
