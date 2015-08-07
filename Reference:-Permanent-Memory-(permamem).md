@@ -57,10 +57,10 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   * **[ ver >= 2.7 ]** `tag:<conversation tag>` - returns all [conversations with matching tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging)
 * **[ ver >= 2.7 ]** multiple filter terms with sequential boolean operations
   ```python
-  get("(text:bot)and(tag:test-tag)")
+  bot.conversations.get("(text:bot)and(tag:test-tag)")
   # returns conversations with "bot" in title AND tagged "test-tag"
 
-  get("(text:bot)or(chat_id:111111)")
+  bot.conversations.get("(text:bot)or(chat_id:111111)")
   # conversations with "bot" in title OR has user 111111
   ```
   * each term must be enclosed in brackets
