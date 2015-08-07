@@ -84,7 +84,7 @@ These tags will be combined with the existing preset tags if [`plugins.tags.auto
 
 Plugin developers can also use the new optional `tags` parameter in the [Modern Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional) or [Modern-Alternate Pattern](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional) to register tags during plugin initialisation.
 
-## reviewing/listing tagged commands
+## listing tagged commands
 
 To see which tags are available for commands, you can use [`/bot tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags); and [`/bot plugininfo`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#display-plugin-info) - note that the former has more complete output than the latter, which is more useful for plugin developers
 
