@@ -18,7 +18,7 @@ Bot administrators are not subject to tag-based access control, as they will alw
 
 With the default bot configuration, commands are automatically assigned preset tags, which can be immediately used to grant user access to admin-level commands or block user access to user-level commands.
 
-> Hint: You can list preset tags with `/bot plugininfo` - please note that this list does not include tags loaded via [`commands_tagged`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+> Hint: You can list all tags that are attached to a command with [`/bot tagscommand <command name>`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags). `/bot plugininfo` from [Basic Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#basic-commands) is also capable of listing tagged commands on a per-plugin basis, but does not include tags that might have been registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged).
 
 With the default configuration, there is still a difference between user and admin commands that are automatically registered by loaded plugins. As before, user commands can be run by any user, and admin commands can only be executed by bot administrators. Now with the default tagging configuration, you can also:
 
