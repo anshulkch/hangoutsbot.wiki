@@ -8,6 +8,7 @@ Registered in system plugin: `commands.basic`
 
 `help [<command name>]`
 
+* This command is usually available to all users
 * Without `<command name>`, the bot will list all available commands in a private message with the user
   * **[ ver >= 2.7 ]** The available commands list may differ from conversation-to-conversation depending on configured [access controls](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
 * When a `<command name>` is supplied, the bot will try and retrieve any available command-specific help
@@ -17,6 +18,7 @@ Registered in system plugin: `commands.basic`
 
 `locale <language code>`
 
+* This command is usually available only to admins
 * Temporarily switches the bot language to a supported language from the [translation project](https://github.com/hangoutsbot/hangoutsbot-locales)
 * Resets to English (untranslated) on bot restart
 
@@ -24,6 +26,7 @@ Registered in system plugin: `commands.basic`
 
 `optout`
 
+* This command is usually available to all users
 * Toggles opt-in/opt-out of advanced bot features
 * Works by making existing 1-on-1 chat with the specific user invisible to the bot
   * Bot will continue responding to the user in a group chat, but any feature/plugin which requires a 1-on-1 chat is effectively disabled when toggled ON
@@ -33,12 +36,14 @@ Registered in system plugin: `commands.basic`
 
 `ping`
 
+* This command is usually available to all users
 * Bot replies with a `pong`
 
 ## display plugin info
 
 `plugininfo [<search string>]`
 
+* This command is usually available only to admins
 * Bot outputs plugin details, filtered by the optional `<search string>`
 * Details include: plugin module name; list of register user, admin; registered handlers; and shared objects
   * **[ ver >= 2.7 ]** Also lists [tagged commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) if auto-registered via [`config["plugins.tags.auto-register"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) and/or the [plugin itself](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional). Does not include tags that were registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged). To see all tags that are associated with a command, use [`tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference%3A-User-and-Conversation-Tagging/#view-applicable-command-tags)
@@ -47,6 +52,7 @@ Registered in system plugin: `commands.basic`
 
 `version`
 
+* This command is usually available to all users
 * Bot replies with the version number of the framework
 
 # CONVID Commands
