@@ -192,23 +192,27 @@ Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/C
 
 ## `commands_admin`
 
-[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_admin)
+**[ ver < 2.7 ]** Make listed commands admin-only
+
+**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_admin)
 
 ## `commands_tagged`
 
-[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
 
 This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
 ## `commands_user`
 
-[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
+**[ ver < 2.7 ]** Whitelist listed commands as available to users, other unlisted commands become admin-only
+
+**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
 
 This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
 ## `commands.tags.deny-prefix`
 
-[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
+**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
 
 ## `language`
 
@@ -246,4 +250,4 @@ Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](
 
 ## `plugins.tags.auto-register`
 
-[Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures tag auto-registration settings](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
+**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures tag auto-registration settings](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
