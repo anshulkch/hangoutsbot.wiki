@@ -61,6 +61,7 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   * **[ ver >= 2.7 ]** `type:ONE_TO_ONE` or `type:GROUP` - returns conversations matching type (case-insensitive)
   * **[ ver >= 2.7 ]** `minusers:<num>` - returns conversations with at least `<num>` users
   * **[ ver >= 2.7 ]** `maxusers:<num>` - returns conversations with at most `<num>` users
+  * **[ ver >= 2.7 ]** `random:<float>` - returns conversations based on random selection criteria: [`random.random()`](https://docs.python.org/3/library/random.html#random.random) generates numbers in range `[0.0, 1.0)`, if the generated number is lower or equal to `<float>` the conversation will be added 
 * **[ ver >= 2.7 ]** supports multiple filter terms with sequential boolean operations
   ```python
   bot.conversations.get("(text:bot)and(tag:test-tag)")
