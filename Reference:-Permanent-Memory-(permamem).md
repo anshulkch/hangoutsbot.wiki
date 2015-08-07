@@ -49,12 +49,36 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 
 `bot.conversations.get([<convfilter>])`
 
+* `<convfilter>` can be:
+  * `id:<convid>` or `<convid>` - returns single matching conversation
+  * `text:<text fragment>` - return multiple conversations with matching fragment in title
+  * `""` (or not supplied) - returns all conversations (no filter)
+  * `chat_id:<chatid>` - returns all conversation where `chatid` is a participant
+  * **[ ver >= 2.7 ]** `tag:<conversation tag>` - returns all [conversations with matching tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging)
+* **[ ver >= 2.7 ]** multiple filter terms with sequential boolean operations
+  ```python
+  get("(text:bot)and(tag:test-tag)")
+  # returns conversations with "bot" in title AND tagged "test-tag"
+
+  get("(text:bot)or(chat_id:111111)")
+  # conversations with "bot" in title OR has user 111111
+  ```
+  * each term must be enclosed in brackets
+  * supported boolean operators: `and`, `or`
 * returns a filtered conversation catalog based on `<convfilter>`
-* `<convfilter>` can be a conversation id - will return single matching conversation as a dict
-  * examples: 
-    * `[(convid, convdata)] = bot.conversations.get(<conversation id>).items()`
-    * `[convdata] = bot.conversations.get(<conversation id>).values()`
-* calling without `<convfilter>` will return the same output as `bot.conversations.catalog`
+  * the return is always a `dict` indexed by `convid`
+  ```python
+  # data retrieval examples
+
+  ## single conversation returned
+  [(convid, convdata)] = bot.conversations.get(<conversation id>).items()
+  [convdata] = bot.conversations.get(<conversation id>).values()
+
+  ## multiple conversations returned
+  for convid, convdata in bot.conversations.get("text:something").items():
+    # ...do something 
+  ```
+
 
 ## conversation titles
 
