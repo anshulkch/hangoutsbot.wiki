@@ -50,6 +50,8 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
 
 `bot.conversations.get([<convfilter>])`
 
+> Hint: You can use `convfilter` from [CONVID Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/CONVID-Commands) to test this function
+
 * `<convfilter>` can be:
   * `id:<convid>` or `<convid>` - returns single matching conversation
   * `text:<text fragment>` - return conversations with matching fragment in title
@@ -79,7 +81,6 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   for convid, convdata in bot.conversations.get("text:something").items():
     # ...do something 
   ```
-
 
 ## conversation titles
 
