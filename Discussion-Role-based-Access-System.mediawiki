@@ -4,7 +4,7 @@ __TOC__
 
 Some of these may be out-of-date, feel free to modify this page based on your [[Customising-Access-Control#rolling-your-own-access-control|experiences and observations]] with the [[Access-Control-with-Tags|tags-based access control]] mechanism.
 
-**Note: Admins can always run all commands**
+''Note: Admins can always run all commands''
 
 === Default (base `config.json`) ===
 
