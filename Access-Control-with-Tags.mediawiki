@@ -92,7 +92,7 @@ Plugin developers can also use the new optional <code>tags</code> parameter in t
 
 === listing tagged commands ===
 
-To see which tags are available for commands, you can use [[Users-and-Conversations-Tagging#view-applicable-command-tags|<code>/bot tagscommand</code>]]; and [[Core-Commands#display-plugin-info|<code>/bot plugininfo</code>]] - note that the former has more complete output than the latter, which is more useful for plugin developers
+To see which tags are available for commands, you can use [[Users-and-Conversations-Tagging#view-applicable-command-tags|<code>/bot tagscommand &lt;command name&gt;</code>]]; and [[Core-Commands#display-plugin-info|<code>/bot plugininfo</code>]] - note that the former has more complete output than the latter, which is more useful for plugin developers
 
 === grant/block per-conversation ===
 
@@ -131,9 +131,12 @@ users who can run /bot version
 
 === explicit command denial ===
 
-deny access to tagged commands by prefixing the tag with <code>!</code> e.g. <code>!run-version</code> - deny has the highest priority. you can change this prefix by specifying it in <code>config.json</code> key: [[Customising-Access-Control#commandstagsdeny-prefix|<code>commands.tags.deny-prefix</code>]]
+Deny access to tagged commands by prefixing the tag with <code>!</code> e.g. <code>!run-version</code>.
 
-: note: you cannot deny commands for admins, as configured admins always bypass this setting
+Deny has the highest priority, and will always override any other grants.
+The prefix can be changed by specifying it a new character in the <code>config.json</code> key: [[Customising-Access-Control#commandstagsdeny-prefix|<code>commands.tags.deny-prefix</code>]]
+
+You cannot deny commands for admins, as configured admins always bypass this setting.
 
 * obeys ANY-ALL matching
 * this feature allows you to assign group/role-like tags (for multiple commands) and still individually deny access to certain commands for some specific users under a group e.g.
