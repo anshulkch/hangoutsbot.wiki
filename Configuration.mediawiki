@@ -8,9 +8,11 @@ This is the default configuration that is installed with every new bot. It also 
 
 === admins ===
 
- "admins": []
+```json
+"admins": []
+```
 
- # no admins are configured when bot is first run
+: ''Note: No admins are configured when bot is first run''
 
 This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
 
