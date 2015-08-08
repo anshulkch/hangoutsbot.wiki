@@ -70,7 +70,7 @@ Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/h
 ** each term must be enclosed in brackets
 ** supported boolean operators: <code>and</code>, <code>or</code>
 * returns a filtered conversation catalog based on `<convfilter>`
-** the return is always a <code>{dictionary}</code>indexed by <code>`convid`</code>
+** the return is always a <code>{dictionary}</code> indexed by <code>`convid`</code>
 
 ==== examples ====
 
