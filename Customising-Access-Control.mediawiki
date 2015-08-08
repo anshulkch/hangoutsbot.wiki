@@ -2,7 +2,7 @@ This page deals with methods to customise [[Access Control with Tags]]
 
 It consist of reference documentation on related [[Customising-Access-Control#configuration|<code>config.json</code> keys]], as well as a [[Customising-Access-Control#rolling-your-own-access-control|guide to rolling your own access control sytem]] from scratch - this is considered an advanced topic and some advanced planning and thought is most definitely required.
 
-== Configuration ==
+== Configuration Keys ==
 
 This section list all <code>config.json</code> keys that are related to [[Access Control with Tags]]
 
@@ -131,15 +131,15 @@ Here is a step-by-step guide:
 #* <code>"commands_admin": [ <commands list> ]</code> makes listed commands admin-only ('''blacklist''')
 #* leaving both unset will use plugin-determined access levels for commands ('''default''')
 # With <code>plugins.tags.auto-register</code>, determine whether you want to use system presets, or roll your own access control from a blank slate:
-#* Leaving <code>plugins.tags.auto-register</code> as the default (unset) or <code>"plugins.tags.auto-register": true</code> will automatically register a unique tag for every command - these tags will be combined with any tags that you set in <code>config["commands_tagged"]</code> ('''with preset tags''')
-#* <code>"plugins.tags.auto-register": false</code> will require you to define own tags in <code>config["commands_tagged"]</code> ('''custom tags''')
+#* Leaving <code>plugins.tags.auto-register</code> as the default (unset) or <code>"plugins.tags.auto-register": true</code> will automatically register a unique tag for every command - these tags will be combined with any tags that you set in <code>commands_tagged</code> ('''with preset tags''')
+#* <code>"plugins.tags.auto-register": false</code> will require you to define own tags in <code>commands_tagged</code> ('''custom tags''')
 # Use <code>commands.tags.escalate</code> to determine how the bot will treat tagged commands:
 #* <code>"commands.tags.escalate": true</code> will make tagged user commands available only to admins and users with the correct set of matching tags ('''conservative tagging''') - setting is suitable for maintaining restrictive control over tagged commands (since any tagged command is automatically promoted to admin-level access)
 #*: '''CAUTION:''' Using this together with <code>plugins.tags.auto-register</code> unset or <code>"plugins.tags.auto-register": true</code> will cause every command to be promoted to admin-level, thus barring untagged users from accessing any command whatsoever unless explicitly granted access. 
 #* <code>"commands.tags.escalate": false</code> or unset will leave user commands still available to untagged users ('''flexible tagging''') - this setting is suitable if you prefer users having closer to default access for most user-level commands and intend to only selectively block/ban a small portion of users from using some commands with "deny tags"
 # Use <code>commands_tagged</code> to assign specific tags to desired commands:
-#* <code>"commands_tagged: [ <command list> ]"</code> allows you to assign tags to user and admin commands
-#*: reminder: assigning tags for a user command when <code>"commands.tags.escalate": true</code> will automatically convert the user command into an admin command
+#* <code>"commands_tagged": [ <command list> ]</code> allows you to assign tags to user and admin commands
+#*: Reminder: Assigning tags for a user command when <code>"commands.tags.escalate": true</code> will automatically convert the user command into an admin command
 
 === Example Recipes ===
 
