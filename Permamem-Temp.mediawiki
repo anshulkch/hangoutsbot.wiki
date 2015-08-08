@@ -101,28 +101,20 @@ bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
 <code>bot.conversations.get_name(<conv|conv id>, truncate=False, fallback_string=None)</code>
 
 * drop-in replacement for <code>hangups.ui.utils.get_conv_name</code>
-* truncate will always be <code>False</code> and serves no purpose except to provide compatibility<br />
-for <code>hangups.ui.utils.get_conv_name(conv, truncate=True)</code> usage - internally, no<br />
-truncation will occur
+* truncate will always be <code>False</code> and serves no purpose except to provide compatibility for <code>hangups.ui.utils.get_conv_name(conv, truncate=True)</code> usage - internally, no truncation will occur
 * returns the conversation name for the given conversation object or id
 * if <code>conv</code> (hangups Conversation object) is supplied:
-
-# try to get title from from permanent memory; otherwise,
-# get it via <code>permamem.name_from_hangups_conversation()</code>, which is a custom adaptation<br />
- of <code>hangups.ui.utils.get_conv_name</code> without the presentation logic
-
+*# try to get title from from permanent memory; otherwise,
+*# get it via <code>permamem.name_from_hangups_conversation()</code>, which is a custom adaptation of <code>hangups.ui.utils.get_conv_name</code> without the presentation logic
 * if <code>conv id</code> (conversation id) is supplied:
-
-# try and get title from permanent memory; otherwise,
-# return <code>fallback_string</code> if provided, or raise a <code>ValueError</code> exception
+*# try and get title from permanent memory; otherwise,
+*# return <code>fallback_string</code> if provided, or raise a <code>ValueError</code> exception
 
 === list unique users from one or more conversations ===
 
 <code>bot.get_users_in_conversation(<conversation id|[list of conversation ids]>)</code>
 
-* returns a list of unique [hangups.user.User]<br />
-(https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15)<br />
- for the given conversation id(s)
+* returns a list of unique [https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15 hangups.user.User] for the given conversation id(s)
 * the user list is derived from two sources:
 * <code>bot.conversations.catalog</code>
 ** always complete
@@ -131,24 +123,17 @@ truncation will occur
 ** if available, overwrites the incomplete entry derived from <code>bot.conversations.catalog</code>
 ** incomplete for less active users
 ** additional fields: <code>emails</code>, <code>photo url</code>, <code>first_name</code>
-* each user object in the list will '''always''' have the following values set properly:<br />
- <code>Text   user .id_   .chat_id   .gaia_id .full_name .is_self</code>
-* never returns the bot's own user details, please see [<code>bot.user_self()</code>]<br />
- (Functions-for-Plugin-and-Bot-Developers)
+* each user object in the list will '''always''' have the following values set properly: <code>id_.chat_id</code>, <code>id_.gaia_id</code>, <code>full_name</code>, <code>is_self</code>
+* never returns the bot's own user details, please see [[Functions-for-Plugin-and-Bot-Developers|<code>bot.user_self()</code>]]
 
 === retrieve most-complete single user record ===
 
 <code>bot.get_hangups_user(<string chat_id|namedtuple hangups.user.UserID>)</code>
 
 * implements workaround for unreliable hangups user list (related to forgotten conversation bug)
-* returns a single [hangups.user.User]<br />
-(https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15)<br />
- for the supplied parameter(s)
-* tries hangups-based <code>bot._user_list</code> first and will re-construct the <code>hangups.user.User</code><br />
- object from permanent conversation memory if not found. if the user still cannot be found,<br />
- will return a user with name "unknown user"
-* the user object will '''always''' have the following values set properly:<br />
- <code>Text   user .id_   .chat_id   .gaia_id .full_name .is_self</code>
+* returns a single [https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15 hangups.user.User] for the supplied parameter(s)
+* tries hangups-based <code>bot._user_list</code> first and will re-construct the <code>hangups.user.User</code> object from permanent conversation memory if not found. if the user still cannot be found, will return a user with name "unknown user"
+* the user object will '''always''' have the following values set properly: <code>id_.chat_id</code>, <code>id_.gaia_id</code>, <code>full_name</code>, <code>is_self</code>
 * depending on the source the user object may also have the following fields set correctly: <code>emails</code>, <code>photo url</code>, <code>first_name</code>
 
 == Permamem Diagnostics & Repair ==
