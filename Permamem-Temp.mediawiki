@@ -72,15 +72,12 @@ Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/h
 * returns a filtered conversation catalog based on <code><convfilter></code>`
 ** the return is always a <code>{dictionary}</code> indexed by <code>`convid`</code>
 
-==== examples ====
-
-===== conversations retrieval =====
+==== example: conversations retrieval ====
 
 ```python
 # data retrieval examples
 
 ## single conversation returned
-
 [(convid, convdata)] = bot.conversations.get(<conversation id>).items()<br />
 [convdata] = bot.conversations.get(<conversation id>).values()
 
@@ -89,18 +86,15 @@ for convid, convdata in bot.conversations.get("text:something").items():<br />
     # ...do something<br />
 ```
 
-===== boolean operations =====
+==== example: boolean operations ====
 
 ```python
 bot.conversations.get("(text:bot)and(tag:test-tag)")
-
 # returns conversations with "bot" in title AND tagged "test-tag"
 
 bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
-
 # returns conversations with "bot" in title OR has user 111111
 ```
-
 
 === conversation titles ===
 
