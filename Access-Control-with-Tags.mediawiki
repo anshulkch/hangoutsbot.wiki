@@ -28,10 +28,11 @@ Now with the default tagging configuration, you can also:
 * Block specific users from running specific user commands
 * Grant specific users access to specific admin commands
 
-
+<p>
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. 
 The preset tags will be of the following pattern: <code><plugin name>-<command name></code> and <code><plugin name>-<command access level></code>.
 Thus, the user-level <code>ping</code> command would be auto-tagged as <code>basic-ping</code> and <code>basic-user</code>; whereas the admin-level <code>rename</code> command in the '''default''' plugin would be auto-tagged: <code>default-rename</code> and <code>default-admin</code>
+</p>
 
 <blockquote>
 To learn more about modifying the default preset patterns or switching it off entirely, please see [https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register <code>plugins.tags.auto-register</code>]
