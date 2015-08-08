@@ -2,7 +2,7 @@ This page lists everything you can add to your <code>config.json</code>. To find
 
 : '''Do not edit the <code>config.json</code> file that is supplied with the repo''', as this is the reference copy that the bot uses to create your own personalised <code>config.json</code> elsewhere on your system.
 
-== Default ==
+== Default Configuration Keys ==
 
 This is the default configuration that is installed with every new bot. It also reflects the minimum configuration required to get the bot working.
 
@@ -157,19 +157,20 @@ Note: The bot will automatically load all available plugins and sub-plugins if t
 "watch_new_adds": false
 ```
 
-: Note: '''[[Monitoradds-Plugin|Monitor Adds plugin]]''' will not monitor user adds/joins
+: ''Note: '''[[Monitoradds-Plugin|Monitor Adds plugin]]''' will not monitor user adds/joins''
 
 Determines the state of user add monitoring by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-== Others ==
+
+== Optional Configuration Keys ==
 
 All other keys that can be added to the bot configuration and that are not set by default.
 
 === chatlogger.path ===
 
-Sets the path for '''[Chatlogger-Plugin|chatlogger plugin]''' to store conversation logs
+Sets the path for '''[[Chatlogger-Plugin|chatlogger plugin]]''' to store conversation logs
 
 === commands_admin ===
 
