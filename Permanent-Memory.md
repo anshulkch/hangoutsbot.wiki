@@ -1,4 +1,6 @@
-# Permanent Conversation Memory (convmem)
+# Permanent Conversation Memory
+
+Other names: *convmem*
 
 The bot stores a persistent memory of all conversations in `memory.json` under the key `convmem`. 
   The memory of each conversation is updated each time the bot is run and for every event 
