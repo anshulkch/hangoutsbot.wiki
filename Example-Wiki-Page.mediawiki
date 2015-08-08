@@ -1,9 +1,9 @@
 
-```json
+<pre>
 "admins": []
-```
+</pre>
 
-> Note: HELLO WORLD
+: Note: XYZ
 
 This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
 
