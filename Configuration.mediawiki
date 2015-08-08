@@ -30,10 +30,19 @@ It can also be configured manually, by editing the file and adding chat ids to t
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
 
-=== autoreplies_enabled, autoreplies ===
+=== autoreplies_enabled ===
 
 ```json
-"autoreplies_enabled": true,
+"autoreplies_enabled": true
+```
+
+'''''[[Autoreply-Plugin|autoreply plugin]]''' enabled when bot is first run''
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+=== autoreplies ===
+
+```json
 "autoreplies": [
   [
     [
@@ -45,11 +54,11 @@ After the initial configuration is completed, it is also possible for admins to 
 ]
 ```
 
-''Auto-replies enabled when bot is first run''
+''Starter configuration for '''[[Autoreply-Plugin|autoreply plugin]]'''''
 
 The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
-These keys are supported as '''[[Configuration#conversations|per-conversation settings]]'''
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 === commands_enabled === 
 
