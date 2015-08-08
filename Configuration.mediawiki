@@ -58,7 +58,7 @@ These keys are supported as '''[[Configuration#conversations|per-conversation se
 : ''Note: User commands are enabled on bot first run''
 
 This key determines whether the bot will respond to user commands when it is started.
-When set to <code>false</code>, the bot will ignore all commands except those originating from users configured as [admins](#admins).
+When set to <code>false</code>, the bot will ignore all commands except those originating from users configured as [[Configuration#admins|admins]].
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
@@ -71,6 +71,7 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
     "commands_enabled": false
   }
 }
+```
 
 : ''Note: Default configuration does nothing as <code>CONV_ID</code> won't match any conversation''
 
@@ -106,8 +107,7 @@ The base plugin usually can be loaded by specifying the folder name in the <code
 
 : Note: Loads base plugin inside <code>plugins/example/</code>
 
-Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
-  and the file system structure may resemble the following:
+Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder and the file system structure may resemble the following:
 
 ```text
 + plugins
