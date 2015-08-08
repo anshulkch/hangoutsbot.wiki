@@ -146,23 +146,33 @@ bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
 
 Helper commands for '''permamem''' that can be used to perform some diagnostics and memory manipulation.
 
+=== show definitive unknown users ===
+
 ```text
 /bot dumpunknownusers
 ```
 
 * prints cached users marked as unknown but definitive
+* command maintained mostly for historical purposes - the bot will mark unknown or fallback users as indefinite
+
+=== make unknown users not definitive ===
 
 ```text
 /bot resetunknownusers
 ```
 
 * removes the <code>is_definitive</code> flag from cached but unknown users
+* command maintained mostly for historical purposes - the bot will mark unknown or fallback users as indefinite
+
+=== force user data refresh ===
 
 ```text
 /bot refreshusermemory <chat id> [<chat id> [...]]
 ```
 
 * attempts to update the designated chat id(s) with the results of [https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/client.py#L680 <code>contact/getentitybyid</code>]
+
+=== remove conversation record ===
 
 ```
 /bot removeconvrecord <convid> [<convid> [...]]
@@ -171,10 +181,13 @@ Helper commands for '''permamem''' that can be used to perform some diagnostics 
 * permanently removes conv record in memory (until next update)
 * use if you a stray conversation data hanging around in <code>memory.json</code> even though the bot has previously left the conversation
 
+=== makes bot refresh every user record ===
+
 ```
 /bot makeallusersindefinite
 ```
 
 * makes all cached user records indefinite (sets <code>is_definite = False</code>)
+* command maintained mostly for historical purposes - the bot will mark unknown or fallback users as indefinite
 * use with care - it will take time to rebuild the user list again
 
