@@ -26,7 +26,7 @@ Add additional custom tags to commands. This key is not set by default.
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-General format is a <code>{dictionary}<code> with command names as keys and tag list as corresponding values:
+General format is a <code><nowiki>{dictionary}</nowiki><code> with command names as keys and tag list as corresponding values:
 
 ```text
 "commands_tagged": {
