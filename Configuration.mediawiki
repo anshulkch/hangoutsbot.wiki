@@ -2,12 +2,11 @@ This page lists everything you can add to your <code>config.json</code>. To find
 
 : '''Do not edit the `config.json` that is supplied with the repo''', as this is the reference copy that the bot uses to create your own personalised <code>config.json</code> elsewhere on your system.
 
-# Default
+== Default ==
 
-This is the default configuration that is installed with every new bot. It also reflects the minimum 
-  configuration required to get the bot working.
+This is the default configuration that is installed with every new bot. It also reflects the minimum configuration required to get the bot working.
 
-## `admins`
+=== `admins` ===
 
 ``` 
 "admins": []
@@ -35,7 +34,7 @@ After the initial configuration is completed, it is also possible for admins to 
   using the `/bot config` command in the [**default**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Default-Commands-Plugin) plugin.
 
-## `autoreplies_enabled`, `autoreplies`
+=== `autoreplies_enabled`, `autoreplies` ===
 
 ```
 "autoreplies_enabled": true,
@@ -60,7 +59,7 @@ The default configuration for the [**autoreply plugin**]
 These keys are supported as [**per-conversation settings**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
 
-## `commands_enabled`
+=== `commands_enabled` === 
 
 ```
 "commands_enabled": true
@@ -74,7 +73,7 @@ This key determines whether the bot will respond to user commands when it is sta
 This key is supported as a [**per-conversation setting**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
 
-## `conversations`
+=== `conversations` ===
 
 ```
 "conversations": {
@@ -96,7 +95,7 @@ Per-conversation settings are generally used to enable/disable features, and to 
  
 To get the conversation ID of a conversation, use the command: `/bot whereami`
 
-## `plugins`
+=== `plugins` ===
 
 ```
 "plugins": null
@@ -111,7 +110,7 @@ This key defines which plugins to load at bot startup as well as the order of pl
 Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
   Therefore, `example_plugin` will load `plugins/example_plugins.py` or `plugins/example_plugins/__init__.py`
 
-### plugins in sub-folders
+==== plugins in sub-folders ====
 
 Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
   The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
@@ -166,7 +165,7 @@ An **alternate form** that does not require the parent module/folder name is als
 Note: The bot will automatically load all available plugins and sub-plugins if the `plugins` 
   key is unset or `null`.
 
-## `watch_new_adds`
+=== `watch_new_adds` ===
 
 ``` 
 "watch_new_adds": false
@@ -180,27 +179,27 @@ Determines the state of user add monitoring by the [Monitor Adds]
 This key is supported as a [**per-conversation setting**]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
-# Others
+== Others ==
 
 All other keys that can be added to the bot configuration and that are not set by default.
 
-## `chatlogger.path`
+=== `chatlogger.path` ===
 
 Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin) plugin to store conversation logs
 
-## `commands_admin`
+=== `commands_admin` ===
 
 **[ ver < 2.7 ]** Make listed commands admin-only
 
 **[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_admin)
 
-## `commands_tagged`
+=== `commands_tagged` ===
 
 **[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
 
 This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
-## `commands_user`
+=== `commands_user` ===
 
 **[ ver < 2.7 ]** Whitelist listed commands as available to users, other unlisted commands become admin-only
 
@@ -208,11 +207,11 @@ This key is supported as a [**per-conversation setting**](https://github.com/han
 
 This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
 
-## `commands.tags.deny-prefix`
+=== `commands.tags.deny-prefix` ===
 
 **[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
 
-## `language`
+=== `language` ===
 
 Optional key to set the language of the bot. 
 
@@ -224,20 +223,20 @@ Depending on the status of the [translation project](https://github.com/hangouts
 
 Note: This setting takes precedence over the environment variable `HANGOUTSBOT_LOCALE`
 
-## `memory-failsafe_backups`
+=== `memory-failsafe_backups` ===
 
 When set, overrides the default number of backup files (default: 3) that will be created and
   maintained by the bot on every `memory.json` write
 
 To disable backups entirely, use string `"0"` e.g. `"memory-failsafe_backups": "0"`
 
-## `memory-save_delay`
+=== `memory-save_delay` ===
 
 When set, overrides the default save delay of `memory.json` of 1 second
 
 To disable the delay entirely, use string `"0"` e.g. `"memory-save_delay": "0"`
 
-## `mods`
+=== `mods` ===
 
 Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
@@ -246,6 +245,6 @@ This key is supported as a [**per-conversation setting**](https://github.com/han
 
 Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as **mod**s instead.
 
-## `plugins.tags.auto-register`
+=== `plugins.tags.auto-register` ===
 
 **[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures tag auto-registration settings](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
