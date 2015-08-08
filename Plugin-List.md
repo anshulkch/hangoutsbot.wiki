@@ -100,8 +100,7 @@ Unit-test plugins are used to test key framework features. They are also suitabl
 
 Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 
-* **[ ver < 2.7 ]** [**unittest_convmem**]
-  (Permanent-Memory#unittest_convmem): 
+* **[ ver < 2.7 ]** [**unittest_convmem**](Permanent-Memory#permamem-diagnostics--repair): 
   helper plugin for [permanent conversation memory]
   (Permanent-Memory)
 * **[ ver < 2.7 ]** [**unittest_tags**]
