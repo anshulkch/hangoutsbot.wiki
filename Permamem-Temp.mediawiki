@@ -1,4 +1,4 @@
-Otherwise known as '''permamem''', this framework feature stores data on all conversations and users it encounters.
+Otherwise known as '''permamem''', this framework feature stores data on all conversations and users the bot encounters.
 
 It is intended to workaround some of the limitations of the hangups library.
 
@@ -31,7 +31,7 @@ bot.conversations.catalog = bot.memory["convmem"] = {
 
 === Permanent User Memory ===
 
-The hangups User object is also cached in the "user_data" key in <code>memory.json</code>. 
+The hangups User object is also cached in the <code>user_data</code> key in <code>memory.json</code>. 
 These records are updated  each time a conversation event occurs, if there are any changes in the user list and/or individual user attributes.
 
 ```python
