@@ -116,8 +116,6 @@ The base plugin usually can be loaded by specifying the folder name in the <code
 "plugins": ["example"] 
 ```
 
-: Note: Loads base plugin inside <code>plugins/example/</code>
-
 Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder and the file system structure may resemble the following:
 
 ```text
@@ -128,7 +126,7 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
     * example_subplugin2.py
 ```
 
-: Note: Sub-plugins are always prefixed with the folder/plugin name 
+Sub-plugins are always prefixed with the "root" folder/plugin name as seen above.
 
 To activate the main plugin and its corresponding sub-plugins manually, use the following configuration:
 
@@ -140,7 +138,7 @@ To activate the main plugin and its corresponding sub-plugins manually, use the 
 ]
 ```
 
-: Recommendation: Load the main plugin before the sub-plugins
+It is recommended to load the main plugin before the sub-plugins.
 
 In the above configuration, the sub-folder name is both part of the sub-plugin package path (before the <code>.</code>) '''and''' the prefix of the sub-plugin filename itself (e.g. <code>example_subplugin1</code>).
 
@@ -155,8 +153,6 @@ Additionally, sub-plugins with ambiguous names will not load and will raise a wa
   "example_subplugin2"
 ]
 ```
-
-: Recommendation: Don't use this, instead use the newer format above
 
 Note: The bot will automatically load all available plugins and sub-plugins if the <code>plugins</code> key is unset or <code>null</code>.
 
