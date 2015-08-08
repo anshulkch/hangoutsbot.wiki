@@ -4,7 +4,7 @@ This section details getting started with access control with the new [[Users-an
 
 A read-through of this page is strongly recommended if you are new to the concept of tagging.
 
-Once you are thoroughly familiar with the basics and desire to fully customise the access control system, a proper reference for altering the behaviour of the bot via [[Customising-Access-Control#configuration|<code>config.json keys</code>]] is available, along with a [[Customising-Access-Control#rolling-your-own-access-control|step-by-step guide on things you need to consider]]
+Once you are thoroughly familiar with the basics and desire to fully customise the access control system, a proper reference for altering the behaviour of the bot via [[Customising-Access-Control#configuration|<code>config.json</code> keys]] is available, along with a [[Customising-Access-Control#rolling-your-own-access-control|step-by-step guide on things you need to consider]]
 
 '''Plugin Developers:''' The article on [[Plugin-Authoring-(2.4-and-above)|Plugin Authoring]] has been updated with instructions to add tag support to your plugins via the [[Plugin-Authoring-(2.4-and-above)#tags-registration-optional|Modern Pattern]] or [[Plugin-Authoring-(2.4-and-above)#tags-registration-via-decorator-optional|Modern-Alternate Pattern]]
 
