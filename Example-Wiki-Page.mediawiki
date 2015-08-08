@@ -3,8 +3,6 @@
 "admins": []
 ```
 
-: ''Note: No admins are configured when bot is first run''
-
 This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
 
 It can also be configured manually, by editing the file and adding chat ids to the list. A bot can have unlimited administrators. Example:
