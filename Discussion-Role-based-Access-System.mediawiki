@@ -2,7 +2,7 @@ __TOC__
 
 == Some Recipes for Access Levels ==
 
-Some of these may be out-of-date, feel free to modify this page based on your [[experiences and observations|Customising-Access-Control#rolling-your-own-access-control]] with the [[tags-based access control|Access-Control-with-Tags]] mechanism.
+Some of these may be out-of-date, feel free to modify this page based on your [[Customising-Access-Control#rolling-your-own-access-control|experiences and observations]] with the [[Access-Control-with-Tags|tags-based access control]] mechanism.
 
 **Note: Admins can always run all commands**
 
