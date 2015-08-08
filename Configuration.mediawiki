@@ -1,6 +1,6 @@
 This page lists everything you can add to your <code>config.json</code>. To find the location of your <code>config.json</code>, please see the section on '''[https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#additional-configuration Additional Configuration]'''. 
 
-: '''Do not edit the `config.json` that is supplied with the repo''', as this is the reference copy that the bot uses to create your own personalised <code>config.json</code> elsewhere on your system.
+: '''Do not edit the <code>config.json</code> file that is supplied with the repo''', as this is the reference copy that the bot uses to create your own personalised <code>config.json</code> elsewhere on your system.
 
 == Default ==
 
@@ -45,7 +45,7 @@ The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' al
 
 These keys are supported as '''[[Configuration#conversations|per-conversation settings]]'''
 
-=== `commands_enabled` === 
+=== commands_enabled === 
 
  "commands_enabled": true
 
@@ -153,7 +153,7 @@ Sets the path for '''[Chatlogger-Plugin|chatlogger plugin]''' to store conversat
 
 === commands_admin ===
 
-'''[ ver < 2.7 ]''' Make listed commands admin-only
+Make listed commands admin-only '''<sup><code>[ver < 2.7]</code><sup>'''
 
 '''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_admin|Configure listed commands as admin-only]]
 
@@ -197,7 +197,7 @@ When set, overrides the default save delay of <code>memory.json</code> of 1 seco
 
 To disable the delay entirely, use string <code>"0"</code> e.g. <code>"memory-save_delay": "0"</code>
 
-=== `mods` ===
+=== mods ===
 
 Contains a list of user ids designated as '''mod'''erators, used by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
 
@@ -205,6 +205,6 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 Note: '''Use of the <code>mod</code> key is not recommended''', we recommend [[Reference:-User-and-Conversation-Tagging#basic-tag-manipulation|tagging users]] as '''mod'''s instead.
 
-=== `plugins.tags.auto-register` ===
+=== plugins.tags.auto-register ===
 
 '''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#pluginstagsauto-register|Configures tag auto-registration settings]]
