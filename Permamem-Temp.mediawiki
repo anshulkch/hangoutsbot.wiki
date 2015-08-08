@@ -1,3 +1,7 @@
+Otherwise known as '''permamem''', this framework feature stores data on all conversations and users it encounters.
+
+It is intended to workaround some of the limitations of the hangups library.
+
 == Internal Data Structure ==
 
 === Permanent Conversation Memory ===
@@ -61,12 +65,12 @@ Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/h
 ** <code>text:<text fragment></code> - return conversations with matching fragment in title
 ** <code>""</code> (or not supplied) - returns all conversations (no filter)
 ** <code>chat_id:<chatid></code> - returns conversations where <code>chatid</code> is a participant
-** '''[ ver >= 2.7 ]''' <code>tag:<conversation tag></code> - returns [[Users-and-Conversations-Tagging|conversations with matching tag]]
-** '''[ ver >= 2.7 ]''' <code>type:ONE_TO_ONE</code> or <code>type:GROUP</code> - returns conversations matching type (case-insensitive)
-** '''[ ver >= 2.7 ]''' <code>minusers:<num></code> - returns conversations with at least <code><num></code> users
-** '''[ ver >= 2.7 ]''' <code>maxusers:<num></code> - returns conversations with at most <code><num></code> users
-** '''[ ver >= 2.7 ]''' <code>random:<float></code> - returns conversations based on random selection criteria: [https://docs.python.org/3/library/random.html#random.random <code>random.random()</code>] generates numbers in range <code>[0.0, 1.0)</code>, if the generated number is lower or equal to <code><float></code> the conversation will be added
-* '''[ ver >= 2.7 ]''' supports multiple filter terms with sequential boolean operations
+** '''<code>[ver>=2.7]</code>''' <code>tag:<conversation tag></code> - returns [[Users-and-Conversations-Tagging|conversations with matching tag]]
+** '''<code>[ver>=2.7]</code>''' <code>type:ONE_TO_ONE</code> or <code>type:GROUP</code> - returns conversations matching type (case-insensitive)
+** '''<code>[ver>=2.7]</code>''' <code>minusers:<num></code> - returns conversations with at least <code><num></code> users
+** '''<code>[ver>=2.7]</code>''' <code>maxusers:<num></code> - returns conversations with at most <code><num></code> users
+** '''<code>[ver>=2.7]</code>''' <code>random:<float></code> - returns conversations based on random selection criteria: [https://docs.python.org/3/library/random.html#random.random <code>random.random()</code>] generates numbers in range <code>[0.0, 1.0)</code>, if the generated number is lower or equal to <code><float></code> the conversation will be added
+* '''<code>[ver>=2.7]</code>''' supports multiple filter terms with sequential boolean operations
 ** each term must be enclosed in brackets
 ** supported boolean operators: <code>and</code>, <code>or</code>
 * returns a filtered conversation catalog based on <code><convfilter></code>`
@@ -138,7 +142,7 @@ bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
 
 == Permamem Diagnostics & Repair ==
 
-'''[ ver < 2.7 ]''' Requires plugin: '''unittest_convmem''', '''[ ver >= 2.7 ]''' no plugin dependency
+'''<code>[ver<2.7]</code>''' Requires plugin: '''unittest_convmem''', '''<code>[ver>=2.7]</code>''' no plugin dependency
 
 Helper commands for '''permamem''' that can be used to perform some diagnostics and memory manipulation.
 
