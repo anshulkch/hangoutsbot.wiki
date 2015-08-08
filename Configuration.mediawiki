@@ -17,31 +17,33 @@ This key defines bot administrators and is an empty list for new bots. During [h
 It can also be configured manually, by editing the file and adding chat ids to the list. A bot can have unlimited administrators. Example:
 
 ```json
- "admins": [
-   "111111111111111111111",
-   "111111111111111111112",
-   "111111111111111111113"
- ]
+"admins": [
+  "111111111111111111111",
+  "111111111111111111112",
+  "111111111111111111113"
+]
 ```
 
-: Chat ids are always numerical, and identify the Hangouts user
+: ''Note: Chat ids are always numerical, and identify the Hangouts user''
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
 
 === autoreplies_enabled, autoreplies ===
 
- "autoreplies_enabled": true,
- "autoreplies": [
-   [
-     [
-       "hi bot",
-       "hello bot"
-     ],
-     "Hello world!"
-   ]
- ]
+```json
+"autoreplies_enabled": true,
+"autoreplies": [
+  [
+    [
+      "hi bot",
+      "hello bot"
+    ],
+    "Hello world!"
+  ]
+]
+```
 
- # auto-replies enabled when bot is first run 
+: ''Note: Auto-replies enabled when bot is first run''
 
 The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
@@ -49,9 +51,11 @@ These keys are supported as '''[[Configuration#conversations|per-conversation se
 
 === commands_enabled === 
 
- "commands_enabled": true
+```json
+"commands_enabled": true
+```
 
- # user commands are enabled on bot first run
+: ''Note: User commands are enabled on bot first run''
 
 This key determines whether the bot will respond to user commands when it is started.
 When set to <code>false</code>, the bot will ignore all commands except those originating from users configured as [admins](#admins).
@@ -60,27 +64,30 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 === conversations ===
 
- "conversations": {
-   "CONV_ID": {
-     "autoreplies_enabled": false,
-     "commands_enabled": false
-   }
- }
- 
- # default configuration does nothing as CONV_ID won't match a conversation
+```json
+"conversations": {
+  "CONV_ID": {
+    "autoreplies_enabled": false,
+    "commands_enabled": false
+  }
+}
+
+: ''Note: Default configuration does nothing as <code>CONV_ID</code> won't match any conversation''
 
 The <code>conversations</code> key is a special key that can hold '''per-conversation settings'''.
 These settings only apply to a specific conversation ID (<code>CONV_ID</code>) and always override the global setting if it is set in both places.
 
 Per-conversation settings are generally used to enable/disable features, and to supply custom configuration directives, for specific conversations.
- 
+
 To get the conversation ID of a conversation, use the command: <code>/bot whereami</code>
 
 === plugins ===
 
- "plugins": null
- 
- # all available plugins loaded when bot is first run
+```json
+"plugins": null
+```
+
+: ''Note: All available plugins loaded when bot is first run''
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading.
 Leaving this unset or <code>null</code> will load all available plugins (and sub-plugins) with arbitrary startup order (based on filesystem).
@@ -93,31 +100,36 @@ Therefore, <code>example_plugin</code> will load <code>plugins/example_plugins.p
 Some complex plugins may be stored inside a sub-folder inside the plugins directory.
 The base plugin usually can be loaded by specifying the folder name in the <code>plugins</code> key:
 
- "plugins": ["example"] 
+```json
+"plugins": ["example"] 
+```
 
- # loads the base plugin inside plugins/example/ 
+: Note: Loads base plugin inside <code>plugins/example/</code>
 
 Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
   and the file system structure may resemble the following:
 
- + plugins
-   + example
-     * __init__.py
-     * example_subplugin1.py
-     * example_subplugin2.py
- 
- # Note: Sub-plugins are always prefixed with the folder/plugin name 
+```text
++ plugins
+  + example
+    * __init__.py
+    * example_subplugin1.py
+    * example_subplugin2.py
+```
 
-To activate the main plugin and its corresponding sub-plugins manually, 
-  use the following configuration:
+: Note: Sub-plugins are always prefixed with the folder/plugin name 
 
- "plugins": [
-   "example", 
-   "example.example_subplugin1", 
-   "example.example_subplugin2"
- ]
- 
- # RECOMMENDED: load the main plugin before the sub-plugins
+To activate the main plugin and its corresponding sub-plugins manually, use the following configuration:
+
+```json
+"plugins": [
+  "example", 
+  "example.example_subplugin1", 
+  "example.example_subplugin2"
+]
+```
+
+: Recommendation: Load the main plugin before the sub-plugins
 
 In the above configuration, the sub-folder name is both part of the sub-plugin package path (before the <code>.</code>) '''and''' the prefix of the sub-plugin filename itself (e.g. <code>example_subplugin1</code>).
 
@@ -125,21 +137,25 @@ An '''alternate form''' that does not require the parent module/folder name is a
 Please note that using this format is '''NOT RECOMMENDED''' and is only intended for backward-compatibility with older versions of <code>config.json</code>.
 Additionally, sub-plugins with ambiguous names will not load and will raise a warning during bot initialisation.
 
- "plugins": [
-   "example", 
-   "example_subplugin1", 
-   "example_subplugin2"
- ]
- 
- # NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
+```json
+"plugins": [
+  "example", 
+  "example_subplugin1", 
+  "example_subplugin2"
+]
+```
+
+: Recommendation: Don't use this, instead use the newer format above
 
 Note: The bot will automatically load all available plugins and sub-plugins if the <code>plugins</code> key is unset or <code>null</code>.
 
 === watch_new_adds ===
 
- "watch_new_adds": false
- 
- # monitoradds plugin will not monitor user adds/joins
+```json
+"watch_new_adds": false
+```
+
+: Note: '''[[Monitoradds-Plugin|Monitor Adds plugin]]''' will not monitor user adds/joins
 
 Determines the state of user add monitoring by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
 
@@ -155,27 +171,27 @@ Sets the path for '''[Chatlogger-Plugin|chatlogger plugin]''' to store conversat
 
 === commands_admin ===
 
-Make listed commands admin-only '''<code>[ver < 2.7]</code>'''
+'''<code>[ver<2.7]</code>''' Make listed commands admin-only
 
-'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_admin|Configure listed commands as admin-only]]
+'''<code>[ver>=2.7]</code>''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_admin|Configure listed commands as admin-only]]
 
 === commands_tagged ===
 
-'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_tagged|Configures extra tags to add to commands]]
+'''<code>[ver>=2.7]</code>''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_tagged|Configures extra tags to add to commands]]
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 === commands_user ===
 
-'''[ ver < 2.7 ]''' Whitelist listed commands as available to users, other unlisted commands become admin-only
+'''<code>[ver<2.7]</code>''' Whitelist listed commands as available to users, other unlisted commands become admin-only
 
-'''[ ver >= 2.7 ]''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
+'''<code>[ver>=2.7]</code>''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 === commands.tags.deny-prefix ===
 
-'''[ ver >= 2.7 ]''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
+'''<code>[ver>=2.7]</code>''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
 
 === language ===
 
@@ -209,4 +225,4 @@ Note: '''Use of the <code>mod</code> key is not recommended''', we recommend [[R
 
 === plugins.tags.auto-register ===
 
-'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#pluginstagsauto-register|Configures tag auto-registration settings]]
+'''<code>[ver>=2.7]</code>''' [[Access Control with Tags]] - [[Customising-Access-Control#pluginstagsauto-register|Configures tag auto-registration settings]]
