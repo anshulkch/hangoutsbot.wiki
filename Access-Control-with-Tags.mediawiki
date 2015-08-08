@@ -72,7 +72,7 @@ Other advanced grant/block methods are detailed in the section:
 
 : Command Reference: [[Users-and-Conversations-Tagging#basic-tag-manipulation|Basic Tag Manipulation]]
 
-== Common Access Control Tasks ==
+== Other Common Access Control Tasks ==
 
 This section outlines several common tasks that bot administrators and/or plugin developers might need to perform.
 
@@ -160,6 +160,8 @@ user 002 can execute: /bot version
 === remove multiple tags at once (purge) ===
 
 Please see [[Users-and-Conversations-Tagging#batch-tags-removal|batch tags removal]]
+
+== Advanced Topics ==
 
 === fully-customised access control ===
 
