@@ -40,7 +40,7 @@ General format is a <code>{dictionary}</code> with command names as keys and tag
 # matches ANY tag: "group-a", "group-b" OR "xyz"
 ```
 
-Also supports [[Custom-Access-Control-with-Tags#match-all-tags-instead-of-any-tag|matching ALL tags]]:
+Also supports [[Access-Control-with-Tags#match-all-tags-instead-of-any-tag|matching ALL tags]]:
 
 ```text
 "commands_tagged": {
@@ -86,12 +86,12 @@ Therefore, a user-level command will remain generally available to all users reg
 Setting this key to <code>"commands.tags.escalate": true</code> will make the bot raise (i.e. "escalate") the access level of any tagged command to admin-level.
 Thus, any user-level command that is tagged will automatically becomes available only to admins and users with the appropriate tags.
 
-=== `plugins.tags.auto-register ===
+=== plugins.tags.auto-register ===
 
 Automatically registers preset tags for all loaded commands.
 The default value for this setting when not set is boolean <code>true</code>, which will auto-tag all loaded commands with the following preset tag patterns:
 
-* <code>{plugin}-{command}<code>
+* <code>{plugin}-{command}</code>
 * <code>{plugin}-{type}</code>
 
 Thus, user commands such as <code>ping</code> will be auto-tagged <code>basic-ping</code> and <code>basic-user</code>; whereas admin commands such as <code>leave</code> will be auto-tagged <code>default-leave</code> and <code>default-admin</code>
@@ -114,7 +114,9 @@ Supported '''named presets''' are as follow:
 * <code>{command}</code> - the actual command name
 * <code>{type}</code> - the command type (user or admin)
 
+<p class="-github-fix">
 Setting <code>"plugins.tags.auto-register": false</code> will prevent auto-registration of any presets.
+</p>
 
 '''CAUTION:''' The default setting with <code>"commands.tags.escalate": true</code> will make all commands accessible only to admins and users with the appropriate tags.
 
@@ -129,7 +131,7 @@ Here is a step-by-step guide:
 #* <code>"commands_admin": [ <commands list> ]</code> makes listed commands admin-only ('''blacklist''')
 #* leaving both unset will use plugin-determined access levels for commands ('''default''')
 # With <code>plugins.tags.auto-register</code>, determine whether you want to use system presets, or roll your own access control from a blank slate:
-#* Leaving <code>plugins.tags.auto-register</code> as the default (unset) or <code>"plugins.tags.auto-register": true</code> will automatically register a unique tag for every command - these tags will be combined with any tags that you set in <code>config["commands_tagged"]<code> ('''with preset tags''')
+#* Leaving <code>plugins.tags.auto-register</code> as the default (unset) or <code>"plugins.tags.auto-register": true</code> will automatically register a unique tag for every command - these tags will be combined with any tags that you set in <code>config["commands_tagged"]</code> ('''with preset tags''')
 #* <code>"plugins.tags.auto-register": false</code> will require you to define own tags in <code>config["commands_tagged"]</code> ('''custom tags''')
 # Use <code>commands.tags.escalate</code> to determine how the bot will treat tagged commands:
 #* <code>"commands.tags.escalate": true</code> will make tagged user commands available only to admins and users with the correct set of matching tags ('''conservative tagging''') - setting is suitable for maintaining restrictive control over tagged commands (since any tagged command is automatically promoted to admin-level access)
