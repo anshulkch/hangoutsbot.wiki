@@ -187,13 +187,13 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 '''<code>[ver<2.7]</code>''' Whitelist listed commands as available to users, other unlisted commands become admin-only
 
-'''<code>[ver>=2.7]</code>''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
+'''<code>[ver>=2.7]</code>''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_user|Configure listed commands as available to users and all other unlisted commands as admin-only]]
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 === commands.tags.deny-prefix ===
 
-'''<code>[ver>=2.7]</code>''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
+'''<code>[ver>=2.7]</code>''' [[Access Control with Tags]] - [[Customising-Access-Control#commandstagsdeny-prefix|Configures prefix for "deny" tag]]
 
 === language ===
 
@@ -201,7 +201,7 @@ Optional key to set the language of the bot.
 
 When not set, the default language is English (untranslated).
 
-Depending on the status of the [https://github.com/hangoutsbot/hangoutsbot-locales translation project], you can set this key to match any of the available language codes such as <code>de</code> for German, <code>sv</code> for  Swedish, etc.
+Depending on the status of the [https://github.com/hangoutsbot/hangoutsbot-locales translation project], you can set this key to match any of the available language codes such as <code>de</code> for German, <code>sv</code> for Swedish, etc.
 
 Note: This setting takes precedence over the environment variable <code>HANGOUTSBOT_LOCALE</code>
 
