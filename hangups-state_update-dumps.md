@@ -22,7 +22,7 @@ Fires when [`state_update.event_notification is not None`]
 
 Note: Extra info in `state_update.event_notification.hangout_event` when its a request related with 
   [video hangouts]
-    (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-hangups-state_update-dumps#video-hangout)
+    (hangups-state_update-dumps#video-hangout)
 
 ```
 namespace(
