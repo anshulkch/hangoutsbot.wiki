@@ -1,7 +1,7 @@
 Sinks allow the bot to receive external events in the form of JSON-based web requests.
 
 In 2.4 sinks are based on [`BaseBotRequestHandler`]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+  (BaseBotRequestHandler-Class)
   ([source]
   (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py))
 
@@ -21,7 +21,7 @@ This base class provides all the necessary functionality requires to create a si
        # add class method overrides here
    ```
 
-> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class)
 
 # Configuring Sinks
 
@@ -92,4 +92,4 @@ Note: Custom sink developers may override the default functionality of `BaseBotR
 
 # Reference Documentation
 
-* [`BaseBotRequestHandler` class reference](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+* [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class)

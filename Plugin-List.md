@@ -90,7 +90,7 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 * **_example_watchmembers**: outputs group membership changes i.e. users joining and leaving to console
 * **_example_webbridge**: simple web-bridge that implements an incoming request listener with
   [BaseBotRequestHandler]
-    (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-BaseBotRequestHandler-Class)
+    (BaseBotRequestHandler-Class)
   and an outgoing message handler (outputs to console)
 
 # Unit-test Plugins
