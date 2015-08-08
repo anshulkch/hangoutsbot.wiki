@@ -1,16 +1,18 @@
-# Some Recipes for Access Levels
+__TOC__
 
-Some of these may be out-of-date, feel free to modify this page based on your [experiences and observations](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control) with the [tags-based access control](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) mechanism.
+== Some Recipes for Access Levels ==
+
+Some of these may be out-of-date, feel free to modify this page based on your [[experiences and observations|https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control]] with the [tags-based access control](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) mechanism.
 
 **Note: Admins can always run all commands**
 
-## Default (base `config.json`)
+=== Default (base `config.json`) ===
 
 * Basically, the starting configuration for new bots
 * Users can run any plugin-determined user command
 * No tagging - tagged users will have same access as untagged users
 
-## Default with Flexible Tagging
+=== Default with Flexible Tagging ===
 
 ```text
 "commands_tagged": [ ... ]
@@ -18,7 +20,7 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 * Users can execute any plugin-determined user command
 * Admins can only block users from executing tagged commands
 
-## Default with Conservative Tagging
+=== Default with Conservative Tagging ===
 
 ```text
 "commands.tags.escalate": true,
@@ -28,7 +30,7 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 * Tagged users can execute matching commands from `commands_tagged`
 * Admins must explicitly assign tags to users to execute commands in `commands_tagged`
 
-## Very Permissive with Flexible Tagging
+=== Very Permissive with Flexible Tagging ===
 
 ```text
 "commands_user": true,
@@ -37,7 +39,7 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 * Users can run ALL commands
 * Admins can only block users from executing tagged commands
 
-## Very Permissive with Conservative Tagging
+=== Very Permissive with Conservative Tagging ===
 
 ```text
 "commands_user": true,
@@ -48,7 +50,7 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 * Tagged users can execute matching commands from `commands_tagged`
 * Admins must explicitly assign tags to users to execute commands in `commands_tagged`
 
-## Whitelist with Conservative Tagging
+=== Whitelist with Conservative Tagging ===
 
 ```text
 "commands_user": [ ... ],
@@ -59,7 +61,7 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 * Tagged users can execute matching commands from `commands_tagged`
 * Admins must explicitly assign tags to users to execute commands in `commands_tagged`
 
-## Very Restrictive with Conservative Tagging
+=== Very Restrictive with Conservative Tagging ===
 
 ```text
 "commands_admin": true,
@@ -77,18 +79,20 @@ Some of these may be out-of-date, feel free to modify this page based on your [e
 
 ---
 
-# HOWTO: Custom Access Control
+== HOWTO: Custom Access Control ==
 
 [Moved](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
 
-# Default Behaviour
+== Behaviours ==
+
+=== Default Behaviour ===
 
 * Plugins register commands as either admin-level or user-level commands
 * User-level commands can be elevated to admin-level via:
   * `config.commands_admin`
   * `config.conv.convid.commands_admin` (highest priority)
 
-# "Whitelist" Mode
+=== "Whitelist" Mode ===
 
 * Can be triggered on a per-conversation or global level
 * Any command can be downgraded to user-level via:
