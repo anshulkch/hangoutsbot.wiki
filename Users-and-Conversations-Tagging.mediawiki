@@ -25,7 +25,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 <code>tagset <"conv"|"user"|"convuser"> <id> <tag></code>
 
-* Adds <tag> to specified <code>conv</code>ersation or <code>user</code> <code><id></code>
+* Adds <code><tag></code> to specified <code>conv</code>ersation or <code>user</code> <code><id></code>
 * If <code>convuser</code> is specified, then <code><id></code> must be of format: <code><conv id>|<user id></code> - this creates a  '''per-conversation-user-override''' - the tag will only apply to the user when the user is in the  specified conversation
 * <code>convuser</code> tags always override any global user tags
 * '''<code>[ver>=2.7]</code>''' <code><conv id></code> supports wildcard types <code>GROUP</code> and <code>ONE_TO_ONE</code>, which matches any group chat or the user's one-to-one conversation with the bot, respectively. Additionally the <code>*</code> wildcard is supported in <code><user id></code>, which matches any user in the given conversation. These wildcards can be combined with each other e.g. <code>ONE_TO_ONE:*</code> matches all users in their one-to-one conversations.
@@ -45,7 +45,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 <code>tagdel <"conv"|"user"|"convuser"> <id> <tag></code>
 
-* Removes <tag> from specified <code>conv</code>ersation or <code>user</code> <code><id></code>
+* Removes <code><tag></code> from specified <code>conv</code>ersation or <code>user</code> <code><id></code>
 * If <code>convuser</code> is specified, then <code><id></code> must be of format: <code><conv id>|<chat id></code> - this removes a  '''per-conversation-user-override'''
 * Usage examples:
 
@@ -196,3 +196,4 @@ To help plugin developers implement tagging support into their code while mainta
 ** https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/restrictedadd.py#L29
 * <code>bot.tags.useractive</code> used to check whether a specific user in a conversation has a specific tag:
 ** https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/autoreply.py#L16
+
