@@ -16,13 +16,15 @@ This key defines bot administrators and is an empty list for new bots. During [h
 
 It can also be configured manually, by editing the file and adding chat ids to the list. A bot can have unlimited administrators. Example:
 
+```json
  "admins": [
    "111111111111111111111",
    "111111111111111111112",
    "111111111111111111113"
  ]
- 
- # Note: Chat ids are always numerical, and identify the Hangouts user
+```
+
+: Chat ids are always numerical, and identify the Hangouts user
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
 
