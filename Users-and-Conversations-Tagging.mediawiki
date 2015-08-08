@@ -101,7 +101,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 The framework exposes the <code>bot.tags</code> object for use by plugins.
 
-=== <code>bot.tags</code> ===
+=== bot.tags ===
 
 All tagging functions are available from the <code>bot.tags</code> object.
 
@@ -168,7 +168,7 @@ All tagging functions are available from the <code>bot.tags</code> object.
 * supply optional list of tags to filter the list - if tag list supplied, user must have all specified tags
 * used in <code>/bot tagsuserlist ...</code>
 
-=== <code>bot.tags.indices</code> ===
+=== bot.tags.indices ===
 
 The bot stores an in-memory index of tags-to-objects and objects-to-tags.
 This enables fast lookups instead of having to iterate through large list of users and conversations when seeking a tag or vice-versa. 
