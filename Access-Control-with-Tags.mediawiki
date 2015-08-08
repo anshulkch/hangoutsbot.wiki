@@ -14,7 +14,7 @@ Commands and users can be tagged - allowing bot administrators to grant/block ac
 
 Bot administrators are not subject to tag-based access control, as they will always bypass any tag checks.
 
-=== Default Configuration ===
+=== default configuration ===
 
 With the default bot configuration, commands are automatically assigned preset tags, which can be immediately used to grant user access to admin-level commands or block user access to user-level commands.
 
@@ -38,7 +38,7 @@ Thus, the user-level <code>ping</code> command would be auto-tagged as <code>bas
 To learn more about modifying the default preset patterns or switching it off entirely, please see [https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register <code>plugins.tags.auto-register</code>]
 </blockquote>
 
-=== Granting/Removing User Access ===
+=== granting/removing user access ===
 
 To grant access to a set of tagged commands, tag users with the matching tag(s):
 
