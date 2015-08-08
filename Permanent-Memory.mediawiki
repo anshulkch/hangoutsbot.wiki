@@ -1,6 +1,6 @@
 Otherwise known as '''permamem''', this framework feature stores data on all conversations and users the bot encounters.
 
-It is intended to workaround some of the limitations of the hangups library.
+It is intended to workaround some of the known limitations (forgotten users/conversations) of the current version of the hangups library.
 
 == Internal Data Structure ==
 
