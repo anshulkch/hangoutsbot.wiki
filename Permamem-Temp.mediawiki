@@ -4,40 +4,40 @@ Other names: ''convmem''
 
 The bot stores a persistent memory of all conversations in <code>memory.json</code> under the key <code>convmem</code>.<br />
  The memory of each conversation is updated each time the bot is run and for every event<br />
- that occurs during the bot's operation. The structure of the &quot;convmem&quot; is directly accessible<br />
+ that occurs during the bot's operation. The structure of the "convmem" is directly accessible<br />
  via <code>bot.conversations.catalog</code>, and is as follows:
 
-<pre class="py">bot.conversations.catalog = bot.memory[&quot;convmem&quot;] = {
-  '&lt;conversation id&gt;' : {
-    &quot;source&quot;: &quot;init&quot;, # or event
-    &quot;title&quot;: &quot;&lt;conversation title&gt;&quot;,
-    &quot;type&quot;: &quot;GROUP&quot;, # or ONE_TO_ONE
-    &quot;updated&quot;: &quot;20150101000000&quot;,
-    &quot;participants&quot;: [
-      &quot;&lt;user chat id&gt;&quot;,
-      &quot;&lt;user chat id&gt;&quot;,
-      &quot;&lt;user chat id&gt;&quot;
+<pre class="py">bot.conversations.catalog = bot.memory["convmem"] = {
+  '<conversation id>' : {
+    "source": "init", # or event
+    "title": "<conversation title>",
+    "type": "GROUP", # or ONE_TO_ONE
+    "updated": "20150101000000",
+    "participants": [
+      "<user chat id>",
+      "<user chat id>",
+      "<user chat id>"
   },
-  '&lt;conversation id&gt;' : { ... }
+  '<conversation id>' : { ... }
 }</pre>
 = Permanent User Memory =
 
-The hangups User object is also cached in the &quot;user_data&quot; key in <code>memory.json</code>. These records are updated<br />
+The hangups User object is also cached in the "user_data" key in <code>memory.json</code>. These records are updated<br />
  each time a conversation event occurs, if there are any changes in the user list and/or individual user<br />
  attributes.
 
-<pre class="py">bot.memory[&quot;user_data&quot;][&quot;&lt;user chat id&gt;&quot;][&quot;_hangups&quot;] = {
-  &quot;chat_id&quot;: &quot;&lt;user chat id&gt;&quot;,
-  &quot;gaia_id&quot;: &quot;&lt;user gaia id&gt;&quot;,
-  &quot;first_name&quot;: &quot;&lt;user first name&gt;&quot;,
-  &quot;full_name&quot;: &quot;&lt;user full name&gt;&quot;,
-  &quot;emails&quot;: [
-    &quot;&lt;user email 1&gt;&quot;
+<pre class="py">bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
+  "chat_id": "<user chat id>",
+  "gaia_id": "<user gaia id>",
+  "first_name": "<user first name>",
+  "full_name": "<user full name>",
+  "emails": [
+    "<user email 1>"
   ], # or []
-  &quot;photo_url&quot;: &quot;&lt;user photo url&gt;&quot;, # or null
-  &quot;is_self&quot;: false, # true for bot account
-  &quot;is_definitive&quot;: false, # true if canonical record from API query or hangups
-  &quot;updated&quot;: &quot;20150101000000&quot;,
+  "photo_url": "<user photo url>", # or null
+  "is_self": false, # true for bot account
+  "is_definitive": false, # true if canonical record from API query or hangups
+  "updated": "20150101000000",
 }</pre>
 = Helper Functions =
 
@@ -45,28 +45,28 @@ The hangups User object is also cached in the &quot;user_data&quot; key in <code
 
 ====== retrieving and filtering the conversations catalog ======
 
-<code>bot.conversations.get([&lt;convfilter&gt;])</code>
+<code>bot.conversations.get([<convfilter>])</code>
 
 <blockquote>Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/hangoutsbot/wiki/CONVID-Commands CONVID Commands] to test this function
 </blockquote>
-* <code>&lt;convfilter&gt;</code> can be:
-* <code>id:&lt;convid&gt;</code> or <code>&lt;convid&gt;</code> - returns single matching conversation
-* <code>text:&lt;text fragment&gt;</code> - return conversations with matching fragment in title
-* <code>&quot;&quot;</code> (or not supplied) - returns all conversations (no filter)
-* <code>chat_id:&lt;chatid&gt;</code> - returns conversations where <code>chatid</code> is a participant
-* '''[ ver &gt;= 2.7 ]''' <code>tag:&lt;conversation tag&gt;</code> - returns [[Users-and-Conversations-Tagging|conversations with matching tag]]
-* '''[ ver &gt;= 2.7 ]''' <code>type:ONE_TO_ONE</code> or <code>type:GROUP</code> - returns conversations matching type (case-insensitive)
-* '''[ ver &gt;= 2.7 ]''' <code>minusers:&lt;num&gt;</code> - returns conversations with at least <code>&lt;num&gt;</code> users
-* '''[ ver &gt;= 2.7 ]''' <code>maxusers:&lt;num&gt;</code> - returns conversations with at most <code>&lt;num&gt;</code> users
-* '''[ ver &gt;= 2.7 ]''' <code>random:&lt;float&gt;</code> - returns conversations based on random selection criteria: [https://docs.python.org/3/library/random.html#random.random <code>random.random()</code>] generates numbers in range <code>[0.0, 1.0)</code>, if the generated number is lower or equal to <code>&lt;float&gt;</code> the conversation will be added
-* '''[ ver &gt;= 2.7 ]''' supports multiple filter terms with sequential boolean operations<br />
+* <code><convfilter></code> can be:
+* <code>id:<convid></code> or <code><convid></code> - returns single matching conversation
+* <code>text:<text fragment></code> - return conversations with matching fragment in title
+* <code>""</code> (or not supplied) - returns all conversations (no filter)
+* <code>chat_id:<chatid></code> - returns conversations where <code>chatid</code> is a participant
+* '''[ ver >= 2.7 ]''' <code>tag:<conversation tag></code> - returns [[Users-and-Conversations-Tagging|conversations with matching tag]]
+* '''[ ver >= 2.7 ]''' <code>type:ONE_TO_ONE</code> or <code>type:GROUP</code> - returns conversations matching type (case-insensitive)
+* '''[ ver >= 2.7 ]''' <code>minusers:<num></code> - returns conversations with at least <code><num></code> users
+* '''[ ver >= 2.7 ]''' <code>maxusers:<num></code> - returns conversations with at most <code><num></code> users
+* '''[ ver >= 2.7 ]''' <code>random:<float></code> - returns conversations based on random selection criteria: [https://docs.python.org/3/library/random.html#random.random <code>random.random()</code>] generates numbers in range <code>[0.0, 1.0)</code>, if the generated number is lower or equal to <code><float></code> the conversation will be added
+* '''[ ver >= 2.7 ]''' supports multiple filter terms with sequential boolean operations<br />
  ```python<br />
- bot.conversations.get(&quot;(text:bot)and(tag:test-tag)&quot;)<br />
- # returns conversations with &quot;bot&quot; in title AND tagged &quot;test-tag&quot;
+ bot.conversations.get("(text:bot)and(tag:test-tag)")<br />
+ # returns conversations with "bot" in title AND tagged "test-tag"
 
-bot.conversations.get(&quot;(text:bot)or(chat_id:111111)&quot;)<br />
- # conversations with &quot;bot&quot; in title OR has user 111111<br />
- <code>* each term must be enclosed in brackets   * supported boolean operators: `and`, `or` * returns a filtered conversation catalog based on `&lt;convfilter&gt;`   * the return is always a `dict` indexed by `convid`</code>python<br />
+bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
+ # conversations with "bot" in title OR has user 111111<br />
+ <code>* each term must be enclosed in brackets   * supported boolean operators: `and`, `or` * returns a filtered conversation catalog based on `<convfilter>`   * the return is always a `dict` indexed by `convid`</code>python<br />
  # data retrieval examples
 
 ## single conversation returned<br />
@@ -74,13 +74,13 @@ bot.conversations.get(&quot;(text:bot)or(chat_id:111111)&quot;)<br />
  [convdata] = bot.conversations.get(<conversation id>).values()
 
 ## multiple conversations returned<br />
- for convid, convdata in bot.conversations.get(&quot;text:something&quot;).items():<br />
+ for convid, convdata in bot.conversations.get("text:something").items():<br />
  # ...do something<br />
  ```
 
 == conversation titles ==
 
-<code>bot.conversations.get_name(&lt;conv|conv id&gt;, truncate=False, fallback_string=None)</code>
+<code>bot.conversations.get_name(<conv|conv id>, truncate=False, fallback_string=None)</code>
 
 * drop-in replacement for <code>hangups.ui.utils.get_conv_name</code>
 * truncate will always be <code>False</code> and serves no purpose except to provide compatibility<br />
@@ -100,7 +100,7 @@ truncation will occur
 
 == list unique users from one or more conversations ==
 
-<code>bot.get_users_in_conversation(&lt;conversation id|[list of conversation ids]&gt;)</code>
+<code>bot.get_users_in_conversation(<conversation id|[list of conversation ids]>)</code>
 
 * returns a list of unique [hangups.user.User]<br />
 (https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/user.py#L15)<br />
@@ -120,7 +120,7 @@ truncation will occur
 
 == retrieve most-complete single user record ==
 
-<code>bot.get_hangups_user(&lt;string chat_id|namedtuple hangups.user.UserID&gt;)</code>
+<code>bot.get_hangups_user(<string chat_id|namedtuple hangups.user.UserID>)</code>
 
 * implements workaround for unreliable hangups user list (related to forgotten conversation bug)
 * returns a single [hangups.user.User]<br />
@@ -128,7 +128,7 @@ truncation will occur
  for the supplied parameter(s)
 * tries hangups-based <code>bot._user_list</code> first and will re-construct the <code>hangups.user.User</code><br />
  object from permanent conversation memory if not found. if the user still cannot be found,<br />
- will return a user with name &quot;unknown user&quot;
+ will return a user with name "unknown user"
 * the user object will '''always''' have the following values set properly:<br />
  <code>Text   user .id_   .chat_id   .gaia_id .full_name .is_self</code>
 * depending on the source the user object may also have the following fields set correctly:<br />
@@ -138,7 +138,7 @@ truncation will occur
 
 ====== unittest_convmem ======
 
-'''[ ver &lt; 2.7 ]''' Requires plugin: '''unittest_convmem''', '''[ ver &gt;= 2.7 ]''' no plugin dependency
+'''[ ver < 2.7 ]''' Requires plugin: '''unittest_convmem''', '''[ ver >= 2.7 ]''' no plugin dependency
 
 Helper commands for '''permamem''' that can be used to perform some diagnostics and memory manipulation.
 
@@ -148,11 +148,11 @@ Helper commands for '''permamem''' that can be used to perform some diagnostics 
 <pre>/bot resetunknownusers</pre>
 * removes the <code>is_definitive</code> flag from cached but unknown users
 
-<pre>/bot refreshusermemory &lt;chat id&gt; [&lt;chat id&gt; [...]]</pre>
+<pre>/bot refreshusermemory <chat id> [<chat id> [...]]</pre>
 * attempts to update the designated chat id(s) with the results of [<code>contact/getentitybyid</code>]<br />
  (https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/client.py#L680)
 
-<pre>/bot removeconvrecord &lt;convid&gt; [&lt;convid&gt; [...]]</pre>
+<pre>/bot removeconvrecord <convid> [<convid> [...]]</pre>
 * permanently removes conv record in memory (until next update)
 * use if you a stray conversation data hanging around in <code>memory.json</code> even though the<br />
  bot has previously left the conversation
@@ -160,3 +160,4 @@ Helper commands for '''permamem''' that can be used to perform some diagnostics 
 <pre>/bot makeallusersindefinite </pre>
 * makes all cached user records indefinite (sets <code>is_definite = False</code>)
 * use with care - it will take time to rebuild the user list again
+
