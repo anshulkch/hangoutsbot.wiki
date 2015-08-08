@@ -41,7 +41,7 @@ These are user-centric plugins.
   also useful as working example for video/voice call handling
 * **image_links**: detects user-posted image links and attaches the image 
   (works with [imgur](https://imgur.com) links too!)
-* [**image_memegenerator**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Linker:-Meme-Generator-Plugin): 
+* [**image_memegenerator**](Meme-Generator-Image-Plugin): 
   searches and returns related meme from http://memegenerator.net/
 * [**image_screenshot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Screenshot-Plugin): 
   take screenshots of urls (with the [phantomjs](http://phantomjs.org/) headless web-browser)
