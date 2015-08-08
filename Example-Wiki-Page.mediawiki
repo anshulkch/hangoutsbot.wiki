@@ -1,19 +1,18 @@
-__TOC__
 
-== Hello World ==
+```json
+"admins": []
+```
 
-This is an example
+: ''Note: No admins are configured when bot is first run''
 
-=== HI THERE! ===
+This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
 
-More examples
+It can also be configured manually, by editing the file and adding chat ids to the list. A bot can have unlimited administrators. Example:
 
-=== HI THERE 2 ===
-
-==== HI THERE 3 ====
-
-===== HI THERE 4 =====
-
-===== HI THERE 5 =====
-
-=== HI THERE 6 ===
+```json
+"admins": [
+  "111111111111111111111",
+  "111111111111111111112",
+  "111111111111111111113"
+]
+```
