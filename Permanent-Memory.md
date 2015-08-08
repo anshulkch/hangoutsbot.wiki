@@ -131,7 +131,7 @@ bot.memory["user_data"]["<user chat id>"]["_hangups"] = {
   ```
 
 * never returns the bot's own user details, please see [`bot.user_self()`]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/%60bot%60-functions-for-developers)
+  (Functions-for-Plugin-and-Bot-Developers)
 
 ## retrieve most-complete single user record
 
