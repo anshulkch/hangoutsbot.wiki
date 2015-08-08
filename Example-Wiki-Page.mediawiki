@@ -1,4 +1,4 @@
-__FORCETOC__
+__TOC__
 
 == Hello World ==
 
