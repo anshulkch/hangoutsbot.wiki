@@ -21,7 +21,7 @@ It can also be configured manually, by editing the file and adding chat ids to t
    "111111111111111111112",
    "111111111111111111113"
  ]
-
+ 
  # Note: Chat ids are always numerical, and identify the Hangouts user
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
@@ -64,10 +64,10 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
      "commands_enabled": false
    }
  }
-
+ 
  # default configuration does nothing as CONV_ID won't match a conversation
 
-The <code>conversations<code> key is a special key that can hold '''per-conversation settings'''.
+The <code>conversations</code> key is a special key that can hold '''per-conversation settings'''.
 These settings only apply to a specific conversation ID (<code>CONV_ID</code>) and always override the global setting if it is set in both places.
 
 Per-conversation settings are generally used to enable/disable features, and to supply custom configuration directives, for specific conversations.
@@ -77,7 +77,7 @@ To get the conversation ID of a conversation, use the command: <code>/bot wherea
 === plugins ===
 
  "plugins": null
-
+ 
  # all available plugins loaded when bot is first run
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading.
@@ -103,7 +103,7 @@ Occasionally, a plugin may contain additional related sub-plugins inside the sub
      * __init__.py
      * example_subplugin1.py
      * example_subplugin2.py
-
+ 
  # Note: Sub-plugins are always prefixed with the folder/plugin name 
 
 To activate the main plugin and its corresponding sub-plugins manually, 
@@ -114,7 +114,7 @@ To activate the main plugin and its corresponding sub-plugins manually,
    "example.example_subplugin1", 
    "example.example_subplugin2"
  ]
-
+ 
  # RECOMMENDED: load the main plugin before the sub-plugins
 
 In the above configuration, the sub-folder name is both part of the sub-plugin package path (before the <code>.</code>) '''and''' the prefix of the sub-plugin filename itself (e.g. <code>example_subplugin1</code>).
@@ -128,7 +128,7 @@ Additionally, sub-plugins with ambiguous names will not load and will raise a wa
    "example_subplugin1", 
    "example_subplugin2"
  ]
-
+ 
  # NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
 
 Note: The bot will automatically load all available plugins and sub-plugins if the <code>plugins</code> key is unset or <code>null</code>.
@@ -136,7 +136,7 @@ Note: The bot will automatically load all available plugins and sub-plugins if t
 === watch_new_adds ===
 
  "watch_new_adds": false
-
+ 
  # monitoradds plugin will not monitor user adds/joins
 
 Determines the state of user add monitoring by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
@@ -153,7 +153,7 @@ Sets the path for '''[Chatlogger-Plugin|chatlogger plugin]''' to store conversat
 
 === commands_admin ===
 
-Make listed commands admin-only '''<sup><code>[ver < 2.7]</code><sup>'''
+Make listed commands admin-only '''<code>[ver < 2.7]</code>'''
 
 '''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_admin|Configure listed commands as admin-only]]
 
