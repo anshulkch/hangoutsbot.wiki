@@ -120,7 +120,7 @@ Setting <code>"plugins.tags.auto-register": false</code> will prevent auto-regis
 
 '''CAUTION:''' The default setting with <code>"commands.tags.escalate": true</code> will make all commands accessible only to admins and users with the appropriate tags.
 
-== Rolling your own access control ==
+== Rolling your own Access Control ==
 
 Here is a step-by-step guide:
 
