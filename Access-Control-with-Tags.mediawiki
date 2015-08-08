@@ -25,6 +25,9 @@ Hint: You can list all tags that are attached to a command with [[Users-and-Conv
 With the default configuration, there is still a difference between user and admin commands that are automatically registered by loaded plugins. 
 As before, user commands can be run by any user, and admin commands can only be executed by bot administrators. 
 Now with the default tagging configuration, you can also:
+* Block specific users from running specific user commands
+* Grant specific users access to specific admin commands
+
 
 This is made possible because the default configuration automatically registers preset tags for all loaded commands. 
 The preset tags will be of the following pattern: <code><plugin name>-<command name></code> and <code><plugin name>-<command access level></code>.
