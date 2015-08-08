@@ -43,194 +43,168 @@ After the initial configuration is completed, it is also possible for admins to 
 
 The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
-These keys are supported as '''[[Configuration#conversations|per-conversation settings]]'''.
+These keys are supported as '''[[Configuration#conversations|per-conversation settings]]'''
 
 === `commands_enabled` === 
 
-```
-"commands_enabled": true
+ "commands_enabled": true
 
-# user commands are enabled on bot first run
-```
+ # user commands are enabled on bot first run
 
-This key determines whether the bot will respond to user commands when it is started. When set to `false`,
-  the bot will ignore all commands except those originating from users configured as [admins](#admins).
+This key determines whether the bot will respond to user commands when it is started.
+When set to <code>false</code>, the bot will ignore all commands except those originating from users configured as [admins](#admins).
 
-This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-=== `conversations` ===
+=== conversations ===
 
-```
-"conversations": {
-  "CONV_ID": {
-    "autoreplies_enabled": false,
-    "commands_enabled": false
-  }
-}
+ "conversations": {
+   "CONV_ID": {
+     "autoreplies_enabled": false,
+     "commands_enabled": false
+   }
+ }
 
-# default configuration does nothing as CONV_ID won't match a conversation
-```
+ # default configuration does nothing as CONV_ID won't match a conversation
 
-The `conversations` key is a special key that can hold **per-conversation settings**. These settings only
-  apply to a specific conversation ID (`CONV_ID`) and always override the global setting if it is set
-  in both places.
+The <code>conversations<code> key is a special key that can hold '''per-conversation settings'''.
+These settings only apply to a specific conversation ID (<code>CONV_ID</code>) and always override the global setting if it is set in both places.
 
-Per-conversation settings are generally used to enable/disable features, and to supply custom 
-  configuration directives, for specific conversations.
+Per-conversation settings are generally used to enable/disable features, and to supply custom configuration directives, for specific conversations.
  
-To get the conversation ID of a conversation, use the command: `/bot whereami`
+To get the conversation ID of a conversation, use the command: <code>/bot whereami</code>
 
-=== `plugins` ===
+=== plugins ===
 
-```
-"plugins": null
+ "plugins": null
 
-# all available plugins loaded when bot is first run
-```
+ # all available plugins loaded when bot is first run
 
-This key defines which plugins to load at bot startup as well as the order of plugin loading. 
-  Leaving this unset or `null` will load all available plugins (and sub-plugins) with arbitrary 
-  startup order (based on filesystem).
+This key defines which plugins to load at bot startup as well as the order of plugin loading.
+Leaving this unset or <code>null</code> will load all available plugins (and sub-plugins) with arbitrary startup order (based on filesystem).
 
 Developer Note: Plugin names always correspond to their actual file (or folder names) on the filesystem.
-  Therefore, `example_plugin` will load `plugins/example_plugins.py` or `plugins/example_plugins/__init__.py`
+Therefore, <code>example_plugin</code> will load <code>plugins/example_plugins.py</code> or <code>plugins/example_plugins/__init__.py</code>
 
 ==== plugins in sub-folders ====
 
-Some complex plugins may be stored inside a sub-folder inside the plugins directory. 
-  The base plugin usually can be loaded by specifying the folder name in the `plugins` key:
-```
-"plugins": ["example"] 
+Some complex plugins may be stored inside a sub-folder inside the plugins directory.
+The base plugin usually can be loaded by specifying the folder name in the <code>plugins</code> key:
 
-# loads the base plugin inside plugins/example/ 
-```
+ "plugins": ["example"] 
+
+ # loads the base plugin inside plugins/example/ 
 
 Occasionally, a plugin may contain additional related sub-plugins inside the sub-folder 
   and the file system structure may resemble the following:
-```
-+ plugins
-  + example
-    * __init__.py
-    * example_subplugin1.py
-    * example_subplugin2.py
 
-# Note: Sub-plugins are always prefixed with the folder/plugin name 
-```
+ + plugins
+   + example
+     * __init__.py
+     * example_subplugin1.py
+     * example_subplugin2.py
+
+ # Note: Sub-plugins are always prefixed with the folder/plugin name 
 
 To activate the main plugin and its corresponding sub-plugins manually, 
   use the following configuration:
-```
-"plugins": [
-  "example", 
-  "example.example_subplugin1", 
-  "example.example_subplugin2"
-]
 
-# RECOMMENDED: load the main plugin before the sub-plugins
-```
+ "plugins": [
+   "example", 
+   "example.example_subplugin1", 
+   "example.example_subplugin2"
+ ]
 
-Note that in the above configuration, the sub-folder name is both part of the sub-plugin 
-  package path (before the `.`) **and** the prefix of the sub-plugin filename
-  itself (e.g. `example_subplugin1`).
+ # RECOMMENDED: load the main plugin before the sub-plugins
 
-An **alternate form** that does not require the parent module/folder name is also available. 
-  Please note that using this format is **NOT RECOMMENDED** and is only intended for 
-  backward-compatibility with older versions of `config.json`. Additionally, sub-plugins 
-  with ambiguous names will not load and will raise a warning during bot initialisation.
-```
-"plugins": [
-  "example", 
-  "example_subplugin1", 
-  "example_subplugin2"
-]
+In the above configuration, the sub-folder name is both part of the sub-plugin package path (before the <code>.</code>) '''and''' the prefix of the sub-plugin filename itself (e.g. <code>example_subplugin1</code>).
 
-# NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
-```
+An '''alternate form''' that does not require the parent module/folder name is also available.
+Please note that using this format is '''NOT RECOMMENDED''' and is only intended for backward-compatibility with older versions of <code>config.json</code>.
+Additionally, sub-plugins with ambiguous names will not load and will raise a warning during bot initialisation.
 
-Note: The bot will automatically load all available plugins and sub-plugins if the `plugins` 
-  key is unset or `null`.
+ "plugins": [
+   "example", 
+   "example_subplugin1", 
+   "example_subplugin2"
+ ]
 
-=== `watch_new_adds` ===
+ # NOT RECOMMENDED - PLEASE UPDATE TO NEWER FORMAT
 
-``` 
-"watch_new_adds": false
+Note: The bot will automatically load all available plugins and sub-plugins if the <code>plugins</code> key is unset or <code>null</code>.
 
-# monitoradds plugin will not monitor user adds/joins
-```
+=== watch_new_adds ===
 
-Determines the state of user add monitoring by the [Monitor Adds]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
+ "watch_new_adds": false
 
-This key is supported as a [**per-conversation setting**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+ # monitoradds plugin will not monitor user adds/joins
+
+Determines the state of user add monitoring by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 == Others ==
 
 All other keys that can be added to the bot configuration and that are not set by default.
 
-=== `chatlogger.path` ===
+=== chatlogger.path ===
 
-Sets the path for [chatlogger](https://github.com/hangoutsbot/hangoutsbot/wiki/Chatlogger-Plugin) plugin to store conversation logs
+Sets the path for '''[Chatlogger-Plugin|chatlogger plugin]''' to store conversation logs
 
-=== `commands_admin` ===
+=== commands_admin ===
 
-**[ ver < 2.7 ]** Make listed commands admin-only
+'''[ ver < 2.7 ]''' Make listed commands admin-only
 
-**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_admin)
+'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_admin|Configure listed commands as admin-only]]
 
-=== `commands_tagged` ===
+=== commands_tagged ===
 
-**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures extra tags to add to commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged)
+'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#commands_tagged|Configures extra tags to add to commands]]
 
-This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-=== `commands_user` ===
+=== commands_user ===
 
-**[ ver < 2.7 ]** Whitelist listed commands as available to users, other unlisted commands become admin-only
+'''[ ver < 2.7 ]''' Whitelist listed commands as available to users, other unlisted commands become admin-only
 
-**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
+'''[ ver >= 2.7 ]''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configure listed commands as available to users and all other unlisted commands as admin-only](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_user)
 
-This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-=== `commands.tags.deny-prefix` ===
+=== commands.tags.deny-prefix ===
 
-**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
+'''[ ver >= 2.7 ]''' [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures prefix for "deny" tag](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix)
 
-=== `language` ===
+=== language ===
 
 Optional key to set the language of the bot. 
 
 When not set, the default language is English (untranslated).
 
-Depending on the status of the [translation project](https://github.com/hangoutsbot/hangoutsbot-locales),
-  you can set this key to match any of the available language codes such as `de` for German, `sv` for 
-  Swedish, etc.
+Depending on the status of the [https://github.com/hangoutsbot/hangoutsbot-locales translation project], you can set this key to match any of the available language codes such as <code>de</code> for German, <code>sv</code> for  Swedish, etc.
 
-Note: This setting takes precedence over the environment variable `HANGOUTSBOT_LOCALE`
+Note: This setting takes precedence over the environment variable <code>HANGOUTSBOT_LOCALE</code>
 
-=== `memory-failsafe_backups` ===
+=== memory-failsafe_backups ===
 
-When set, overrides the default number of backup files (default: 3) that will be created and
-  maintained by the bot on every `memory.json` write
+When set, overrides the default number of backup files (default: 3) that will be created and maintained by the bot on every <code>memory.json</code> write
 
-To disable backups entirely, use string `"0"` e.g. `"memory-failsafe_backups": "0"`
+To disable backups entirely, use string <code>"0"</code> e.g. <code>"memory-failsafe_backups": "0"</code>
 
-=== `memory-save_delay` ===
+=== memory-save_delay ===
 
-When set, overrides the default save delay of `memory.json` of 1 second
+When set, overrides the default save delay of <code>memory.json</code> of 1 second
 
-To disable the delay entirely, use string `"0"` e.g. `"memory-save_delay": "0"`
+To disable the delay entirely, use string <code>"0"</code> e.g. <code>"memory-save_delay": "0"</code>
 
 === `mods` ===
 
-Contains a list of user ids designated as **mod**erators, used by the [Monitor Adds]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) plugin
+Contains a list of user ids designated as '''mod'''erators, used by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
 
-This key is supported as a [**per-conversation setting**](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations)
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-Note: **Use of the `mod` key is not recommended**, we recommend [tagging users](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) as **mod**s instead.
+Note: '''Use of the <code>mod</code> key is not recommended''', we recommend [[Reference:-User-and-Conversation-Tagging#basic-tag-manipulation|tagging users]] as '''mod'''s instead.
 
 === `plugins.tags.auto-register` ===
 
-**[ ver >= 2.7 ]** [Access Control with Tags](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) - [Configures tag auto-registration settings](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
+'''[ ver >= 2.7 ]''' [[Access Control with Tags]] - [[Customising-Access-Control#pluginstagsauto-register|Configures tag auto-registration settings]]
