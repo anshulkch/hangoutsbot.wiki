@@ -12,7 +12,7 @@ This is the default configuration that is installed with every new bot. It also 
 "admins": []
 ```
 
-''Note: No admins are configured when bot is first run''
+''No admins are configured when bot is first run''
 
 This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
 
@@ -26,7 +26,7 @@ It can also be configured manually, by editing the file and adding chat ids to t
 ]
 ```
 
-''Note: Chat ids are always numerical, and identify the Hangouts user''
+''Chat ids are always numerical, and identify the Hangouts user''
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
 
@@ -45,7 +45,7 @@ After the initial configuration is completed, it is also possible for admins to 
 ]
 ```
 
-''Note: Auto-replies enabled when bot is first run''
+''Auto-replies enabled when bot is first run''
 
 The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
@@ -57,7 +57,7 @@ These keys are supported as '''[[Configuration#conversations|per-conversation se
 "commands_enabled": true
 ```
 
-''Note: User commands are enabled on bot first run''
+''User commands are enabled on bot first run''
 
 This key determines whether the bot will respond to user commands when it is started.
 When set to <code>false</code>, the bot will ignore all commands except those originating from users configured as [[Configuration#admins|admins]].
@@ -75,7 +75,7 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 }
 ```
 
-''Note: Default configuration does nothing as <code>CONV_ID</code> won't match any conversation''
+''Default configuration does nothing as <code>CONV_ID</code> won't match any conversation''
 
 The <code>conversations</code> key is a special key that can hold '''per-conversation settings'''.
 These settings only apply to a specific conversation ID (<code>CONV_ID</code>) and always override the global setting if it is set in both places.
@@ -90,7 +90,7 @@ To get the conversation ID of a conversation, use the command: <code>/bot wherea
 "plugins": null
 ```
 
-''Note: All available plugins loaded when bot is first run''
+''All available plugins loaded when bot is first run''
 
 This key defines which plugins to load at bot startup as well as the order of plugin loading.
 Leaving this unset or <code>null</code> will load all available plugins (and sub-plugins) with arbitrary startup order (based on filesystem).
@@ -157,7 +157,7 @@ Note: The bot will automatically load all available plugins and sub-plugins if t
 "watch_new_adds": false
 ```
 
-''Note: '''[[Monitoradds-Plugin|Monitor Adds plugin]]''' will not monitor user adds/joins''
+'''''[[Monitoradds-Plugin|Monitor Adds plugin]]''' will not monitor user adds/joins''
 
 Determines the state of user add monitoring by the '''[[Monitoradds-Plugin|Monitor Adds plugin]]'''
 
