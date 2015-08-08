@@ -69,7 +69,7 @@ Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/h
 * '''[ ver >= 2.7 ]''' supports multiple filter terms with sequential boolean operations
 ** each term must be enclosed in brackets
 ** supported boolean operators: <code>and</code>, <code>or</code>
-* returns a filtered conversation catalog based on `<convfilter>`
+* returns a filtered conversation catalog based on <code><convfilter></code>`
 ** the return is always a <code>{dictionary}</code> indexed by <code>`convid`</code>
 
 ==== examples ====
