@@ -144,7 +144,9 @@ bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
 
 '''<code>[ver<2.7]</code>''' Requires plugin: '''unittest_convmem''', '''<code>[ver>=2.7]</code>''' no plugin dependency
 
-Helper commands for '''permamem''' that can be used to perform some diagnostics and memory manipulation.
+Helper commands for '''permamem''' that can be used to perform some diagnostics and permanent memory manipulation.
+
+All these commands are admin-only.
 
 === show definitive unknown users ===
 
