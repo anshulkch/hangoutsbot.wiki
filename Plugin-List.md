@@ -32,7 +32,7 @@ These are user-centric plugins.
   sets *Do Not Disturb* status, used by plugins: **mentions**, **subscribe**
 * [**easteregg**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hangouts-Easter-Eggs-Plugin):
   delight (annoy) users with ponies and pitchforks!
-* [**image_linker_reddit**](https://github.com/hangoutsbot/hangoutsbot/wiki/Image-Linker:-Reddit-Plugin):
+* [**image_linker_reddit**](Reddit-Image-Linker-Plugin):
   detects keywords and displays meme-related images (based on [Reddit Image Linker Bot]
     (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
 * [**forwarding**](https://github.com/hangoutsbot/hangoutsbot/wiki/forwarding):
