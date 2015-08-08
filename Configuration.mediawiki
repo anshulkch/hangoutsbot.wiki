@@ -6,7 +6,7 @@ This page lists everything you can add to your <code>config.json</code>. To find
 
 This is the default configuration that is installed with every new bot. It also reflects the minimum configuration required to get the bot working.
 
-=== `admins` ===
+=== <code>admins</code> ===
 
 ``` 
 "admins": []
