@@ -41,9 +41,9 @@ After the initial configuration is completed, it is also possible for admins to 
 
  # auto-replies enabled when bot is first run 
 
-The default configuration for the ```[[Autoreply-Plugin|autoreply plugin]]``` allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
+The default configuration for the '''[[Autoreply-Plugin|autoreply plugin]]''' allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
-These keys are supported as ```[[Configuration#conversations|per-conversation settings]]```.
+These keys are supported as '''[[Configuration#conversations|per-conversation settings]]'''.
 
 === `commands_enabled` === 
 
