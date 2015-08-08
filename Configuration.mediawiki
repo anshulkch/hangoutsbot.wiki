@@ -9,6 +9,7 @@ This is the default configuration that is installed with every new bot. It also 
 === admins ===
 
  "admins": []
+
  # no admins are configured when bot is first run
 
 This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
@@ -20,34 +21,29 @@ It can also be configured manually, by editing the file and adding chat ids to t
    "111111111111111111112",
    "111111111111111111113"
  ]
+
  # Note: Chat ids are always numerical, and identify the Hangouts user
 
 After the initial configuration is completed, it is also possible for admins to modify this key using the <code>/bot config</code> command in the '''[[Default-Commands-Plugin|default plugin]]'''
 
 === autoreplies_enabled, autoreplies ===
 
-```
-"autoreplies_enabled": true,
-"autoreplies": [
-  [
-    [
-      "hi bot",
-      "hello bot"
-    ],
-    "Hello world!"
-  ]
-]
+ "autoreplies_enabled": true,
+ "autoreplies": [
+   [
+     [
+       "hi bot",
+       "hello bot"
+     ],
+     "Hello world!"
+   ]
+ ]
 
-# auto-replies enabled when bot is first run 
-```
+ # auto-replies enabled when bot is first run 
 
-The default configuration for the [**autoreply plugin**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin) 
-  will allow the bot to reply any message with containing the phrase 
-  "hi bot" and "hello bot" with "Hello world!"
+The default configuration for the ```[[Autoreply-Plugin|autoreply plugin]``` allows the bot to reply any message with containing the phrase "hi bot" and "hello bot" with "Hello world!"
 
-These keys are supported as [**per-conversation settings**]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#conversations).
+These keys are supported as ```[[#conversations|per-conversation settings]]```.
 
 === `commands_enabled` === 
 
