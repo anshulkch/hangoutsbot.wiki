@@ -72,27 +72,24 @@ Some of these may be out-of-date, feel free to modify this page based on your [[
 * Tagged users can execute matching commands from `commands_tagged`
 * Note: Setting "commands.tags.escalate" won't matter, as all commands are already admin-only
 
----
+== Old Documentation ==
 
-**Note: Following section is older documentation, and is preserved for reference purposes - 
-  most likely out of date**
+'''Following section is older documentation, and is preserved for reference purposes - most likely out of date'''
 
----
-
-== HOWTO: Custom Access Control ==
+=== HOWTO: Custom Access Control ===
 
 [Moved](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#rolling-your-own-access-control)
 
-== Behaviours ==
+=== Documented Behaviours ===
 
-=== Default Behaviour ===
+==== Default Behaviour ====
 
 * Plugins register commands as either admin-level or user-level commands
 * User-level commands can be elevated to admin-level via:
   * `config.commands_admin`
   * `config.conv.convid.commands_admin` (highest priority)
 
-=== "Whitelist" Mode ===
+==== "Whitelist" Mode ====
 
 * Can be triggered on a per-conversation or global level
 * Any command can be downgraded to user-level via:
@@ -100,14 +97,14 @@ Some of these may be out-of-date, feel free to modify this page based on your [[
   * `config.conv.convid.commands_user` (highest priority)
     * any other conversation still runs with Default Behaviour
 
-# Role-based Access (WIP)
+==== Role-based Access (WIP) ====
 
 Note: This is a work-in-progress - this section contains speculation, hearsay, arguments 
   and current developments and is subject to change ;P
 
 Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
 
-**Expected behaviours**
+'''Expected behaviours'''
 
 * Overrides all other behaviours
   * Would be too confusing otherwise to dev and use properly
@@ -118,7 +115,7 @@ Related Issue: https://github.com/hangoutsbot/hangoutsbot/issues/121
     may require dual usage of original structure and the per-user memory entry.
 * Default roles for all users set in config.json 
 
-**In current dev branch:**
+'''In current dev branch:'''
 
 * For users, roles can be defined via 
   1. global
