@@ -1,6 +1,6 @@
 This section lists all tags that can be added on a **per-user** or **per-conversation-user-override** basis that **modifies plugin behaviour**. It does not include tags that might be registered via framework settings such as [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged) or [`config["plugins.tags.auto-register"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register)
 
-For the preliminary guide on how to add and remove tags from users and conversations, please see [Basic Tag Manipulation] (https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+For the preliminary guide on how to add and remove tags from users and conversations, please see [Basic Tag Manipulation] (Users-and-Conversations-Tagging#basic-tag-manipulation)
 
 ---
 

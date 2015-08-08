@@ -1,6 +1,6 @@
-This section details getting started with access control with the new [User & Conversation Tagging](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) feature officially introduced in bot version 2.7 and above.
+This section details getting started with access control with the new [User & Conversation Tagging](Users-and-Conversations-Tagging) feature officially introduced in bot version 2.7 and above.
 
-[Basic tagging commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation) are also outlined in the aforementioned article 
+[Basic tagging commands](Users-and-Conversations-Tagging#basic-tag-manipulation) are also outlined in the aforementioned article 
 
 A read-through of this page is strongly recommended if you are new to the concept of tagging.
 
@@ -18,7 +18,7 @@ Bot administrators are not subject to tag-based access control, as they will alw
 
 With the default bot configuration, commands are automatically assigned preset tags, which can be immediately used to grant user access to admin-level commands or block user access to user-level commands.
 
-> Hint: You can list all tags that are attached to a command with [`/bot tagscommand <command name>`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags). `/bot plugininfo` from [Basic Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#basic-commands) is also capable of listing tagged commands on a per-plugin basis, but does not include tags that might have been registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged).
+> Hint: You can list all tags that are attached to a command with [`/bot tagscommand <command name>`](Users-and-Conversations-Tagging#view-applicable-command-tags). `/bot plugininfo` from [Basic Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#basic-commands) is also capable of listing tagged commands on a per-plugin basis, but does not include tags that might have been registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged).
 
 With the default configuration, there is still a difference between user and admin commands that are automatically registered by loaded plugins. As before, user commands can be run by any user, and admin commands can only be executed by bot administrators. Now with the default tagging configuration, you can also:
 
@@ -63,18 +63,18 @@ Other advanced grant/block methods are detailed in the section:
 * [Explicitly deny command access]
   (#explicit-command-denial)
 
-> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
 
 # Common Access Control Tasks
 ###### Advanced Access Control
 
 This section outlines several common tasks that bot administrators and/or plugin developers might need to perform.
 
-Note: A full reading of the reference documentation for [User and Conversation Tagging](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging) is recommended.
+Note: A full reading of the reference documentation for [User and Conversation Tagging](Users-and-Conversations-Tagging) is recommended.
 
 ## reviewing user access and tags
 
-To review tags which are assigned to users, you can use [`/bot tagsuser`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-active-user-tags); [`/bot tagsuserlist`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#user-list-with-active-tags); and even the impersonate sub-command with [`/bot help impersonate`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#getting-help)
+To review tags which are assigned to users, you can use [`/bot tagsuser`](Users-and-Conversations-Tagging#view-active-user-tags); [`/bot tagsuserlist`](Users-and-Conversations-Tagging#user-list-with-active-tags); and even the impersonate sub-command with [`/bot help impersonate`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#getting-help)
 
 ## adding tags to commands
 
@@ -86,7 +86,7 @@ Plugin developers can also use the new optional `tags` parameter in the [Modern 
 
 ## listing tagged commands
 
-To see which tags are available for commands, you can use [`/bot tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#view-applicable-command-tags); and [`/bot plugininfo`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#display-plugin-info) - note that the former has more complete output than the latter, which is more useful for plugin developers
+To see which tags are available for commands, you can use [`/bot tagscommand`](Users-and-Conversations-Tagging#view-applicable-command-tags); and [`/bot plugininfo`](https://github.com/hangoutsbot/hangoutsbot/wiki/Core-Commands#display-plugin-info) - note that the former has more complete output than the latter, which is more useful for plugin developers
 
 ## grant/block per-conversation
 
@@ -102,7 +102,7 @@ To remove a per-conversation user tag:
 /bot tagdel convuser <conv id>|<user id> default-rename
 ```
 
-> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
 
 ## match all tags instead of any tag
 
@@ -144,11 +144,11 @@ deny access to tagged commands by prefixing the tag with `!` e.g. `!run-version`
   user 002 can execute: /bot version 
   ```
 
-> Command Reference: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+> Command Reference: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
 
 ## remove multiple tags at once (purge)
 
-Please see [batch tags removal](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#batch-tags-removal)
+Please see [batch tags removal](Users-and-Conversations-Tagging#batch-tags-removal)
 
 ## fully-customised access control
 

@@ -65,10 +65,10 @@ Please see: [CONVID Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/CO
 
 Registered in system plugin: `commands.permamem`
 
-Please see: [Permamem Diagnostics & Repair Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-Permanent-Memory-(permamem)#permamem-diagnostics--repair)
+Please see: [Permamem Diagnostics & Repair Commands](Permanent-Memory#permamem-diagnostics--repair)
 
 # Tagging Commands
 
 Registered in system plugin: `commands.tagging`
 
-Please see: [Basic Tag Manipulation](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference:-User-and-Conversation-Tagging#basic-tag-manipulation)
+Please see: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
