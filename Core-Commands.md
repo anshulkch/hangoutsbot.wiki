@@ -1,4 +1,4 @@
-Framework 2.7+ introduces the concept of **core plugins**. These are system plugins that are always loaded when the bot is initialised. This provides a richer starting command set. This section lists these in-built commands with relevant links:
+Framework 2.7+ introduces the concept of **system plugins**. These are "core" plugins that are always loaded when the bot is initialised. This provides a richer starting command set. This section lists these in-built commands with relevant links:
 
 # Basic Commands
 
