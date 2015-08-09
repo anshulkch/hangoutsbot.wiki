@@ -2,8 +2,6 @@ A Google Script sink can be configured for users to send message from Google Scr
 
 ## configuring and starting the sink
 
-Important: Still under development, subject to change
-
 1. Generate a .pem file.
 2. Edit your `config.json` file and add the following entry into the `jsonrpc` key:
    ```
