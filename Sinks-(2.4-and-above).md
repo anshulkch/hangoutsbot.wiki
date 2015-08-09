@@ -38,18 +38,9 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
     }
 ```
 
-* The path to a valid `.pem` file for SSL/TLS must be provided in `certfile`. **This is mandatory** 
-  as the sink will refuse to start without SSL/TLS. 
-  A self-signed certificate will do:
-  ```
-  openssl req -new -x509 -keyout server.pem -out server.pem -days 365 -nodes
-  ```
-  For compatibility reasons, if you intend to connect to your bot sink via IP address, ensure the CN 
-  (Common Name) of your certificate (when queried) is the same as your actual IP address.
-
+* The path to a valid `.pem` file for SSL/TLS must be provided in `certfile`. **This is mandatory** as the sink will refuse to start without SSL/TLS. A [self-signed certificate](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) will work.
 * `module` should match your sink package and class name
-* `name` should be the IP address of your server - `127.0.0.1` will suffice if you only intend to connect
-  to the sink from the **same server**
+* `name` should be the IP address of your server - `127.0.0.1` will suffice if you only intend to connect to the sink from the **same server**
 * `port` should be unused
 
 # Testing & Debugging Sinks
