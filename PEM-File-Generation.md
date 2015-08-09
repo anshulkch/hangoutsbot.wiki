@@ -1,4 +1,4 @@
-This is just an overview of the process. There are plenty of [external resources to create a self-signed certificates](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&es_th=1&ie=UTF-8#safe=off&q=how+to+create+self-signed+certificate+pem+file).
+This is just an overview of the process. There are plenty of [external references on how to create a self-signed certificates](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&es_th=1&ie=UTF-8#safe=off&q=how+to+create+self-signed+certificate+pem+file).
 
 Basically,
 
