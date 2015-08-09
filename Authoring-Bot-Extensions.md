@@ -5,12 +5,9 @@ As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
   * supports functionality previously reserved for *hooks*, adding specialised handlers 
     for message receiving, chat renaming, membership changes and message sending
   * examples/references:
-    * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags)
-    * **Developer Article:** [Plugin Authoring for 2.4 and above]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above))
-      * **Developer Article:** [Migrating older plugins for 2.4 and above]
-        (https://github.com/hangoutsbot/hangoutsbot/wiki/Migrating-Pre-2.4-Plugins)
+    * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
+    * **Developer Article:** [Plugin Authoring for 2.4 and above](Plugin-Authoring-(2.4-and-above))
+      * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
     * **chance** plugin: [adding simple commands and custom triggers] 
       (https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py)
       : `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
@@ -42,14 +39,10 @@ As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
 * [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), 
   are threaded web-servers that process requests from external sources such as GitHub, Gitlab, etc.
   * examples/references:
-    * [sinks introduction for developers]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks)
-    * **[OUTDATED/DEPRECATED]** [guide to configuring gitlab push listener]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver)
-    * **[OUTDATED/DEPRECATED]** [guide to configuring google apps script listener]
-      (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#google-script-users-webhook-sink)
-    * **[OUTDATED/DEPRECATED]** source code: [receive and post push events into a hangout from github webhook]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py)
+    * **Developer Article:** [Sinks for 2.4 and above](Sinks-(2.4-and-above))
+    * **Article:** [Guide to Setup/Configure Google Scripts Sink](Google-Script-Sink)
+    * [guide to configuring gitlab push listener](Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver) - **outdated**, but still works
+    * source code: [receive and post push events into a hangout from github webhook](https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py) - **outdated**, but still works
     * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (receive replies from Hubot)]
       (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
       (advanced)~~
