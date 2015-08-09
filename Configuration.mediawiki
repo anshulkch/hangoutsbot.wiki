@@ -173,6 +173,12 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 All other keys that can be added to the bot configuration and that are not set by default.
 
+=== autocreate-1to1 ===
+
+Determines whether the bot will try and create a new 1-to-1 conversation with a user when trying to message them privately. Default (when unset) is <code>true</code>
+
+This key is available for diagnostic purposes, and this feature should not be turned off unless specifically instructed by the developers.  
+
 === chatlogger.path ===
 
 Sets the path for '''[[Chatlogger-Plugin|chatlogger plugin]]''' to store conversation logs
