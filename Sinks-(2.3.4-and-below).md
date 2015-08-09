@@ -1,7 +1,4 @@
-**DEPRECATION NOTICE: BE ADVISED THAT THE SINK PATTERNS DESCRIBED HERE ARE
-  DEPRECATED AND SHOULD NOT BE USED TO BUILD NEW SINKS. PLEASE USE THE NEW
-  [SINK PATTERN]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
 
 ---
 
@@ -29,25 +26,18 @@ All sinks/receivers are based on `BaseHTTPRequestHandler` - the [demo sink]
   is a very basic example.
 
 Some recommendations:
-* Always use SSL/TLS, a self-signed certificate is better than nothing
-* Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only
-  allow connections from `localhost` - use this to debug potentially unsafe sinks.
+* Always use SSL/TLS, a [self-signed certificate](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) is better than nothing
+* Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only allow connections from `localhost` - use this to debug potentially unsafe sinks.
 
-For documentation on available functions for sink authors, 
-  please see: [available `bot` functions]
-    (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
+For documentation on available functions for sink authors, please see: [Functions for Plugin and Bot Developers](Functions-for-Plugin-and-Bot-Developers)
 
-**Important:** When debugging sinks, please note that due to the threading model, exceptions
-  cannot be caught by the bot nor can they be logged directly. You will have to handle your 
-  own exceptions and any debug output manually.
+**Important:** When debugging sinks, please note that due to the threading model, exceptions cannot be caught by the bot nor can they be logged directly. You will have to handle your own exceptions and any debug output manually.
 
-The rest of this page documents how to setup integration with GitLab and Google Apps Script.
+The rest of this page documents how to setup integration with GitLab. The instructions are also applicable for the GitHub sink (which uses a fairly similar script).
 
 # GitLab Users: Web Hook Sink/Receiver
 
-**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE
-  USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN]
-  (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
 
 ---
 
@@ -56,13 +46,7 @@ a hangout - these are the configuration instructions:
 
 ## configuring and starting the sink
 
-1. Generate a .pem file for SSL/TLS. It can be generated anywhere
-   accessible to the script. **This is a mandatory step** as the sink will refuse
-   to start without SSL/TLS. A self-signed certificate will do:
-   ```
-   openssl req -new -x509 -keyout server.pem -out server.pem -days 365 -nodes
-   ```
-
+1. Generate a .pem file for SSL/TLS. **This is a mandatory step** as the sink will refuse to start without SSL/TLS. A [self-signed certificate](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) will do:
 2. Open the bot's `config.json` file and modify the `jsonrpc` key as follows:
    ```
    ...,
