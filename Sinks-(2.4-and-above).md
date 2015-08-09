@@ -1,13 +1,8 @@
 Sinks allow the bot to receive external events in the form of JSON-based web requests.
 
-In 2.4 sinks are based on [`BaseBotRequestHandler`]
-  (BaseBotRequestHandler-Class)
-  ([source]
-  (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py))
+In 2.4 and above sinks are based on [`BaseBotRequestHandler`](BaseBotRequestHandler-Class)([source](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py))
 
-This base class provides all the necessary functionality requires to create a simple sink. In fact,
-  a new sink can easily be created just by [sub-classing the sink with no changes]
-   (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
+This base class provides all the necessary functionality requires to create a simple sink. In fact, a new sink can easily be created just by [sub-classing the sink with no changes](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
 
 This page contains general documentation for sink configuration and development.
 
