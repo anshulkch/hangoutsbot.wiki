@@ -9,6 +9,12 @@ This base class provides all the necessary functionality requires to create a si
   a new sink can easily be created just by [sub-classing the sink with no changes]
    (https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
 
+This page contains general documentation for sink configuration and development.
+
+There is also some sink-specific documentation:
+* [Google Script sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Google-Script-Sink)
+* [GitLab Webhook Sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver) - outdated, but still works
+
 # Writing a New Sink
 
 1. Create a new sub-folder in the `hangupsbot/sinks/` folder
