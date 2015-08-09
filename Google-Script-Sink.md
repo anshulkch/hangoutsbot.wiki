@@ -2,7 +2,7 @@ A Google Script sink can be configured for users to send message from Google Scr
 
 ## configuring and starting the sink
 
-1. [Generate a .pem file](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation)
+1. [Generate a .pem file](PEM-File-Generation)
 2. Edit your `config.json` file and add the following entry into the `jsonrpc` key:
    ```
     "jsonrpc": [

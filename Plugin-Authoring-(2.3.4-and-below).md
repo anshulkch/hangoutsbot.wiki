@@ -147,8 +147,7 @@ In the above pattern, `custom_command` will be available as a `/bot` command:
 
 # Available `bot` Functions
 
-Please see: [available `bot` functions]
-  (https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
+Please see: [available `bot` functions](Functions-for-Plugin-and-Bot-Developers)
 
 # Debugging
 

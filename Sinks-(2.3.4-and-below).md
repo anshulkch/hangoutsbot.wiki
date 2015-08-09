@@ -26,7 +26,7 @@ All sinks/receivers are based on `BaseHTTPRequestHandler` - the [demo sink]
   is a very basic example.
 
 Some recommendations:
-* Always use SSL/TLS, a [self-signed certificate](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) is better than nothing
+* Always use SSL/TLS, a [self-signed certificate](PEM-File-Generation) is better than nothing
 * Setting `config.jsonrpc[].name` to "127.0.0.1" will start the sink but only allow connections from `localhost` - use this to debug potentially unsafe sinks.
 
 For documentation on available functions for sink authors, please see: [Functions for Plugin and Bot Developers](Functions-for-Plugin-and-Bot-Developers)
@@ -46,7 +46,7 @@ a hangout - these are the configuration instructions:
 
 ## configuring and starting the sink
 
-1. Generate a .pem file for SSL/TLS. **This is a mandatory step** as the sink will refuse to start without SSL/TLS. A [self-signed certificate](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) will do:
+1. Generate a .pem file for SSL/TLS. **This is a mandatory step** as the sink will refuse to start without SSL/TLS. A [self-signed certificate](PEM-File-Generation) will do:
 2. Open the bot's `config.json` file and modify the `jsonrpc` key as follows:
    ```
    ...,

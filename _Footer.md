@@ -1,13 +1,13 @@
-[Plugin List](https://github.com/nylonee/hangupsbot/wiki/Plugin-List)
+[Plugin List](Plugin-List)
 |
 **Developer Reference:** [
-[Intro](https://github.com/nylonee/hangupsbot/wiki/Authoring-Bot-Extensions)
+[Intro](Authoring-Bot-Extensions)
 |
-[Plugins](https://github.com/nylonee/hangupsbot/wiki/Plugin-Authoring)
+[Plugins](Plugin-Authoring-(2.4-and-above))
 |
-[Sinks](https://github.com/nylonee/hangupsbot/wiki/Sinks)
+[Sinks](Sinks-(2.4-and-above))
 |
-[In-built Functionality](https://github.com/nylonee/hangupsbot/wiki/%60bot%60-functions-for-developers)
+[In-built Functionality](Functions-for-Plugin-and-Bot-Developers)
 |
-[Configuration] (https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration) 
+[Configuration] (Configuration) 
 ]

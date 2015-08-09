@@ -17,7 +17,7 @@ Requires plugin: **webbridge_hubot**
 1. `git clone` ALL THE THINGS (as usual).
 2. Proceed to your hubot folder, and execute `npm install hubot-web` - this acquires the dependencies for [hubot-web](https://www.npmjs.com/package/hubot-web) and installs the npm version (which we will modify shortly).
 3. Important: Overwrite the installed version of `hubot/node_modules/hubot-web/index.coffee` with `hubot-web/index.coffee` from the [forked version](https://github.com/hangoutsbot/hubot-web)
-4. You will now add a custom sink configuration by modifying your hangoutsbot `config.json`. As like [any other sink] (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)#configuring-sinks), you will need to replace `<path to .pem file>` with the actual path to your PEM file (a [self-signed one](https://github.com/hangoutsbot/hangoutsbot/wiki/PEM-File-Generation) will do!). You will also have to add the conversation id(s) (`"<conv id>"`) you want hubot to monitor. You can identify the conversation id of a chat by using `/bot whereami`. Add the following key (with the appropriate configuration) into `config.json`:  
+4. You will now add a custom sink configuration by modifying your hangoutsbot `config.json`. As like [any other sink] (https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)#configuring-sinks), you will need to replace `<path to .pem file>` with the actual path to your PEM file (a [self-signed one](PEM-File-Generation) will do!). You will also have to add the conversation id(s) (`"<conv id>"`) you want hubot to monitor. You can identify the conversation id of a chat by using `/bot whereami`. Add the following key (with the appropriate configuration) into `config.json`:  
    ```json
    "hubot": [
      {
