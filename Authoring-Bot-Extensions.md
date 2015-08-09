@@ -43,14 +43,13 @@ As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
     * **Article:** [Guide to Setup/Configure Google Scripts Sink](Google-Script-Sink)
     * [guide to configuring gitlab push listener](Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver) - **outdated**, but still works
     * source code: [receive and post push events into a hangout from github webhook](https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/github/simplepush.py) - **outdated**, but still works
-    * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (receive replies from Hubot)]
-      (https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)
-      (advanced)~~
 
 # Obsolete/Deprecated
 
 These items are preserved for record-keeping purposes.
 
+* **sinks**
+  * **[OBSOLETE/REMOVED]** ~~source code: [interbot-messaging (receive replies from Hubot)](https://github.com/hangoutsbot/hangoutsbot/blob/master/hangupsbot/sinks/hubotreceive/post.py)(advanced)~~
 * [**hooks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hooks) provide low-level 
   access to bot events such as when a chat is received, renamed, etc.
   * hooks are **DEPRECATED** - **recommend using plugins** instead as plugins are more flexible
