@@ -19,7 +19,11 @@ asyncio.async(
 ).add_done_callback(lambda future: future.result())
 ```
 
-* drop-in replacement for `bot.send_message_parsed('<conversation id>', '<string>', context=None)` and `bot.send_html_to_conversation('<conversation id>', '<string>', context=None)` 
+* drop-in replacement for:
+  * `bot.send_message_parsed(conversation, html, context=None)`
+  * `bot.send_html_to_conversation(conversation_id, html, context=None)` 
+  * `bot.send_message_segments(conversation, segments, context=None, image_id=None)`
+  * `bot.send_message(conversation, text, context=None)`
 * parameters:
   * supply target `conversation id` or Hangups [Conversation](https://github.com/tdryer/hangups/blob/c436f4fa0489a4a9ce5a8e94d06ea4568ecb010c/hangups/conversation.py#L12)
   * message can be `<string>` or list of [ChatMessageSegment](https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/conversation_event.py#L51)
