@@ -11,8 +11,8 @@ yield from bot.coro_send_message( "<conv id>"|Conversation,
 
 * replaces `bot.send_message_parsed('<conversation id>', '<string>', context=None)` and `bot.send_html_to_conversation('<conversation id>', '<string>', context=None)` 
 * parameters:
-  * conversation id or `Conversation` can be a Hangups [Conversation](https://github.com/tdryer/hangups/blob/c436f4fa0489a4a9ce5a8e94d06ea4568ecb010c/hangups/conversation.py#L12)
-  * `<string>` or list of [ChatMessageSegment](https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/conversation_event.py#L51)
+  * supply `conversation id` or `Conversation` can be a Hangups [Conversation](https://github.com/tdryer/hangups/blob/c436f4fa0489a4a9ce5a8e94d06ea4568ecb010c/hangups/conversation.py#L12)
+  * message should be `<string>` or list of [ChatMessageSegment](https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/conversation_event.py#L51)
     * `<string>` can contain simple html formatting and basic markdown
   * use optional `context` to [supply additional instructions and/or metadata](#the-context-parameter)
   * supply optional `image_id` if an image uploaded previously with `bot._client.upload_image()`
