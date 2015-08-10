@@ -2,11 +2,21 @@
 
 ## messaging arbitrary conversation 
 
-```
+```python
+# calling from command or handler body (i.e. from an asyncio.coroutine)
 yield from bot.coro_send_message( "<conv id>"|Conversation, 
                                   "<string>"|[ChatMessageSegment], 
                                   context=None, 
                                   image_id=None )
+
+# calling from a conventional function
+# note: this is a non-blocking call
+asyncio.async(
+    self.coro_send_message( "<conv id>"|Conversation,
+                            "<string>"|[ChatMessageSegment],
+                            context=None,
+                            image_id=None )
+).add_done_callback(lambda future: future.result())
 ```
 
 * drop-in replacement for `bot.send_message_parsed('<conversation id>', '<string>', context=None)` and `bot.send_html_to_conversation('<conversation id>', '<string>', context=None)` 
@@ -21,8 +31,19 @@ yield from bot.coro_send_message( "<conv id>"|Conversation,
 
 ## messaging user via 1-to-1
 
-```
-yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
+```python
+# calling from command or handler body (i.e. from an asyncio.coroutine)
+yield from bot.coro_send_to_user( '<user id>', 
+                                  '<string>', 
+                                  context=None )
+
+# calling from a conventional function
+# note: this is a non-blocking call
+asyncio.async(
+    self.coro_send_to_user( "<user id>",
+                            "<string>",
+                            context=None )
+).add_done_callback(lambda future: future.result())
 ```
 * replaces `bot.send_html_to_user('<user id>', '<string>', context=None)`
 * if `config["autocreate-1to1"]: true`, will attempt to create the 1-to-1
@@ -36,13 +57,25 @@ yield from bot.coro_send_to_user('<user id>', '<string>', context=None)
 
 ## send private message to user and (optional) public message simultaneously 
 
-```
+```python
+# calling from command or handler body (i.e. from an asyncio.coroutine)
 yield from bot.coro_send_to_user_and_conversation(
-  "<chat id>", 
-  "<conv id>", 
-  "<private html>", 
-  public_html=False
-  context=None))
+    "<chat id>", 
+    "<conv id>", 
+    "<private html>", 
+    public_html=False
+    context=None)
+
+# calling from a conventional function
+# note: this is a non-blocking call
+asyncio.async(
+    self.coro_send_to_user_and_conversation( 
+        "<chat id>",
+        "<conv id>",
+        "<private html>",
+        "<public html>",
+        context=None )
+).add_done_callback(lambda future: future.result())
 ```
 * utility function to simultaneously send a private message (pm) to a user's one-to-one, and a public message
   to another conversation (usually the group where the user initiated the request)
