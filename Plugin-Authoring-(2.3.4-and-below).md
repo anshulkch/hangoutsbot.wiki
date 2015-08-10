@@ -1,3 +1,7 @@
+**THIS DOCUMENTATION IS DEPRECATED AND NO LONGER RECOMMENDED FOR DEVELOPERS - PLEASE SEE THE PLUGIN DEVELOPMENT GUIDE FOR [2.4 AND ABOVE](Plugin-Authoring-(2.4-and-above))**
+
+---
+
 # Patterns
 
 ## Pattern: `/bot` command
