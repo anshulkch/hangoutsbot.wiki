@@ -15,7 +15,7 @@ yield from bot.coro_send_message( "<conv id>"|Conversation,
   * message can be `<string>` or list of [ChatMessageSegment](https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/conversation_event.py#L51)
     * `<string>` can contain simple html formatting and basic markdown
     * `None` can be supplied if there is an `image_id`
-  * use optional `context` to [supply additional instructions and/or metadata](#the-context-parameter)
+  * use optional `context` to [supply additional instructions and/or metadata](Message-Sending#the-context-parameter)
   * supply optional `image_id` if an image uploaded previously with `bot._client.upload_image()`
 * does not obey `/bot optout` if the target conversation is a 1-to-1 that has `/bot optout` active
 
