@@ -17,17 +17,24 @@ asyncio.async(
                             context=None,
                             image_id=None )
 ).add_done_callback(lambda future: future.result())
+
+# calling from a conventional function without asyncio
+# note: the underlying call is non-blocking
+bot.send_message( "<conv id>"|Conversation, 
+                  "<string>"|[ChatMessageSegment],
+                  context=None,
+                  image_id=None )
 ```
 
-* drop-in replacement for:
+* drop-in replacements for:
   * `bot.send_message_parsed(conversation, html, context=None)`
   * `bot.send_html_to_conversation(conversation_id, html, context=None)` 
   * `bot.send_message_segments(conversation, segments, context=None, image_id=None)`
-  * `bot.send_message(conversation, text, context=None)`
 * parameters:
   * supply target `conversation id` or Hangups [Conversation](https://github.com/tdryer/hangups/blob/c436f4fa0489a4a9ce5a8e94d06ea4568ecb010c/hangups/conversation.py#L12)
   * message can be `<string>` or list of [ChatMessageSegment](https://github.com/tdryer/hangups/blob/f06b19d12be07a3acce066b92ea3c35ac23024cd/hangups/conversation_event.py#L51)
     * `<string>` can contain simple html formatting and basic markdown
+      * **special note**: **`bot.send_message()`** sends any string-based messages as plain-text (without html and markdown parsing) by default for historical reasons - standard parsing behaviour can be [switched on with the `context` parameter](Message-Sending#toggle-html-and-markdown-messages)
     * `None` can be supplied if there is an `image_id`
   * use optional `context` to [supply additional instructions and/or metadata](Message-Sending#the-context-parameter)
   * supply optional `image_id` if an image uploaded previously with `bot._client.upload_image()`
@@ -123,6 +130,21 @@ context["history"] = False # force history OFF for current message
 ```
 
 This only works for the single message being sent - it does not change the global OTR flag for a chat.
+
+## toggle HTML and Markdown messages
+
+```python
+context["parser"] = True # parse HTML and Markdown
+context["parser"] = False # send message as plain-text
+```
+
+For historical reasons, `send_message()` sends messages as plain-text by default. HTML/Markdown parsing can be forced on by overriding the default `context`:
+
+```
+send_message(conv_id, message, context={ "parser": True })
+```
+
+All other modern message sending functions have HTML and Markdown parsing switched on by default.
 
 ---
 
