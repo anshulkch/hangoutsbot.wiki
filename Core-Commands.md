@@ -72,3 +72,9 @@ Please see: [Permamem Diagnostics & Repair Commands](Permanent-Memory#permamem-d
 Registered in system plugin: `commands.tagging`
 
 Please see: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
+
+# Logger to Chat Commands
+
+Registered in system plugin: `commands.loggertochat`
+
+Please see: [commands list](https://github.com/hangoutsbot/hangoutsbot/wiki/Logging-to-Chat-Message#commands)
