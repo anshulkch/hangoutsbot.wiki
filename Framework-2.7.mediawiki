@@ -2,4 +2,4 @@
 
 == Bot Administrators ==
 
-* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] is now defaulted ON (re: #202, 76c9848)
+* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from DEFAULT OFF to DEFAULT ON. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. `/bot help`) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
