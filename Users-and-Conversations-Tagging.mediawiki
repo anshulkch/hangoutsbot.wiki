@@ -39,6 +39,11 @@ This section lists common tasks that can be performed with tag-related <code>/bo
     convuser
     AAAAAAAAAAAAAAAAAAAAAAAAAA|100000000000000000000
     user-tag-in-conv
+/bot tagset
+    convuser
+    AAAAAAAAAAAAAAAAAAAAAAAAAA|*
+    all-users-in-this-conv
+
 ```
 
 === remove single tag ===
