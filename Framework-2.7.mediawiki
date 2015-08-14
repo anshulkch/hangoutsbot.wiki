@@ -4,11 +4,11 @@
 
 * [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
 * Faster and more responsive '''<code>aiohttp.web</code>-based sinks''':
+** '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange
+** '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request
+** '''Google Scripts''' sink upgraded to use new sinks
 ** The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible <code>sinks.generic.AsyncMessagePoster</code> - this a drop-in replacement for any configured sink module in <code>config["jsonrpc"]</code>
 **: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
-** **Slack** plugin upgraded to use new sinks
-** **API** plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request
-** **Google Scripts** sink upgraded to use new sinks
 
 == Developers ==
 
