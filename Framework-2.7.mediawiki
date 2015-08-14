@@ -1,0 +1,5 @@
+'''Release Status: Pending, by 2015-08-16'''
+
+== Bot Administrators ==
+
+* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] is now defaulted ON (re: #202, 76c9848)
