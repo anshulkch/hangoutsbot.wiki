@@ -1,5 +1,10 @@
-'''Release Status: Pending, by 2015-08-16'''
+'''Release Status: In Staging, Estimated Release: 2015-08-16'''
 
 == Bot Administrators ==
 
-* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from DEFAULT OFF to DEFAULT ON. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. `/bot help`) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
+* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. `/bot help`) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
+* The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible <code>sinks.generic.AsyncMessagePoster</code> - this a drop-in replacement for any configured sink module in <code>config["jsonrpc"]</code>
+
+== Developers ==
+
+TBD
