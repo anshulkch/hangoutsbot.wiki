@@ -7,7 +7,7 @@
 ** '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - **does not require reconfiguration**
 ** '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - **does not require reconfiguration**
 ** '''Google Scripts''' sink upgraded to use new sinks  - **does not require reconfiguration**
-** The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible <code>sinks.generic.AsyncMessagePoster</code> - this a drop-in replacement for any configured sink module in <code>config["jsonrpc"]</code> - essentially just copy and replace the text in your <code>config.json</code> and restart the bot
+** The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible '''<code>sinks.generic.AsyncMessagePoster</code>''' - this a '''drop-in replacement''' for any configured sink module in <code>config["jsonrpc"]</code>. Essentially, just copy and replace the text in your <code>config.json</code> and restart the bot.
 **: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
 
 == Developers ==
