@@ -11,7 +11,7 @@ Registered in system plugin: `commands.plugincontrol`
 * Bot outputs plugin details, filtered by the optional `<search string>`
 * Details include: plugin module name; list of register user, admin; registered handlers; and shared objects
   * **[ ver >= 2.7 ]** Also lists [tagged commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) if auto-registered via [`config["plugins.tags.auto-register"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) and/or the [plugin itself](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional). Does not include tags that were registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged). To see all tags that are associated with a command, use [`tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference%3A-User-and-Conversation-Tagging/#view-applicable-command-tags)
-* Note: The mobile Hangouts client may fail to display large lists properly. If you encounter this issue, try a partial search by providing a `<search string>` to narrow the results list.
+* Note: The mobile Hangouts client may fail to display large lists properly. If you encounter this issue, try a partial search by providing a `<search string>` to narrow the results list, or use a desktop Hangouts client.
 
 ## load a plugin
 
