@@ -2,18 +2,39 @@
 
 == Bot Administrators ==
 
-* [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
-* Faster and more responsive '''<code>aiohttp.web</code>-based sinks''':
-** '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - ''does not require reconfiguration''
-** '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - ''does not require reconfiguration''
-** '''Google Scripts''' sink upgraded to use new sinks  - ''does not require reconfiguration''
-** The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible '''<code>sinks.generic.AsyncMessagePoster</code>''' - this a '''drop-in replacement''' for any configured sink module in <code>config["jsonrpc"]</code>. Essentially, just copy and replace the text in your <code>config.json</code> and restart the bot.
-**: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
-* '''Plugin Control Commands''' - experimental commands <code>/bot pluginload <plugin path></code>, <code>/bot pluginunload <plugin path></code> and <code>/bot pluginreload <plugin path></code> are now available to make plugin testing easier - bot restart is no longer required when temporarily loading/unloading plugins.
-** These commands do not change your <code>config["plugins"]</code> configuration, and thus any changes will not be reflected at the next bot restart. 
-** As of 2.7, all first-party plugins have been upgraded to use the new <code>aiohttp.web</code>-based sinks and <code>asyncio.tasks</code> features - this makes all the base plugins compatible with plugin control commands.
-** Custom third-party plugins that uses the threaded model are incompatible with plugin control commands and cannot be unloaded/reloaded - this is due a platform limitation. Please notify the plugin developer if you would like to have them implement support for these functions.
+=== bot will auto-create 1-to-1s ===
+
+[[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
+
+=== faster and more responsive sinks ===
+
+* '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - ''does not require reconfiguration''
+* '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - ''does not require reconfiguration''
+* '''Google Scripts''' sink upgraded to use new sinks  - ''does not require reconfiguration''
+* The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible '''<code>sinks.generic.AsyncMessagePoster</code>''' - this a '''drop-in replacement''' for any configured sink module in <code>config["jsonrpc"]</code>. Essentially, just copy and replace the text in your <code>config.json</code> and restart the bot.
+*: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
+
+=== dynamically load/unload plugins ===
+
+'''Plugin Control Commands''' - experimental commands <code>/bot pluginload <plugin path></code>, <code>/bot pluginunload <plugin path></code> and <code>/bot pluginreload <plugin path></code> are now available to make plugin testing easier - bot restart is no longer required when temporarily loading/unloading plugins.
+* These commands do not change your <code>config["plugins"]</code> configuration, and thus any changes will not be reflected at the next bot restart. 
+* As of 2.7, all first-party plugins have been upgraded to use the new <code>aiohttp.web</code>-based sinks and <code>asyncio.tasks</code> features - this makes all the base plugins compatible with plugin control commands.
+* Custom third-party plugins that uses the threaded model are incompatible with plugin control commands and cannot be unloaded/reloaded - this is due to platform limitations. Please notify the plugin developer if you would like to have them implement support for these functions.
 
 == Developers ==
 
-TBD
+=== deprecation ===
+
+=== unified conversation and user tagging system ===
+
+=== single-threaded parallelism ===
+
+Framework 2.7 officially introduces the following features to eliminate the threading requirements for web-listeners and long-running tasks:
+* long-running <code>asyncio.task</code>
+** A long-running function can be decorated with <code>@asyncio.coroutine</code> and supplied to  <code>plugins.register_asyncio_task(coroutine_function, [<extra arguments>])</code> - a reference to <code>bot</code> is always the first argument passed to the coroutine.
+** The [https://github.com/hangoutsbot/hangoutsbot/blob/e6dd08d212f18385a4bb892aad06dc698e9a7153/hangupsbot/plugins/botalive.py#L35 latest source code] for the [[Botalive-Plugin|'''BotAlive plugin''']] can used as a reference for implementing this feature - this plugin [https://github.com/hangoutsbot/hangoutsbot/blob/591c6b9899021721022810256eb1ad4fa7540bbf/hangupsbot/plugins/botalive.py#L14 previously used threads], so it can also serve as an upgrade guide.
+* <code>aiohttp.web</code>-based sinks
+
+=== python logging facilities ===
+
+In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the [[Logger-to-Chat-Message'''|Logger to Chat Message''']] feature that allows redirection of specific log messages from different modules to be redirected to a Hangouts conversation.
