@@ -36,7 +36,7 @@ Access to specific commands can be granted and removed via the conversations and
 ** <code>bot.send_html_to_user()</code> - replace with '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
 ** <code>send_html_to_user_or_conversation</code> - replace with combination of '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]''' and '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
 * The [[Plugin-Authoring-(2.3.4-and-below)|**Pre-2.4 Plugin Pattern**]] is **hard-deprecated** and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
-** '''PLUGIN DEVELOPERS: [Please migrate](https://github.com/hangoutsbot/hangoutsbot/wiki/Migrating-Pre-2.4-Plugins)'''
+** '''PLUGIN DEVELOPERS: Please [[Migrating-Pre-2.4-Plugins|migrate plugins]] that are older than the 2.4 pattern.'''
 
 === tools for testing ===
 
