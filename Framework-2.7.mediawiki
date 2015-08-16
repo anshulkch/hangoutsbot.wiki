@@ -89,7 +89,11 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 
 === HTML Response via API Plugin ===
 
-The new API plugin supports the return of a custom html-formatted response from commands that support it. The command must <code>return</code> a suitable response to be sent to the remote client. To add support, add the following line <code>return { "api.response" : "<content>" }</code> just after the command completes. Further examples are available in this [https://github.com/hangoutsbot/hangoutsbot/commit/32542ee013725e24168a33b481384d8017c75326 code diff].
+The new API plugin supports the return of a custom html-formatted response from commands that support it. The command must <code>return</code> a suitable response to be sent to the remote client. As shown in this [https://github.com/hangoutsbot/hangoutsbot/commit/32542ee013725e24168a33b481384d8017c75326 code diff], add the line after the command completes:
+<pre>
+return { "api.response" : "<content>" }
+</pre>
+
 
 === Documentation ===
 
