@@ -87,6 +87,10 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 ** '''Google Script Sink''' - [https://github.com/hangoutsbot/hangoutsbot/commit/4d623bd12158db2491797cac7fbcf4af40e459ae code diff]
 ** The '''<code>webbridge</code> library''' - [https://github.com/hangoutsbot/hangoutsbot/commit/376dc6148635b5e091e27dcf13115ea5762bc8ee code diff]
 
+=== HTML Response via API Plugin ===
+
+The new API plugin supports the return of a custom html-formatted response from commands that support it. The command must <code>return</code> a suitable response to be sent to the remote client. To add support, add the following line <code>return { "api.response" : "<content>" }</code> just after the command completes. Further examples are available in this [https://github.com/hangoutsbot/hangoutsbot/commit/32542ee013725e24168a33b481384d8017c75326 code diff].
+
 === Documentation ===
 
 Some pages on the wiki has been renamed, and/or converted into MediaWiki format (which has auto-generated TOCs). please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
