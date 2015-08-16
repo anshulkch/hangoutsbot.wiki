@@ -2,7 +2,7 @@
 
 '''Related Pull Request: https://github.com/hangoutsbot/hangoutsbot/pull/300'''
 
-: This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the [https://github.com/hangoutsbot/hangoutsbot/pull/300 related pull request].
+This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the [https://github.com/hangoutsbot/hangoutsbot/pull/300 related pull request].
 
 == Bot Administrators ==
 
@@ -28,6 +28,10 @@ Access to specific commands can be granted and removed via the conversations and
 * These commands do not change your <code>config["plugins"]</code> configuration, and thus any changes will not be reflected at the next bot restart. 
 * As of 2.7, all first-party plugins have been upgraded to use the new <code>aiohttp.web</code>-based sinks and <code>asyncio.tasks</code> features - this makes all the base plugins compatible with plugin control commands.
 * Custom third-party plugins that uses the threaded model are incompatible with plugin control commands and cannot be unloaded/reloaded - this is due to platform limitations. Please notify the plugin developer if you would like to have them implement support for these functions.
+
+=== Various Plugins and Sinks Enhancements ===
+
+Please see the '''Plugins and Sinks''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
 
 == Developers ==
 
@@ -77,4 +81,4 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 
 === Documentation ===
 
-Some pages on the wiki has been renamed, please refer to the documentation section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
+Some pages on the wiki has been renamed, please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
