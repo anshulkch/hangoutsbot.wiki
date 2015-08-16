@@ -4,11 +4,15 @@
 
 * [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
 * Faster and more responsive '''<code>aiohttp.web</code>-based sinks''':
-** '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - **does not require reconfiguration**
-** '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - **does not require reconfiguration**
-** '''Google Scripts''' sink upgraded to use new sinks  - **does not require reconfiguration**
+** '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - ''does not require reconfiguration''
+** '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - ''does not require reconfiguration''
+** '''Google Scripts''' sink upgraded to use new sinks  - ''does not require reconfiguration''
 ** The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible '''<code>sinks.generic.AsyncMessagePoster</code>''' - this a '''drop-in replacement''' for any configured sink module in <code>config["jsonrpc"]</code>. Essentially, just copy and replace the text in your <code>config.json</code> and restart the bot.
 **: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
+* '''Plugin Control Commands''' - experimental commands <code>/bot pluginload <plugin path></code>, <code>/bot pluginunload <plugin path></code> and <code>/bot pluginreload <plugin path></code> are now available to make plugin testing easier - bot restart is no longer required when temporarily loading/unloading plugins.
+** These commands do not change your <code>config["plugins"]</code> configuration, and thus any changes will not be reflected at the next bot restart. 
+** As of 2.7, all first-party plugins have been upgraded to use the new <code>aiohttp.web</code>-based sinks and <code>asyncio.tasks</code> features - this makes all the base plugins compatible with plugin control commands.
+** Custom third-party plugins that uses the threaded model are incompatible with plugin control commands and cannot be unloaded/reloaded - this is due a platform limitation. Please notify the plugin developer if you would like to have them implement support for these functions.
 
 == Developers ==
 
