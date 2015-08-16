@@ -41,12 +41,7 @@ Registered in system plugin: `commands.basic`
 
 ## display plugin info
 
-`plugininfo [<search string>]`
-
-* This command is usually available only to admins
-* Bot outputs plugin details, filtered by the optional `<search string>`
-* Details include: plugin module name; list of register user, admin; registered handlers; and shared objects
-  * **[ ver >= 2.7 ]** Also lists [tagged commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Access-Control-with-Tags) if auto-registered via [`config["plugins.tags.auto-register"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#pluginstagsauto-register) and/or the [plugin itself](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring-(2.4-and-above)#tags-registration-optional). Does not include tags that were registered via [`config["commands_tagged"]`](https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commands_tagged). To see all tags that are associated with a command, use [`tagscommand`](https://github.com/hangoutsbot/hangoutsbot/wiki/Reference%3A-User-and-Conversation-Tagging/#view-applicable-command-tags)
+Moved to [Plugin Control Commands](Plugin-Control-Commands#display-plugin-info)
 
 ## getting bot version
 
@@ -61,20 +56,26 @@ Registered in system plugin: `commands.convid`
 
 Please see: [CONVID Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/CONVID-Commands)
 
+# Logger to Chat Message Commands
+
+Registered in system plugin: `commands.loggertochat`
+
+Please see: [commands list](https://github.com/hangoutsbot/hangoutsbot/wiki/Logger-to-Chat-Message#commands)
+
 # Permamem Commands
 
 Registered in system plugin: `commands.permamem`
 
 Please see: [Permamem Diagnostics & Repair Commands](Permanent-Memory#permamem-diagnostics--repair)
 
+# Plugin Control Commands
+
+Registered in system plugin: `commands.plugincontrol`
+
+Please see: [Plugin Control Commands](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Control-Commands)
+
 # Tagging Commands
 
 Registered in system plugin: `commands.tagging`
 
 Please see: [Basic Tag Manipulation](Users-and-Conversations-Tagging#basic-tag-manipulation)
-
-# Logger to Chat Message Commands
-
-Registered in system plugin: `commands.loggertochat`
-
-Please see: [commands list](https://github.com/hangoutsbot/hangoutsbot/wiki/Logger-to-Chat-Message#commands)
