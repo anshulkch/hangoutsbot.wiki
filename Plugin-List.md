@@ -88,10 +88,7 @@ Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 * **_example_memory**: demonstrates bot per-user and per-conversation memory
 * **_example_printrenames**: outputs conversation rename events to console
 * **_example_watchmembers**: outputs group membership changes i.e. users joining and leaving to console
-* **_example_webbridge**: simple web-bridge that implements an incoming request listener with
-  [BaseBotRequestHandler]
-    (BaseBotRequestHandler-Class)
-  and an outgoing message handler (outputs to console)
+* **_example_webbridge**: simple web-bridge that implements an incoming request listener with [BaseBotRequestHandler](BaseBotRequestHandler-Class) and an outgoing message handler (outputs to console)
 
 # Unit-test Plugins
 
@@ -100,19 +97,19 @@ Unit-test plugins are used to test key framework features. They are also suitabl
 
 Note: Plugin names that start with an underscore (`_`) are disabled on startup.
 
-* **[ ver < 2.7 ]** [**unittest_convmem**](Permanent-Memory#permamem-diagnostics--repair): 
-  helper plugin for [permanent conversation memory]
-  (Permanent-Memory)
-* **[ ver < 2.7 ]** [**unittest_tags**]
-  (Users-and-Conversations-Tagging#basic-tag-manipulation)
-  helper plugin for [users and conversations tagging]
-  (Users-and-Conversations-Tagging)
-* **unittest_geticon**: uses hangouts `contact/getentitybyid` API query to retrieve photo url of user
-* **unittest_reprocessor**: test hidden message context and processing
-* **_unittest_memory**: low-level test function for `bot.memory`
-  **WARNING: enabling and using this plugin can result in memory corruption!**
-* **_unittest_shutup**: test sending handler priority and suppression. 
-  **WARNING: enabling this blocks all bot messages!**
-* **unittest_statusevents** - demonstrates watermark and typing handlers, 
-  output latest read state (watermark) of users and their active typing status
-  to console/`stdout`
+* **`[ver<2.7]`** [**unittest_convmem**](Permanent-Memory#permamem-diagnostics--repair)
+  * helper plugin for [permanent conversation memory](Permanent-Memory)
+* **`[ver<2.7]`** [**unittest_tags**](Users-and-Conversations-Tagging#basic-tag-manipulation) 
+  * helper plugin for [users and conversations tagging](Users-and-Conversations-Tagging)
+* **`[ver<2.7]`** **unittest_geticon**; **`[ver>=2.7]`** **_unittest_geticon**
+  * uses hangouts `contact/getentitybyid` API query to retrieve photo url of user
+* **`[ver<2.7]`** **unittest_reprocessor**; **`[ver>=2.7]`** **_unittest_reprocessor**
+  * test hidden message context and processing
+* **_unittest_memory**
+  * low-level test function for `bot.memory`
+  * **WARNING: enabling and using this plugin can result in memory corruption!**
+* **_unittest_shutup**
+  * test sending handler priority and suppression 
+  * **WARNING: enabling this blocks all bot messages!**
+* **`[ver<2.7]`** **unittest_statusevents**; **`[ver>=2.7]`** **unittest_statusevents**
+  * demonstrates watermark and typing handlers, output latest read state (watermark) of users and their active typing status to console/`stdout`
