@@ -42,10 +42,9 @@
 * [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-a82ecfd84dd77ca814d31fd3ccc492f8R8 <code>AsyncMessagePoster</code>] is a drop-in replacement for bots running <code>SimpleMessagePoster</code> via <code>config["jsonrpc"]</code>. In 2.7, it is now the default sample sink as well in the base [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-86a15fd5cf8cb8d4a8bfd528c2adf685R25 <code>config.json</code>].
 * Other updates and examples: 
 ** '''Slack''' - [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-09d3d9453cd9f07a6a46095450b3d6b3 code diff]
-** '''API''' - [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-fefb6a2a03e6cde90f3eca342917fab4 diff]
+** '''API''' - [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-fefb6a2a03e6cde90f3eca342917fab4 code diff]
 ** '''Google Script Sink''' - [https://github.com/hangoutsbot/hangoutsbot/commit/4d623bd12158db2491797cac7fbcf4af40e459ae code diff]
-** The '''<code>webbridge</code> library''' -[https://github.com/hangoutsbot/hangoutsbot/commit/376dc6148635b5e091e27dcf13115ea5762bc8ee code diff]
-*** Note: The '''Hubot plugin''' uses this library and required no changes
+** The '''<code>webbridge</code> library''' - [https://github.com/hangoutsbot/hangoutsbot/commit/376dc6148635b5e091e27dcf13115ea5762bc8ee code diff]
 
 === python logging facilities ===
 
