@@ -52,7 +52,7 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 
 === System Plugins ===
 
-[[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins.
+[[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins. [[Permanent-Memory#permamem-diagnostics--repair|Permamem]] and [[Users-and-Conversations-Tagging#basic-tag-manipulation|Tagging]] functionality has been is now an integral part of the framework.
 
 === Testing Tools ===
 
