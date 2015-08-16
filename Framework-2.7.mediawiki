@@ -31,7 +31,7 @@ Access to specific commands can be granted and removed via the conversations and
 
 === users and conversations tagging ===
 
-Framework 2.7 officially introduces the functionality and commands for [[Users-and-Conversations-Tagging]]
+Framework 2.7 officially introduces the functionality and commands for [[Users and Conversations Tagging]]
 
 === single-threaded parallelism ===
 
