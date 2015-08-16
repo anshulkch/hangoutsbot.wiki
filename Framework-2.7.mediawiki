@@ -2,15 +2,15 @@
 
 == Bot Administrators ==
 
-=== access control with tags ===
+=== Access Control with Tags ===
 
 Access to specific commands can be granted and removed via the conversations and users tagging functions. A much more detailed explanation of this feature is available at [[Access-Control-with-Tags|Access Control with Tags]]
 
-=== bot will auto-create 1-to-1s ===
+=== Bot will Auto-create Private Channels ===
 
 [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
 
-=== faster and more responsive sinks ===
+=== Faster and More Responsive Sinks ===
 
 * '''Slack''' plugin upgraded to use new sinks, featuring near-real-time message exchange - ''does not require reconfiguration''
 * '''API''' plugin upgraded to use new sinks and support return of command output `/bot ping`, `/bot convfilter` and `/bot convusers` directly from the web request  - ''does not require reconfiguration''
@@ -18,7 +18,7 @@ Access to specific commands can be granted and removed via the conversations and
 * The <code>sinks.generic.SimpleMessagePoster</code> sink is now superseded by the faster and more flexible '''<code>sinks.generic.AsyncMessagePoster</code>''' - this a '''drop-in replacement''' for any configured sink module in <code>config["jsonrpc"]</code>. Essentially, just copy and replace the text in your <code>config.json</code> and restart the bot.
 *: The older <code>sinks.generic.SimpleMessagePoster</code> will continue to work but will '''no longer be officially supported'''
 
-=== dynamically load/unload plugins ===
+=== Dynamically Load/Unload Plugins ===
 
 '''Plugin Control Commands''' - experimental commands <code>/bot pluginload <plugin path></code>, <code>/bot pluginunload <plugin path></code> and <code>/bot pluginreload <plugin path></code> are now available to make plugin testing easier - bot restart is no longer required when temporarily loading/unloading plugins.
 * These commands do not change your <code>config["plugins"]</code> configuration, and thus any changes will not be reflected at the next bot restart. 
@@ -27,7 +27,7 @@ Access to specific commands can be granted and removed via the conversations and
 
 == Developers ==
 
-=== deprecation ===
+=== Deprecation Notices ===
 
 * The following '''[[Message-Sending|Message Sending]]''' functions are '''soft-deprecated''' and will raise <code>[DEPRECATED]</code> DEBUG notices in the log if they are used:
 ** <code>bot.send_message_parsed()</code>, <code>bot.send_message_segments()</code>, <code>bot.send_html_to_conversation()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
@@ -38,28 +38,28 @@ Access to specific commands can be granted and removed via the conversations and
 * The [[Plugin-Authoring-(2.3.4-and-below)|**Pre-2.4 Plugin Pattern**]] is **hard-deprecated** and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
 ** '''PLUGIN DEVELOPERS: Please [[Migrating-Pre-2.4-Plugins|migrate plugins]] that are older than the 2.4 pattern.'''
 
-=== tools for testing ===
+=== Testing Tools ===
 
 The introduction of '''plugin control commands''' allows developers to dynamically load and unload plugins while the bot is running. This can be used to test plugins without having to restart the bot.
 
-==== python logging facilities ====
+==== Usage of Python Logging Facilities ====
 
 In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the '''[[Logger-to-Chat-Message|Logger to Chat Message]]''' feature that allows redirection of specific log messages from different modules to be redirected to a Hangouts conversation.
 
-=== users and conversations tagging ===
+=== Users and Conversations Tagging ===
 
 The new framework officially introduces the functionality and commands for [[Users and Conversations Tagging]]
 
-=== single-threaded parallelism ===
+=== Single-threaded Parallelism ===
 
 The new framework introduces more <code>asyncio</code>-friendly mechanisms for implementing web listeners and scheduled tasks.
 
-==== long-running asyncio.task ====
+==== Long-running asyncio.task ====
 
 * A long-running function can be decorated with <code>@asyncio.coroutine</code> and supplied to  <code>plugins.register_asyncio_task(coroutine_function, [<extra arguments>])</code> - a reference to <code>bot</code> is always the first argument passed to the coroutine.
 * The [https://github.com/hangoutsbot/hangoutsbot/blob/e6dd08d212f18385a4bb892aad06dc698e9a7153/hangupsbot/plugins/botalive.py#L35 latest source code] for the '''[[Botalive-Plugin|BotAlive plugin]]''' can used as a reference for implementing this feature - this plugin [https://github.com/hangoutsbot/hangoutsbot/blob/591c6b9899021721022810256eb1ad4fa7540bbf/hangupsbot/plugins/botalive.py#L14 previously used threads], so it can also serve as an upgrade guide.
 
-==== aiohttp.web-based sinks ====
+==== aiohttp.web-based Sinks ====
 
 * Previously, [https://github.com/hangoutsbot/hangoutsbot/blob/e89ff254ccaf36813a0a32dc0a7381aa878ca929/hangupsbot/sinks/base_bot_request_handler.py#L11 <code>BaseBotRequestHandler</code>] was the de-facto standard class to inherit from to implement a sink. It relied on a threaded web-server model to implement http listeners to receive incoming request. The interaction between the <code>asyncio</code> event loop and threads made this a slow (1-2 seconds) process per request. This is resolved via the drop-in replacement [https://github.com/hangoutsbot/hangoutsbot/blob/e89ff254ccaf36813a0a32dc0a7381aa878ca929/hangupsbot/sinks/base_bot_request_handler.py#L127 <code>AsyncRequestHandler</code>] which runs in the same event loop as the bot, making request processing much more responsive.
 * The calling convention differs slightly, whereas old request handlers based on <code>BaseBotRequestHandler</code> relied on the [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-978eca6b160200863f9de580e66a3719R83 <code>threadmanager</code> and <code>start_listening</code>], a customised request handler class that inherits from <code>AsyncRequestHandler</code> simply needs to be passed to [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-978eca6b160200863f9de580e66a3719R72 <code>aiohttp_start</code>]
