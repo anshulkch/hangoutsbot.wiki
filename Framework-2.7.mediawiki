@@ -29,11 +29,25 @@ Access to specific commands can be granted and removed via the conversations and
 
 === deprecation ===
 
+* The following '''[[Message-Sending|Message Sending]]''' functions are '''soft-deprecated''' and will raise <code>[DEPRECATED]</code> DEBUG notices in the log if they are used:
+** <code>bot.send_message_parsed()</code>, <code>bot.send_message_segments()</code>, <code>bot.send_html_to_conversation()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
+* The following '''[[Message-Sending|Message Sending]]''' functions are **hard-deprecated** and will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used:
+** <code>bot.external_send_message()</code>, <code>bot.external_send_message_parsed()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
+** <code>bot.send_html_to_user()</code> - replace with '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
+** <code>send_html_to_user_or_conversation</code> - replace with combination of '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]''' and '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
+* The [[Plugin-Authoring-(2.3.4-and-below)|**Pre-2.4 Plugin Pattern**]] is **hard-deprecated** and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
+** '''PLUGIN DEVELOPERS: [Please migrate](https://github.com/hangoutsbot/hangoutsbot/wiki/Migrating-Pre-2.4-Plugins)'''
+
+=== tools for testing ===
+
+The introduction of '''plugin control commands''' allows developers to dynamically load and unload plugins while the bot is running. This can be used to test plugins without having to restart the bot.
 === users and conversations tagging ===
 
-Framework 2.7 officially introduces the functionality and commands for [[Users and Conversations Tagging]]
+The new framework officially introduces the functionality and commands for [[Users and Conversations Tagging]]
 
 === single-threaded parallelism ===
+
+The new framework introduces more <code>asyncio</code>-friendly mechanisms for implementing web listeners and scheduled tasks.
 
 ==== long-running asyncio.task ====
 
