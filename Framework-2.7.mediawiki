@@ -6,6 +6,10 @@ This page summarises the most important changes that are implemented in Framewor
 
 == Bot Administrators ==
 
+=== Core Commands ===
+
+Bots always come with a default set of [[Core-Commands|Core Commands]]
+
 === Access Control with Tags ===
 
 Access to specific commands can be granted and removed via the conversations and users tagging functions. A much more detailed explanation of this feature is available at [[Access-Control-with-Tags|Access Control with Tags]]
@@ -45,6 +49,10 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 ** <code>send_html_to_user_or_conversation</code> - replace with combination of '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]''' and '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
 * The [[Plugin-Authoring-(2.3.4-and-below)|**Pre-2.4 Plugin Pattern**]] is **hard-deprecated** and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
 ** '''PLUGIN DEVELOPERS: Please [[Migrating-Pre-2.4-Plugins|migrate plugins]] that are older than the 2.4 pattern.'''
+
+=== System Plugins ===
+
+[[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins.
 
 === Testing Tools ===
 
