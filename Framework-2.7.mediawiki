@@ -29,7 +29,7 @@ Access to specific commands can be granted and removed via the conversations and
 * As of 2.7, all first-party plugins have been upgraded to use the new <code>aiohttp.web</code>-based sinks and <code>asyncio.tasks</code> features - this makes all the base plugins compatible with plugin control commands.
 * Custom third-party plugins that uses the threaded model are incompatible with plugin control commands and cannot be unloaded/reloaded - this is due to platform limitations. Please notify the plugin developer if you would like to have them implement support for these functions.
 
-=== Various Plugins and Sinks Enhancements ===
+=== Plugins and Sinks Enhancements ===
 
 Please see the '''Plugins and Sinks''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
 
