@@ -48,4 +48,4 @@
 
 === python logging facilities ===
 
-In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the [[Logger-to-Chat-Message'''|Logger to Chat Message''']] feature that allows redirection of specific log messages from different modules to be redirected to a Hangouts conversation.
+In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the '''[[Logger-to-Chat-Message|Logger to Chat Message]]''' feature that allows redirection of specific log messages from different modules to be redirected to a Hangouts conversation.
