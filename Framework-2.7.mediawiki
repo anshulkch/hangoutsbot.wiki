@@ -2,6 +2,10 @@
 
 == Bot Administrators ==
 
+=== access control with tags ===
+
+Access to specific commands can be granted and removed via the conversations and users tagging functions. A much more detailed explanation of this feature is available at [[Access-Control-with-Tags|Access Control with Tags]]
+
 === bot will auto-create 1-to-1s ===
 
 [[Configuration#autocreate1to1|<code>config["autocreate-1to1"</code>]] has been changed from default off to default on. Plugins (e.g. '''mentions''', '''subscribe''') and some commands (e.g. <code>/bot help</code>) that rely on creating private chat channels will now ```automatically create new hangouts``` when required. Users can always <code>/bot optout</code> (as usual) or you can configure the bot to its older behaviour by setting <code>"autocreate-1to1": false</code> in <code>config.json</code>
@@ -25,14 +29,16 @@
 
 === deprecation ===
 
-=== unified conversation and user tagging system ===
+=== users and conversations tagging ===
+
+Framework 2.7 officially introduces the functionality and commands for [Users-and-Conversations-Tagging]
 
 === single-threaded parallelism ===
 
 ==== long-running asyncio.task ====
 
 * A long-running function can be decorated with <code>@asyncio.coroutine</code> and supplied to  <code>plugins.register_asyncio_task(coroutine_function, [<extra arguments>])</code> - a reference to <code>bot</code> is always the first argument passed to the coroutine.
-* The [https://github.com/hangoutsbot/hangoutsbot/blob/e6dd08d212f18385a4bb892aad06dc698e9a7153/hangupsbot/plugins/botalive.py#L35 latest source code] for the [[Botalive-Plugin|'''BotAlive plugin''']] can used as a reference for implementing this feature - this plugin [https://github.com/hangoutsbot/hangoutsbot/blob/591c6b9899021721022810256eb1ad4fa7540bbf/hangupsbot/plugins/botalive.py#L14 previously used threads], so it can also serve as an upgrade guide.
+* The [https://github.com/hangoutsbot/hangoutsbot/blob/e6dd08d212f18385a4bb892aad06dc698e9a7153/hangupsbot/plugins/botalive.py#L35 latest source code] for the '''[[Botalive-Plugin|BotAlive plugin]]''' can used as a reference for implementing this feature - this plugin [https://github.com/hangoutsbot/hangoutsbot/blob/591c6b9899021721022810256eb1ad4fa7540bbf/hangupsbot/plugins/botalive.py#L14 previously used threads], so it can also serve as an upgrade guide.
 
 ==== aiohttp.web-based sinks ====
 
