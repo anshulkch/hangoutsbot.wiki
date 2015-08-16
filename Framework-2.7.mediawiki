@@ -2,7 +2,7 @@
 
 '''Related Pull Request: https://github.com/hangoutsbot/hangoutsbot/pull/300'''
 
-: This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the related pull request.
+: This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the [https://github.com/hangoutsbot/hangoutsbot/pull/300 related pull request].
 
 == Bot Administrators ==
 
@@ -74,3 +74,7 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 ** '''API''' - [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-fefb6a2a03e6cde90f3eca342917fab4 code diff]
 ** '''Google Script Sink''' - [https://github.com/hangoutsbot/hangoutsbot/commit/4d623bd12158db2491797cac7fbcf4af40e459ae code diff]
 ** The '''<code>webbridge</code> library''' - [https://github.com/hangoutsbot/hangoutsbot/commit/376dc6148635b5e091e27dcf13115ea5762bc8ee code diff]
+
+=== Documentation ===
+
+Some pages on the wiki has been renamed, please refer to the documentation section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
