@@ -89,4 +89,4 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 
 === Documentation ===
 
-Some pages on the wiki has been renamed, please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
+Some pages on the wiki has been renamed, and/or converted into MediaWiki format (which has auto-generated TOCs). please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
