@@ -31,7 +31,7 @@ Access to specific commands can be granted and removed via the conversations and
 
 * The following '''[[Message-Sending|Message Sending]]''' functions are '''soft-deprecated''' and will raise <code>[DEPRECATED]</code> DEBUG notices in the log if they are used:
 ** <code>bot.send_message_parsed()</code>, <code>bot.send_message_segments()</code>, <code>bot.send_html_to_conversation()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
-* The following '''[[Message-Sending|Message Sending]]''' functions are **hard-deprecated** and will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used:
+* The following '''[[Message-Sending|Message Sending]]''' functions are '''hard-deprecated''' and will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used:
 ** <code>bot.external_send_message()</code>, <code>bot.external_send_message_parsed()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
 ** <code>bot.send_html_to_user()</code> - replace with '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
 ** <code>send_html_to_user_or_conversation</code> - replace with combination of '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]''' and '''[[Message-Sending#messaging-user-via-1-to-1|<code>bot.coro_send_to_user()</code>]]'''
