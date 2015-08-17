@@ -37,7 +37,7 @@ The rest of this page documents how to setup integration with GitLab. The instru
 
 # GitLab Users: Web Hook Sink/Receiver
 
-Note: All obsolete documentation has been removed from this section.
+**Note: Obsolete documentation has been removed from this section.**
 
 This sink has been updated for bot framework 2.7 and above - please see the updated documentation for:
 * [GitLab Web Hook Sink](GitLab-Web-Hook-Sink)
