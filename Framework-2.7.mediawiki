@@ -102,7 +102,6 @@ The new API plugin supports the return of a custom html-formatted response from 
 return { "api.response" : "<content>" }
 </pre>
 
-
 === Documentation ===
 
 Some pages on the wiki has been renamed, and/or converted into MediaWiki format (which has auto-generated TOCs). please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
