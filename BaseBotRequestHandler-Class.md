@@ -1,5 +1,4 @@
-This is the method documentation for `BaseBotRequestHandler` class, which is the base class
-  used by [sinks](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)).
+This is the method documentation for `BaseBotRequestHandler` class, the base class used by [sinks](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above)). In bot version 2.7 and above, it is superseded by [`AsyncRequestHandler`](AsyncRequestHandler-Class) - a drop-in replacement class which is more flexible and has better response times.
 
 # Methods
 
