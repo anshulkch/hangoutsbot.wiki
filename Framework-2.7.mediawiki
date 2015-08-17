@@ -92,6 +92,10 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 ** '''API''' - [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-fefb6a2a03e6cde90f3eca342917fab4 code diff]
 ** '''Google Script Sink''' - [https://github.com/hangoutsbot/hangoutsbot/commit/4d623bd12158db2491797cac7fbcf4af40e459ae code diff]
 ** The '''<code>webbridge</code> library''' - [https://github.com/hangoutsbot/hangoutsbot/commit/376dc6148635b5e091e27dcf13115ea5762bc8ee code diff]
+** '''Github Push Listener''' -
+[https://github.com/hangoutsbot/hangoutsbot/commit/0fce5e9050aa56f8e77fc5145a734907e1bdabc9#diff-5232c19980ead3668e262697e1d58cba code diff]
+** '''GitLab Push Listener''' -
+[https://github.com/hangoutsbot/hangoutsbot/commit/0fce5e9050aa56f8e77fc5145a734907e1bdabc9#diff-cedf9ca0dfa55113ee00c6d3d0802163 code diff]
 
 === HTML Response via API Plugin ===
 
