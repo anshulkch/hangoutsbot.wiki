@@ -1,4 +1,4 @@
-'''Release Status: In Staging, Estimated Release: 2015-08-16/17'''
+'''Release Status: [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7 Released 2015-08-17 GMT+8]'''
 
 '''Related Pull Request: https://github.com/hangoutsbot/hangoutsbot/pull/300'''
 
