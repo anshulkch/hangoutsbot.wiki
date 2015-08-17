@@ -1,8 +1,8 @@
 Sinks allow the bot to receive external events in the form of JSON-based web requests.
 
-In **2.4** and **2.6**, sinks are based on [`BaseBotRequestHandler`](BaseBotRequestHandler-Class)([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L14)).
+In **Bot Version 2.4 - 2.6**, sinks are based on [`BaseBotRequestHandler`](BaseBotRequestHandler-Class)([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L14)).
 
-In **2.7** and above sinks are based on [`AsyncRequestHandler`](AsyncRequestHandler-Class) ([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L130)). Using this class is **highly-recommended**, as it is more responsive and flexible than `BaseBotRequestHandler`, which is still available in the code for backward-compatibility with older sinks.
+In **Bot Version 2.7** and above sinks are based on [`AsyncRequestHandler`](AsyncRequestHandler-Class) ([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L130)). Using this class is **highly-recommended**, as it is more responsive and flexible than `BaseBotRequestHandler`, which is still available in the code for backward-compatibility with older sinks.
 
 > The base class provides all the necessary functionality requires to create a simple sink. In fact, a new sink can easily be created just by [sub-classing the sink with no changes](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
 
@@ -25,7 +25,7 @@ There is also some **sink-specific** documentation - as of 2.7, all first-party 
        # add class method overrides here
    ```
 
-> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class) or [`AsyncRequestHandler` class reference](AsyncRequestHandler-Class)
+> For more information about overridable methods, please see the **`[2.4, 2.5, 2.6]`** [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class) or **`[2.7]`** [`AsyncRequestHandler` class reference](AsyncRequestHandler-Class)
 
 # Configuring Sinks
 
