@@ -29,4 +29,4 @@ The GitHub-compatible sink will post push messages into a Hangout
 
 4. While entering the above address, a "Disable SSL Verification" button will pop up at the bottom of the panel. If you are using a self-signed certificate, you will have to click this button or GitHub will not be able to send push notifications to your bot.
 5. Ensure the **Active** box is checked, and click **Add Webhook**
-6. If everything is correct, you will a notification on your bot log stating that it has received some "github zen" - essentially a random sentence that indicates that GitHub has successfully connected and sent a message.
+6. If everything is correct, you will see a message on your bot log stating that it has received some "github zen" - essentially a random sentence that indicates that GitHub has successfully connected and sent a message.
