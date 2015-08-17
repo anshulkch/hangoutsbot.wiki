@@ -58,7 +58,13 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 
 The introduction of '''[[Plugin-Control-Commands|Plugin Control Commands]]''' allows developers to dynamically load and unload plugins while the bot is running. This can be used to test plugins without having to restart the bot.
 
-==== Usage of Python Logging Facilities ====
+==== Customisable Python Logging ====
+
+You can override the default python logging handlers by specifying a customised [https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig logging configuration dictionary] in <code>config["logging.system"]</code>.
+
+A working example is provided [https://github.com/hangoutsbot/hangoutsbot/pull/324#issue-101278849 in this comment] on the original pull request.
+
+==== Redirection of Logs to Chat ====
 
 In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the '''[[Logger-to-Chat-Message|Logger to Chat Message]]''' feature that allows log messages from specific modules to be sent to Hangouts conversations as a message.
 
