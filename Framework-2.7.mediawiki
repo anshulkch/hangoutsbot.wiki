@@ -41,8 +41,9 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 
 == Developers ==
 
-=== Deprecation Notices ===
+=== Deprecation and Planned Obsolescence ===
 
+* '''No functions or features are obsoleted for this release'''
 * The following '''[[Message-Sending|Message Sending]]''' functions are '''soft-deprecated''' and will raise <code>[DEPRECATED]</code> DEBUG notices in the log if they are used:
 ** <code>bot.send_message_parsed()</code>, <code>bot.send_message_segments()</code>, <code>bot.send_html_to_conversation()</code> - replace with '''[[Message-Sending#messaging-arbitrary-conversation|<code>bot.coro_send_message()</code>]]'''
 * The following '''[[Message-Sending|Message Sending]]''' functions are '''hard-deprecated''' and will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used:
