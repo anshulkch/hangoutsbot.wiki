@@ -1,12 +1,14 @@
 Sinks allow the bot to receive external events in the form of JSON-based web requests.
 
-In 2.4 and above sinks are based on [`BaseBotRequestHandler`](BaseBotRequestHandler-Class)([source](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py))
+In 2.4 and above sinks are based on [`BaseBotRequestHandler`](BaseBotRequestHandler-Class)([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L14)).
 
-This base class provides all the necessary functionality requires to create a simple sink. In fact, a new sink can easily be created just by [sub-classing the sink with no changes](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
+In 2.7 and above sinks are based on [`AsyncRequestHandler`](AsyncRequestHandler-Class) ([source](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/base_bot_request_handler.py#L130)). Using this class is **highly-recommended**, as it is more responsive and flexible than `BaseBotRequestHandler`, which is still available in the code for backward-compatibility with older sinks.
+
+> The base class provides all the necessary functionality requires to create a simple sink. In fact, a new sink can easily be created just by [sub-classing the sink with no changes](https://github.com/nylonee/hangupsbot/blob/staging/hangupsbot/sinks/generic/__init__.py).
 
 This page contains general documentation for sink configuration and development.
 
-There is also some **sink-specific** documentation:
+There is also some **sink-specific** documentation - as of 2.7, all first-party sinks and plugins use `AsyncRequestHandler` as their base class to implement sinks:
 * [Google Script sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Google-Script-Sink)
 * [GitLab Webhook Sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver) - outdated, but still works
 
@@ -15,14 +17,14 @@ There is also some **sink-specific** documentation:
 1. Create a new sub-folder in the `hangupsbot/sinks/` folder
 2. Create an `__init__.py` file inside the sub-folder with the following base pattern:
    ```python
-   from sinks import BaseBotRequestHandler
+   from sinks import AsyncRequestHandler
 
-   class SimpleMessagePoster(BaseBotRequestHandler):
+   class AsyncMessagePoster(AsyncRequestHandler):
        # replace the classname with any valid name of your own choosing
        # add class method overrides here
    ```
 
-> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class)
+> For more information about overridable methods, please see the [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class) or [`AsyncRequestHandler` class reference](AsyncRequestHandler-Class)
 
 # Configuring Sinks
 
@@ -32,7 +34,7 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
 "jsonrpc":
     {
       "certfile": "/root/server.pem",
-      "module": "sinks.generic.SimpleMessagePoster",
+      "module": "sinks.generic.AsyncMessagePoster",
       "name": "127.0.0.1",
       "port": 9002
     }
@@ -45,7 +47,7 @@ In `config.json`, you can add the new sink to the `jsonrpc` key:
 
 # Testing & Debugging Sinks
 
-As of 2.4, all exceptions are logged into the bot log.
+As of 2.4 and above, all exceptions are logged into the bot log.
 
 There is also a set of [simple sink tests]
   (https://github.com/hangoutsbot/hangoutsbot/tree/staging/hangupsbot/tests)
@@ -53,7 +55,7 @@ There is also a set of [simple sink tests]
 
 ## [base-send.py](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/tests/base-send.py)
 
-A simple script that can be executed directly from the Python3 interpreter and used to send messages and an optional picture to sinks based on `BaseBotRequestHandler` such as [`sinks.generic.SimpleMessagePoster`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py)
+A simple script that can be executed directly from the Python3 interpreter and used to send messages and an optional picture to sinks based on either `BaseBotRequestHandler` such as [`sinks.generic.SimpleMessagePoster`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py#L4) or `[ver>=2.7]` `AsyncRequestHandler` such as [`sinks.generic.AsyncMessagePoster`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/generic/__init__.py#L8)
 
 ```bash
 usage: base-send.py [-h] [-i IMAGEPATH] [-n IMAGEFILENAME] url content
@@ -80,8 +82,9 @@ python3 tests/base-send.py \
 # replace <conv id> and <image file path> appropriately
 ```
 
-Note: Custom sink developers may override the default functionality of `BaseBotRequestHandler`, preventing the test script from working as intended
+Note: Custom sink developers may override the default functionality of `BaseBotRequestHandler`/`AsyncRequestHandler`, preventing the test script from working as intended
 
 # Reference Documentation
 
+* [`AsyncRequestHandler` class reference](AsyncRequestHandler-Class)
 * [`BaseBotRequestHandler` class reference](BaseBotRequestHandler-Class)
