@@ -9,8 +9,9 @@ In 2.7 and above sinks are based on [`AsyncRequestHandler`](AsyncRequestHandler-
 This page contains general documentation for sink configuration and development.
 
 There is also some **sink-specific** documentation - as of 2.7, all first-party sinks and plugins use `AsyncRequestHandler` as their base class to implement sinks:
-* [Google Script sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Google-Script-Sink)
-* [GitLab Webhook Sink](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.3.4-and-below)#gitlab-users-web-hook-sinkreceiver) - outdated, but still works
+* [Google Script sink](Google-Script-Sink)
+* [GitHub Webhook Sink](GitHub-Web-Hook-Sink)
+* [GitLab Webhook Sink](GitLab-Web-Hook-Sink)
 
 # Writing a New Sink
 
