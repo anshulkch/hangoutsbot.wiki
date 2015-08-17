@@ -1,7 +1,6 @@
 As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
 
-* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the recommended way to code develop portable code that can be shared amongst other developers. Examples and references:
-  * **Article:** **[ ver >= 2.7 ]** [Framework 2.7 Release Notes](Framework 2.7)
+* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the **recommended way** to develop portable code that can be easily shared with other developers.
   * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
   * **Developer Article:** [Plugin Authoring for 2.4 and above](Plugin-Authoring-(2.4-and-above))
     * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
