@@ -2,7 +2,7 @@ The current framework version is **2.7**, it is recommended to read the [Framewo
 
 The bot supports two kinds of "extensions": plugins and sinks:
 
-* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the **recommended way** to develop portable code that can be easily shared with other developers.
+* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the **recommended way** to develop portable code that can be easily shared with other developers
   * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
   * **Developer Article:** [Plugin Authoring for 2.4 and above](Plugin-Authoring-(2.4-and-above))
     * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
@@ -15,7 +15,7 @@ The bot supports two kinds of "extensions": plugins and sinks:
   * **humor_hangoutcalls** plugin: [detecting start and end of video/voice call](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/humor_hangoutcalls.py)
   * using the [**webbridge** class](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) as a base for building plugins that communicate with other web-based services such as the [webbridge_hubot plugin](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/webbridge_hubot.py), which essentially [extends hangoutsbot](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) with [HUBOT](https://hubot.github.com/) commands
   * using [`plugins.start_asyncio_task()`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py#L35) to start a long-running periodic process such as updating the bot's watermark in the [**BotAlive Plugin**](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py)
-* [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), process web requests from external sources. Examples and references:
+* [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), process web requests from external sources
   * **Developer Article:** [Sinks for 2.4 and above](Sinks-(2.4-and-above))
   * **Article:** [Google Scripts Sink](Google-Script-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/google/scripts.py))
   * **Article:** [GitHub Web Hook Sink](GitHub-Web-Hook-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/github/simplepush.py))
