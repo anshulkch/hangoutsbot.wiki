@@ -1,6 +1,6 @@
-Recommended Reading: [Framework 2.7 Overview](Framework-2.7)
+The current framework version is **2.7**, it is recommended to read the [Framework Overview](Framework-2.7)
 
-As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
+The bot supports two kinds of "extensions": plugins and sinks:
 
 * [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the **recommended way** to develop portable code that can be easily shared with other developers.
   * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
