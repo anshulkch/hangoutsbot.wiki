@@ -53,13 +53,19 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 * The '''[[Plugin-Authoring-(2.3.4-and-below)|Pre-2.4 Plugin Pattern]]''' is '''hard-deprecated''' and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
 ** '''PLUGIN DEVELOPERS: Please [[Migrating-Pre-2.4-Plugins|migrate plugins]] that are older than the 2.4 pattern.'''
 
-=== System Plugins ===
+=== Plugins ===
+
+==== System Plugins ====
 
 [[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins. [[Permanent-Memory#permamem-diagnostics--repair|Permamem]] and [[Users-and-Conversations-Tagging#basic-tag-manipulation|Tagging]] are now an integral part of the framework.
 
-=== Controlled Shutdown ===
+==== Controlled Shutdown ====
 
 During bot exit/disconnection, the bot will attempt to unload all plugins sequentially - this includes de-registering commands, handlers, shared objects and cancelling running <code>asyncio</code>-related tasks.
+
+==== Unittests and Examples ====
+
+All <code>unittest_*</code> and <code>example_*</code> plugins are deactivated by default.
 
 === Testing Tools ===
 
