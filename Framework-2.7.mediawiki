@@ -56,7 +56,15 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 
 [[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins. [[Permanent-Memory#permamem-diagnostics--repair|Permamem]] and [[Users-and-Conversations-Tagging#basic-tag-manipulation|Tagging]] are now an integral part of the framework.
 
+=== Controlled Shutdown ===
+
+During bot exit/disconnection, the bot will attempt to unload all plugins sequentially - this includes de-registering commands, handlers, shared objects and cancelling running <code>asyncio</code>-related tasks.
+
 === Testing Tools ===
+
+Framework 2.7 contains several enhancement suitable for plugin and framework developers.
+
+==== Runtime Control of Plugins ====
 
 The introduction of '''[[Plugin-Control-Commands|Plugin Control Commands]]''' allows developers to dynamically load and unload plugins while the bot is running. This can be used to test plugins without having to restart the bot.
 
