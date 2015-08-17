@@ -1,25 +1,25 @@
-**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+**OBSOLETE: THIS SECTION IS COMPLETELY OUTDATED AND SHOULD NOT BE USED AS A REFERENCE. IT IS PRESERVED FOR HISTORICAL PURPOSES. PLEASE USE THE UPDATED [SINK PATTERNS](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
 
 ---
 
 Sinks allow the bot to receive external events in the form of JSON-based web
 requests. Presently the bot comes pre-packaged with several sinks:
-* [GitLab webhook sink]
+* ~~[GitLab webhook sink]
   (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/gitlab) 
     that posts `git push` information in a hangout,
-    setup information available below.
-* [GitHub webhook sink] 
+    setup information available below.~~
+* ~~[GitHub webhook sink] 
   (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/github) 
     that posts `git push` information in a hangout,
-    setup is similar to the GitLab webhook sink
-* [Hubot Message Receiver]
+    setup is similar to the GitLab webhook sink~~
+* ~~[Hubot Message Receiver]
   (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/hubotreceive)
     more information available on the the dedicated page for
     [hubot integration]
-    (https://github.com/nylonee/hangupsbot/wiki/Hubot-Integration)
-* [demo sink]
+    (https://github.com/nylonee/hangupsbot/wiki/Hubot-Integration)~~
+* ~~[demo sink]
   (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/generic)
-    that works with `hangupsbot/tests/send.py`
+    that works with `hangupsbot/tests/send.py`~~
 
 All sinks/receivers are based on `BaseHTTPRequestHandler` - the [demo sink]
   (https://github.com/nylonee/hangupsbot/tree/master/hangupsbot/sinks/generic) 
@@ -37,7 +37,7 @@ The rest of this page documents how to setup integration with GitLab. The instru
 
 # GitLab Users: Web Hook Sink/Receiver
 
-**DEPRECATION NOTICE: BE ADVISED THAT THIS SINK USES AN OUTDATED PATTERN AND SHOULD NOT BE USED AS A REFERENCE TO DESIGN NEW SINKS. PLEASE USE THE UPDATED [SINK PATTERN](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+**OBSOLETE: THIS SECTION IS COMPLETELY OUTDATED AND SHOULD NOT BE USED AS A REFERENCE. IT IS PRESERVED FOR HISTORICAL PURPOSES. PLEASE USE THE UPDATED [SINK PATTERNS](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
 
 ---
 
