@@ -13,6 +13,7 @@ def addroutes(self, router):
 ```
 
 * receives incoming POST request matching the specified pattern and routes it to `self.adapter_do_POST`
+* override this class to provide more incoming request routes, such as supporting GET request, or special paths
 * no equivalent method in `BaseBotRequestHandler`
 
 ## `adapter_do_POST`
