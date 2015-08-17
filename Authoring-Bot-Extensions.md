@@ -1,4 +1,4 @@
-The current framework version is **2.7**, it is recommended to read the [Framework Overview](Framework-2.7)
+The current framework version is **2.7**, please read the [Framework Overview](Framework-2.7)
 
 The bot supports two kinds of "extensions": plugins and sinks:
 
