@@ -29,6 +29,7 @@ def adapter_do_POST()
     * `query_string` - the URL component following the path
     * `content` - string payload in the body of the request
   * calls `AsyncRequestHandler.process_request`
+    * if the function returns a non-empty string sequence, it will be output to the client as html
 
 ## `process_request`
 
@@ -54,6 +55,7 @@ def process_request( path,
           * if no filename is provided, will attempt to determine image type and assign the correct
             extension with a name based on the current date and time
   * calls `send_data(conversation_id, html, image_data=None, image_filename=None)`
+    * return any results
 
 ## `send_data`
 
@@ -76,3 +78,4 @@ def send_data( conversation_id,
   * `html` is parsed by the available parser in the bot - as of 2.4 the parser supports 
     simplified Markdown and HTML
   * sends the message to the appropriate conversation
+    * return any results
