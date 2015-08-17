@@ -71,7 +71,7 @@ These are user-centric plugins.
   * [**syncrooms_autotranslate**]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
-* **tldr**: Set a tldr for a chat using `/bot tldr <message>` (View using `/bot tldr` and clear using `/bot tldr clear`)
+* **tldr**: store message (a "TLDR") for later retrieval with `/bot tldr <message>`; view all stored TLDRs using `/bot tldr`; clear all using `/bot tldr clear`; clear single with `/bot tldr clear <number, start from 1>`
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
 * [**webbridge_hubot**](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration):
