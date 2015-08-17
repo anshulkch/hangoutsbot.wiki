@@ -11,9 +11,9 @@ As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
       * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
     * **chance** plugin: [adding simple commands and custom triggers](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py): `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
     * **easteregg** plugin: [adding commands with parameters](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/easteregg.py): `/bot easteregg <parameters ...>`
-    * example plugin: [reading and writing user and conversation memory](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_memory.py)
-    * example plugin: [watching group chat renames](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_printrenames.py)
-    * example plugin: [monitoring users joining and leaving chat](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_watchmembers.py)
+    * **_example_memory.py** plugin: [reading and writing user and conversation memory](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_memory.py)
+    * **_example_printrenames** plugin: [watching group chat renames](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_printrenames.py)
+    * **_example_watchmembers** plugin: [monitoring users joining and leaving chat](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_watchmembers.py)
     * **_unittest_statusevents** plugin: [monitoring user typing and watermark (last read) update](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_unittest_statusevents.py)
     * **humor_hangoutcalls** plugin: [detecting start and end of video/voice call](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/humor_hangoutcalls.py)
     * using the [**webbridge** class](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) as a base for building plugins that communicate with other web-based services such as the [webbridge_hubot plugin](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/webbridge_hubot.py), which essentially [extends hangoutsbot](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) with [HUBOT](https://hubot.github.com/) commands
