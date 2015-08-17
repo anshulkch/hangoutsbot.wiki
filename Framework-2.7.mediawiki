@@ -8,7 +8,7 @@ This page summarises the most important changes that are implemented in Framewor
 
 === Core Commands ===
 
-Bots always come with a default set of [[Core-Commands|Core Commands]]
+Bots always load with a default set of [[Core-Commands|Core Commands]]
 
 === Access Control with Tags ===
 
