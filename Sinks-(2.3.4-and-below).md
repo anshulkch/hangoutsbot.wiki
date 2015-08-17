@@ -37,40 +37,8 @@ The rest of this page documents how to setup integration with GitLab. The instru
 
 # GitLab Users: Web Hook Sink/Receiver
 
-**OBSOLETE: THIS SECTION IS COMPLETELY OUTDATED AND SHOULD NOT BE USED AS A REFERENCE. IT IS PRESERVED FOR HISTORICAL PURPOSES. PLEASE USE THE UPDATED [SINK PATTERNS](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks-(2.4-and-above))**
+Note: All obsolete documentation has been removed from this section.
 
----
-
-As noted previously, a GitLab-compatible sink is available for posting pushes into
-a hangout - these are the configuration instructions:
-
-## configuring and starting the sink
-
-1. Generate a .pem file for SSL/TLS. **This is a mandatory step** as the sink will refuse to start without SSL/TLS. A [self-signed certificate](PEM-File-Generation) will do:
-2. Open the bot's `config.json` file and modify the `jsonrpc` key as follows:
-   ```
-   ...,
-   "jsonrpc": [
-     {
-       "module": "sinks.gitlab.simplepush.webhookReceiver",
-       "certfile": "<location of .pem file>",
-       "port": 8000
-     }
-   ],
-   ...
-   ```
-
-3. (Re-)start the bot
-
-## configuring gitlab
-
-1. Determine which group hangout you want to receive GitLab events. In that
-   hangout, execute `/bot whereami` - the bot will message the id for that
-   specific hangout. Record the conversation id.
-2. In your GitLab instance, access Project Settings > Web Hooks
-3. Select which project events you want to be notified of and specify this URL:
-   ```
-   https://<your bot ip/domain name>:8000/<conversation id>/
-   ```
-
-4. After entering the above, **Add Web Hook**, then test the hook.
+This sink has been updated for bot framework 2.7 and above - please see the updated documentation for:
+* [GitLab Web Hook Sink](GitLab-Web-Hook-Sink)
+* [GitHub Web Hook Sink](GitHub-Web-Hook-Sink) - related, as it has similar setup, configuration and usage
