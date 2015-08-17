@@ -62,7 +62,7 @@ During bot exit/disconnection, the bot will attempt to unload all plugins sequen
 
 === Testing Tools ===
 
-Framework 2.7 contains several enhancement suitable for plugin and framework developers.
+Framework 2.7 contains several enhancements suitable for plugin and framework developers.
 
 ==== Runtime Control of Plugins ====
 
