@@ -13,6 +13,7 @@ def addroutes(self, router):
 ```
 
 * receives incoming POST request matching the specified pattern and routes it to `self.adapter_do_POST`
+* no equivalent method in `BaseBotRequestHandler`
 
 ## `adapter_do_POST`
 
@@ -30,7 +31,7 @@ def adapter_do_POST()
     * `content` - string payload in the body of the request
   * calls `AsyncRequestHandler.process_request`
     * if the function returns a non-empty string sequence, it will be output to the client as html, otherwise text `OK` will be sent back as the response
-* this function emulates the original behaviour of `BaseBotRequestHandler.do_POST()` with the added capability of being able to send back a different response
+* emulates the original behaviour of [`BaseBotRequestHandler.do_POST()`](BaseBotRequestHandler-Class#do_post) with the added capability of being able to send back a different response
 
 ## `process_request`
 
@@ -57,7 +58,7 @@ def process_request( path,
             extension with a name based on the current date and time
   * calls `send_data(conversation_id, html, image_data=None, image_filename=None)`
   * return any results from `send_data()`
-* this function emulates the original behaviour of `BaseBotRequestHandler.process_request()`, except for the return
+* emulates the original behaviour of [`BaseBotRequestHandler.process_request()`](BaseBotRequestHandler-Class#process_request), with added `return`
 
 ## `send_data`
 
@@ -81,4 +82,4 @@ def send_data( conversation_id,
     simplified Markdown and HTML
   * sends the message to the appropriate conversation
   * returns "OK"
-* this function emulates the original behaviour of `BaseBotRequestHandler.send_data()`, except for the return
+* emulates the original behaviour of [`BaseBotRequestHandler.send_data()`](BaseBotRequestHandler-Class#send_data), with extra `return`
