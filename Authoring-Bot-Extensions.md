@@ -1,29 +1,24 @@
 As of 2.4+, the bot supports two kinds of "extensions": plugins and sinks:
 
-* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot commands 
-  (i.e. `/bot <command>`) and allows custom triggers (e.g. `/me <command>`)
-  * supports functionality previously reserved for *hooks*, adding specialised handlers 
-    for message receiving, chat renaming, membership changes and message sending
-  * examples/references:
-    * **Article:** **[ ver >= 2.7 ]** [Framework 2.7 Release Notes](Framework 2.7)
-    * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
-    * **Developer Article:** [Plugin Authoring for 2.4 and above](Plugin-Authoring-(2.4-and-above))
-      * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
-    * **chance** plugin: [adding simple commands and custom triggers](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py): `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
-    * **easteregg** plugin: [adding commands with parameters](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/easteregg.py): `/bot easteregg <parameters ...>`
-    * **_example_memory.py** plugin: [reading and writing user and conversation memory](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_memory.py)
-    * **_example_printrenames** plugin: [watching group chat renames](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_printrenames.py)
-    * **_example_watchmembers** plugin: [monitoring users joining and leaving chat](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_watchmembers.py)
-    * **_unittest_statusevents** plugin: [monitoring user typing and watermark (last read) update](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_unittest_statusevents.py)
-    * **humor_hangoutcalls** plugin: [detecting start and end of video/voice call](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/humor_hangoutcalls.py)
-    * using the [**webbridge** class](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) as a base for building plugins that communicate with other web-based services such as the [webbridge_hubot plugin](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/webbridge_hubot.py), which essentially [extends hangoutsbot](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) with [HUBOT](https://hubot.github.com/) commands
-    * using [`plugins.start_asyncio_task()`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py#L35) to start a long-running periodic process such as updating the bot's watermark in the [**BotAlive Plugin**](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py)
-* [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), process external web requests from sources such as GitHub, Gitlab, etc.
-  * examples/references:
-    * **Developer Article:** [Sinks for 2.4 and above](Sinks-(2.4-and-above))
-    * **Article:** [Google Scripts Sink](Google-Script-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/google/scripts.py))
-    * **Article:** [GitHub Web Hook Sink](GitHub-Web-Hook-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/github/simplepush.py))
-    * **Article:** [GitLab Web Hook Sink](GitLab-Web-Hook-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/gitlab/simplepush.py))
+* [**plugins**](https://github.com/hangoutsbot/hangoutsbot/wiki/Plugin-Authoring) extend bot functionality and is the recommended way to code develop portable code that can be shared amongst other developers. Examples and references:
+  * **Article:** **[ ver >= 2.7 ]** [Framework 2.7 Release Notes](Framework 2.7)
+  * **Article:** **[ ver >= 2.7 ]** [Access Control with Tags](Access-Control-with-Tags)
+  * **Developer Article:** [Plugin Authoring for 2.4 and above](Plugin-Authoring-(2.4-and-above))
+    * **Developer Article:** [Migrating older plugins for 2.4 and above](Migrating-Pre-2.4-Plugins)
+  * **chance** plugin: [adding simple commands and custom triggers](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/chance.py): `/bot diceroll`, `/bot coinflip`, `/me rolls dice`, `/me flips a coin`
+  * **easteregg** plugin: [adding commands with parameters](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/easteregg.py): `/bot easteregg <parameters ...>`
+  * **_example_memory.py** plugin: [reading and writing user and conversation memory](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_memory.py)
+  * **_example_printrenames** plugin: [watching group chat renames](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_printrenames.py)
+  * **_example_watchmembers** plugin: [monitoring users joining and leaving chat](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_example_watchmembers.py)
+  * **_unittest_statusevents** plugin: [monitoring user typing and watermark (last read) update](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/_unittest_statusevents.py)
+  * **humor_hangoutcalls** plugin: [detecting start and end of video/voice call](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/humor_hangoutcalls.py)
+  * using the [**webbridge** class](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/webbridge/__init__.py) as a base for building plugins that communicate with other web-based services such as the [webbridge_hubot plugin](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/webbridge_hubot.py), which essentially [extends hangoutsbot](https://github.com/hangoutsbot/hangoutsbot/wiki/Hubot-Integration) with [HUBOT](https://hubot.github.com/) commands
+  * using [`plugins.start_asyncio_task()`](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py#L35) to start a long-running periodic process such as updating the bot's watermark in the [**BotAlive Plugin**](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/plugins/botalive.py)
+* [**sinks**](https://github.com/hangoutsbot/hangoutsbot/wiki/Sinks) (a.k.a. *receivers/listeners*), process web requests from external sources. Examples and references:
+  * **Developer Article:** [Sinks for 2.4 and above](Sinks-(2.4-and-above))
+  * **Article:** [Google Scripts Sink](Google-Script-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/google/scripts.py))
+  * **Article:** [GitHub Web Hook Sink](GitHub-Web-Hook-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/github/simplepush.py))
+  * **Article:** [GitLab Web Hook Sink](GitLab-Web-Hook-Sink) ([source code](https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/sinks/gitlab/simplepush.py))
 
 # Obsolete/Deprecated
 
