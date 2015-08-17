@@ -18,7 +18,7 @@ The GitHub-compatible sink will post push messages into a Hangout
 
 3. (Re-)start the bot
 
-## configuring gitlab
+## configuring GitHub
 
 1. Determine which conversation you want to receive GitHub events. In that conversation, execute `/bot whereami` - the bot will message the id for that specific conversation. Record the conversation id.
 2. In your GitHub project, access **Project Settings** > **Web Hooks & Services** > **Add webhook**
