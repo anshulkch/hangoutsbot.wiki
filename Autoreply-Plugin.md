@@ -107,7 +107,7 @@ Prefixing a message with `ONE_TO_ONE:` will send any auto-reply to the initiatin
 ## Responding to JOIN and LEAVE events
 
 Setting the "`JOIN`" or "`LEAVE`" string instead of a `[keyword list]` will trigger an auto-reply when the appropriate membership change occurs.
-  * For obvious reasons, it is recommended to used these kind of auto-replies only as a per-conversation setting
+  * For obvious reasons, it is recommended to used these kind of auto-replies only as a [**per-conversation setting**](Configuration#conversations)
   * When a `JOIN` occurs, the initiating user (the "host" who invited the users) can be privately messaged via the `ONE_TO_ONE:` or `HOST_ONE_TO_ONE:` message prefix; each of the invitees (the "guest" users who were added) can be messaged privately with the `GUEST_ONE_TO_ONE:` message prefix
   * When a `LEAVE` occurs, the leaving user can be messaged privately with the `GUEST_ONE_TO_ONE:` message prefix
 
