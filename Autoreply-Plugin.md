@@ -108,7 +108,7 @@ Availability: **Bot Version 2.7.2 and up**
   * `{event}` contains all data in the Event object
     * `{event.user.full_name}` contains the full name of initiating user 
   * `{conv_title}` contains a guaranteed title for the conversation
-  * `{participants}` contain a list of all Hangups Users that were in a JOIN or LEAVE event (excluding the initiating user in a `JOIN` event - use `{event.user.full_name}` for this)
+  * `{participants}` contain a list of all Hangups Users that were in a `JOIN` or `LEAVE` event (excluding the initiating user in a `JOIN` event - use `{event.user.full_name}` for this)
   * `{participants_namelist}` contains a human-friendly comma-separated string of all the users in a JOIN or LEAVE event (excluding the initiating user in a `JOIN` event)
   * `{guest}` is set when the message is prefixed with `GUEST_ONE_TO_ONE` and contains the single Hangups User that is the intended recipient of the private message
     * `{guest.full_name}` contains the full name of the joining/leaving user
