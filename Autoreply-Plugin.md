@@ -1,6 +1,6 @@
 Requires plugin: **autoreply**
 
-# Configuration
+# Basic Configuration
 
 Manual configuration example for `config.json`:
 ```
