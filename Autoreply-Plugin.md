@@ -72,10 +72,11 @@ Therefore, you can disable autoreplies globally with `config["autoreplies_enable
   individual users with the `enable-autoreplies` tag, or enable autoreplies globally/per-conversation, and
   disable it on per-user basis with the `disable-autoreplies` tag.
 
-# Advanced Configuration
+# Advanced Features
 
 Availability: **Bot Version 2.7.2 and up**
 
+Sample configuration:
 ```
 "autoreplies": [
   [
@@ -99,16 +100,24 @@ Availability: **Bot Version 2.7.2 and up**
 ]
 ```
 
-* Prefixing a message with `ONE_TO_ONE:` will send any auto-reply to the initiating user's 1-to-1, subject to availability. If the user has `/bot optout`, no message will be sent and an error will be logged. If this prefix is not set (as per simple configuration), the message will be sent to the conversation where the event occurred, as usual.
-* Setting the "`JOIN`" or "`LEAVE`" string instead of a `[keyword list]` will trigger an auto-reply when the appropriate membership change occurs.
+## 1-to-1 Messaging
+
+Prefixing a message with `ONE_TO_ONE:` will send any auto-reply to the initiating user's 1-to-1, subject to availability. If the user has `/bot optout`, no message will be sent and an error will be logged. If this prefix is not set (as per simple configuration), the message will be sent to the conversation where the event occurred, as usual.
+
+## Responding to JOIN and LEAVE events
+
+Setting the "`JOIN`" or "`LEAVE`" string instead of a `[keyword list]` will trigger an auto-reply when the appropriate membership change occurs.
   * For obvious reasons, it is recommended to used these kind of auto-replies only as a per-conversation setting
   * When a `JOIN` occurs, the initiating user (the "host" who invited the users) can be privately messaged via the `ONE_TO_ONE:` or `HOST_ONE_TO_ONE:` message prefix; each of the invitees (the "guest" users who were added) can be messaged privately with the `GUEST_ONE_TO_ONE:` message prefix
   * When a `LEAVE` occurs, the leaving user can be messaged privately with the `GUEST_ONE_TO_ONE:` message prefix
-* The message string supports [python format specification](https://docs.python.org/3/library/string.html#formatspec) and can can perform substitution for specific tokens to personalise the sent message:
+
+## Personalising Auto-reply Messages
+
+The message string supports [python format specification](https://docs.python.org/3/library/string.html#formatspec) and can can perform substitution for specific tokens to personalise the sent message:
   * `{event}` contains all data in the Event object
     * `{event.user.full_name}` contains the full name of initiating user 
   * `{conv_title}` contains a guaranteed title for the conversation
   * `{participants}` contain a list of all Hangups Users that were in a `JOIN` or `LEAVE` event (excluding the initiating user in a `JOIN` event - use `{event.user.full_name}` for this)
-  * `{participants_namelist}` contains a human-friendly comma-separated string of all the users in a JOIN or LEAVE event (excluding the initiating user in a `JOIN` event)
+  * `{participants_namelist}` contains a human-friendly comma-separated string of all the users in a `JOIN` or `LEAVE` event (excluding the initiating user in a `JOIN` event)
   * `{guest}` is set when the message is prefixed with `GUEST_ONE_TO_ONE` and contains the single Hangups User that is the intended recipient of the private message
     * `{guest.full_name}` contains the full name of the joining/leaving user
