@@ -141,8 +141,6 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
 
-This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
-
 === plugins ===
 
 ```json
