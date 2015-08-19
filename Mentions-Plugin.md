@@ -65,7 +65,7 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 
 # Admins: Configuration
 
-`mentions.enabled'
+`mentions.enabled`
 
 * enable/disable mentions, default: `true` (mentions enabled)
 * supported as a **[per-conversation setting](Configuration#conversations)**
