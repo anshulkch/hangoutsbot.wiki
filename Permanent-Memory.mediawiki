@@ -146,8 +146,8 @@ bot.conversations.get("(text:bot)or(chat_id:111111)")<br />
 
 * implements workaround for unreliable hangups conversations list (related to forgotten conversation bug)
 * returns a single [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/hangups_conversation.py#L46  HangupsConversation instance] that inherits from [https://github.com/tdryer/hangups/blob/153a13d1766cf90eea0a2b4a9f8638c70ec3e595/hangups/conversation.py#L12  hangups.conversation.Conversation]
-* the returned object is rebuilt from permanent conversation memory, with additional data cloned from the hangups-based <code>bot._conv_list</code> when it is available - it is intended to be a reliable substitute for an actual instance of <code>hangups.conversation.Conversation</code> via duck-typing
-* it is **highly-recommended** to use this functionality instead of attempting to <code>bot._conv_list.get()</code>, which usually results in general pain and confusion ;)
+* the returned object is re-built from permanent conversation memory, with additional data cloned from the hangups-based <code>bot._conv_list</code> when available - it is intended to be a reliable substitute for an actual instance of <code>hangups.conversation.Conversation</code> via duck-typing
+* it is '''highly-recommended''' to use this functionality instead of attempting to <code>bot._conv_list.get()</code>, which usually results in general pain and confusion ;)
 
 == Permamem Diagnostics & Repair ==
 
