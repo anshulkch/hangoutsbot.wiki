@@ -11,17 +11,17 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 /bot addusers 
   <user id> 
   [<user id>]*
-  [into <chat id>]
+  [into <conv id>]
 ```
 
 * Add specified user(s) into current conversation or specified conversation (with the `into` parameter)
 
 ```
-/bot addme <chat id>
+/bot addme <conv id>
 ```
 
 * Add the initiating user into the specified conversation
-* Expands internally to `/bot addusers <initiating user id> into <chat id>`
+* Expands internally to `/bot addusers <initiating user id> into <conv id>`
 
 ## Creating a Conversation (1-on-1 or Group)
 
@@ -45,23 +45,36 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 
 ```
 /bot refresh
-  conversation <chat id>
+  [conversation] <conv id>
   [without <user id> [<user id>]*]
   [add <user id> [<user id>]*]
-  [AUTHORIZATION KEY]
+  [quietly]
+  [norename]
 ```
 
-* Creates a new group conversation based on the list of users from the specified chat
-  * Specify a list of user ids to exclude with `without` (pseudo-kick)
+* Creates a new group conversation based on the list of users from the specified conversation
+  * Specify a list of user ids to exclude with `without`
   * Specify a list of new user ids to include with `add`
-* Outputs text ("group refreshed") to the resulting new conversation - this is required to raise
-  the chat window on clients
-* Outputs text ("group obsoleted") to the "source" conversation - 
-  there is a minor bug with this presently that issues the message to the conversation where the command 
-  is run (which is usually the private 1-on-1 conversation)
-* **IMPORTANT:** The disruptive nature of this command requires additional confirmation from the 
-  initiating user:
-  1. When first called, the bot will message a one-use AUTHORIZATION KEY to the initiating user's
-     1-on-1 chat with further instructions
-  2. The same command must be repeated with the AUTHORIZATION KEY appended to the command to
-     execute the actual refresh
+* Outputs: 
+  * "group refreshed" to the new conversation - this is required to raise the chat window on clients  
+  * "group has been obsoleted" to the "source" conversation - disable this by specifying "quietly"
+  * refresh statistics such as the number of users removed/added will be output to the initiating conversation
+* The bot will also automatically rename the new conversation with the old conversation title and add `[DEFUNCT]` to the old conversation title - this behaviour can be disabled by specifying either "quietly" or "norename"
+* Specify "test" to check the results of your command without the bot actually doing anything
+* **`[ver<=2.7.1]`** An authorisation token was required to confirm any action - follow the instructions to copy and paste the token into your command to authorise it.
+
+## Kicking Users
+
+**Availability: Bot Version 2.7.2 and Up**
+
+```
+/bot kick
+  <optional conversation id, otherwise use current>
+  <user id> [<user id>]*
+  [quietly]
+  [test]
+```
+
+* This isn't a true "kick" as Hangouts doesn't implement actual user in-conversation user management functions. Instead it expands internally to `/bot refresh <conversation id> without <user id>`
+* If you do not wish to alert the users you are kicking, specify "quietly"
+* Specify "test" if you wish to test the command without the bot doing anything
