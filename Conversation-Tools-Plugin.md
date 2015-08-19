@@ -46,8 +46,8 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 ```
 /bot refresh
   [conversation] <conv id>
-  [without <user id> [<user id>]*]
-  [add <user id> [<user id>]*]
+  [without|remove <user id> [<user id>]*]
+  [with|add <user id> [<user id>]*]
   [quietly]
   [norename]
 ```
@@ -57,11 +57,21 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
   * Specify a list of new user ids to include with `add`
 * Outputs: 
   * "group refreshed" to the new conversation - this is required to raise the chat window on clients  
-  * "group has been obsoleted" to the "source" conversation - disable this by specifying "quietly"
-  * refresh statistics such as the number of users removed/added will be output to the initiating conversation
-* The bot will also automatically rename the new conversation with the old conversation title and add `[DEFUNCT]` to the old conversation title - this behaviour can be disabled by specifying either "quietly" or "norename"
-* Specify "test" to check the results of your command without the bot actually doing anything
+  * "group has been obsoleted" to the "source" conversation - **`[ver>=2.7.2]`** disable this by specifying "quietly"
+  * **`[ver>=2.7.2]`** refresh statistics such as the number of users removed/added will be output to the initiating conversation
+* **`[ver>=2.7.2]`** The bot will also automatically rename the new conversation with the old conversation title and add `[DEFUNCT]` to the old conversation title - this behaviour can be disabled by specifying either "quietly" or "norename"
+* **`[ver>=2.7.2]`** Specify "test" to check the results of your command without the bot actually doing anything
 * **`[ver<=2.7.1]`** An authorisation token was required to confirm any action - follow the instructions to copy and paste the token into your command to authorise it.
+* Usage Examples:
+  '''text
+  # version 2.7.2 and up - conversation keyword is optional
+  /bot refresh XYZ with 111 222 333 norename
+  /bot refresh XYZ without 111 222 333 quietly
+
+  # version 2.7.1 and below
+  /bot refresh conversation XYZ with 111 222 333
+  /bot refresh conversation XYZ without 111 222 333
+  ```
 
 ## Kicking Users
 
@@ -78,3 +88,11 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 * This isn't a true "kick" as Hangouts doesn't implement actual user in-conversation user management functions. Instead it expands internally to `/bot refresh <conversation id> without <user id>`
 * If you do not wish to alert the users you are kicking, specify "quietly"
 * Specify "test" if you wish to test the command without the bot doing anything
+* Usage Examples:
+  ```text
+  # same conversation
+  /bot kick 111
+
+  # different conversation XYZ, "stealth" kick
+  /bot kick XYZ 111 quietly
+  ```
