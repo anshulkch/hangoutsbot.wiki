@@ -93,6 +93,56 @@ Per-conversation settings are generally used to enable/disable features, and to 
 
 To get the conversation ID of a conversation, use the command: <code>/bot whereami</code>
 
+=== mentionall ===
+
+```json
+"mentionall": true
+```
+
+''Default configuration enables the <code>@all</code> keyword for mentioning all users in the same conversation''
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+=== mentionallwhitelist ===
+
+```json
+"mentionallwhitelist": []
+```
+
+''Default configuration has no users who can mention @all''
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+=== mentionerrors ===
+
+```json
+"mentionerrors": true
+```
+
+''Default configuration turns on display of errors and warnings for mentions''
+
+It is recommended to turn this off (<code>false</code>) when you are more confident of using this plugin.
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+=== mentionquidproquo ===
+
+```json
+"mentionquidproquo": true
+```
+
+''Only users who already have a 1-to-1 with the bot can mention others by default''
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
 === plugins ===
 
 ```json
