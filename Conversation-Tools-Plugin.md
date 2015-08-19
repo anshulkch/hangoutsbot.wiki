@@ -63,7 +63,8 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 * **`[ver>=2.7.2]`** Specify "test" to check the results of your command without the bot actually doing anything
 * **`[ver<=2.7.1]`** An authorisation token was required to confirm any action - follow the instructions to copy and paste the token into your command to authorise it.
 * Usage Examples:
-  '''text
+
+  ```text
   # version 2.7.2 and up - conversation keyword is optional
   /bot refresh XYZ with 111 222 333 norename
   /bot refresh XYZ without 111 222 333 quietly
@@ -89,6 +90,7 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
 * If you do not wish to alert the users you are kicking, specify "quietly"
 * Specify "test" if you wish to test the command without the bot doing anything
 * Usage Examples:
+
   ```text
   # same conversation
   /bot kick 111
