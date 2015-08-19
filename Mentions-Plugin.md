@@ -73,27 +73,28 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 `mentionquidproquo`
 * default: `true`
 * only users who have already initiated a 1-on-1 dialog with the bot will be able to use @mentions and alert other users
+* supported as a **[per-conversation setting](Configuration#conversations)**
 
 `mentionerrors`
 * default: `true`
 * outputs any problems with a @mention to the current conversation
 * verbose output and should only be used for debugging
 * alternative is to use `/bot mention <name-fragment> test`
+* supported as a **[per-conversation setting](Configuration#conversations)**
 
 `mentionall`
 * default: `true`
 * enables/disables @all for mentions
-* when set to `false`, admins and chat ids listed in `mentionallwhitelist`
-  can still use **@all**
-* users who are blocked from using @mentions (`mentionall == false`;
-  not an admin; not whitelisted) will be notified privately if the bot
-  already has a 1-on-1 with them
+* when set to `false`, admins and chat ids listed in `mentionallwhitelist` can still use **@all**
+* users who are blocked from using @mentions (`mentionall == false`; not an admin; not whitelisted) will be notified privately if the bot already has a 1-on-1 with them
+* supported as a **[per-conversation setting](Configuration#conversations)**
 
 `mentionallwhitelist`
 * default: `[]`
-* allow listed chat_ids to use @all in mentions regardless of
-  global/per-conversation `mentionall` setting
+* allow listed chat_ids to use @all in mentions regardless of global/per-conversation `mentionall` setting
+* supported as a **[per-conversation setting](Configuration#conversations)**
 
 `mentionminlength`
 * default : unset (2 chars)
 * sets the minimum length to trigger a mention
+* supported as a **[per-conversation setting](Configuration#conversations)**
