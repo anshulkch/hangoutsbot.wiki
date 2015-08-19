@@ -301,7 +301,7 @@ Contains a list of user ids designated as '''mod'''erators, used by the '''[[Mon
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
-Note: '''Use of the <code>mod</code> key is not recommended''', we recommend [[Reference:-User-and-Conversation-Tagging#basic-tag-manipulation|tagging users]] as '''mod'''s instead.
+Note: '''Use of the <code>mod</code> key is not recommended''', we recommend [[Users-and-Conversations-Tagging#basic-tag-manipulation|tagging users]] as '''mod'''s instead.
 
 === plugins.tags.auto-register ===
 
