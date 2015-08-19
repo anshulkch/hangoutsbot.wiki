@@ -75,11 +75,10 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 * only users who have already initiated a 1-on-1 dialog with the bot will be able to use @mentions and alert other users
 
 `mentionerrors`
-* default: `false`
+* default: `true`
 * outputs any problems with a @mention to the current conversation
 * verbose output and should only be used for debugging
 * alternative is to use `/bot mention <name-fragment> test`
-  (see bot command below)
 
 `mentionall`
 * default: `true`
