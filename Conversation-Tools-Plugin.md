@@ -86,7 +86,7 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
   [test]
 ```
 
-* This isn't a true "kick" as Hangouts doesn't implement actual user in-conversation user management functions. Instead it expands internally to `/bot refresh <conversation id> without <user id> <user id> ...`
+* This isn't a true "kick" as Hangouts doesn't implement actual in-conversation user management functions. Instead, it expands internally to `/bot refresh <conversation id> without <user id> <user id> ...`
 * If you do not wish to alert the users you are kicking, specify "quietly"
 * Specify "test" if you wish to test the command without the bot doing anything
 * Usage Examples:
