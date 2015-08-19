@@ -99,7 +99,7 @@ To get the conversation ID of a conversation, use the command: <code>/bot wherea
 "mentionall": true
 ```
 
-''Default configuration enables the <code>@all</code> keyword for mentioning all users in the same conversation''
+''Allow keyword <code>@all</code> for mentioning everybody at once by default''
 
 For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
 
@@ -111,7 +111,7 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 "mentionallwhitelist": []
 ```
 
-''Default configuration has no users who can mention @all''
+''Default configuration has no users who can always mention @all''
 
 For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
 
@@ -278,6 +278,22 @@ To disable backups entirely, use string <code>"0"</code> e.g. <code>"memory-fail
 When set, overrides the default save delay of <code>memory.json</code> of 1 second
 
 To disable the delay entirely, use string <code>"0"</code> e.g. <code>"memory-save_delay": "0"</code>
+
+=== mentions.enabled ===
+
+When set to <code>false</code>, turns off mentions
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+=== mentionminlength ===
+
+When set, overrides the default minimum length for a mention keyword of 2 characters
+
+For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
 === mods ===
 
