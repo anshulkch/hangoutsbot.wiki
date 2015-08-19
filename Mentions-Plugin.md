@@ -73,7 +73,6 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 `mentionquidproquo`
 * default: `true`
 * only users who have already initiated a 1-on-1 dialog with the bot will be able to use @mentions and alert other users
-* supported as a **[per-conversation setting](Configuration#conversations)**
 
 `mentionerrors`
 * default: `true`
