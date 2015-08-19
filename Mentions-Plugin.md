@@ -65,10 +65,14 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 
 # Admins: Configuration
 
+`mentions.enabled'
+
+* enable/disable mentions, default: `true` (mentions enabled)
+* supported as a **[per-conversation setting](Configuration#conversations)**
+
 `mentionquidproquo`
 * default: `true`
-* only users who have already initiated a 1-on-1 dialog with the bot will be
-  able to use @mentions and alert other users
+* only users who have already initiated a 1-on-1 dialog with the bot will be able to use @mentions and alert other users
 
 `mentionerrors`
 * default: `false`
