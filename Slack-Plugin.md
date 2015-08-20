@@ -22,7 +22,7 @@
       "port": "LISTENING_PORT",
       "key": "SLACK_API_KEY",
       "channel": "#SLACK_CHANNEL_NAME",
-      "synced_conversations": ["CONV_ID1", "CONV_ID2"]
+      "synced_conversations": ["CONV_ID1", "CONV_ID2"],
       "link_names": true,
     }
   ]
