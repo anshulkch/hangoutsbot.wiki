@@ -14,24 +14,27 @@
 * Install pyslack via ```pip3 install git+git://github.com/loisaidasam/pyslack.git```
 * Install python emojis via ```pip3 install git+https://github.com/carpedm20/emoji```
 * Set up your config.json as follows:
-```
+  ```json
   "slack": [
     {
-    "certfile": "YOUR_CERT_FILE",
-    "name": "YOUR_SERVER_NAME",
-    "port": "LISTENING_PORT",
-    "key": "SLACK_API_KEY",
-    "channel": "#SLACK_CHANNEL_NAME",
-    "synced_conversations": ["CONV_ID1", "CONV_ID2"]
+      "certfile": "YOUR_CERT_FILE",
+      "name": "YOUR_SERVER_NAME",
+      "port": "LISTENING_PORT",
+      "key": "SLACK_API_KEY",
+      "channel": "#SLACK_CHANNEL_NAME",
+      "synced_conversations": ["CONV_ID1", "CONV_ID2"]
+      "link_names": true,
     }
   ]
-```
+  ```
+
   * **certfile**: The path to the .pem that you just self-signed
   * **name**: The name/ip address of your server
   * **port**: The port that the sink will listen on
   * **key**: your [Slack API token](https://api.slack.com/web)
   * **channel**: The #channel that you want to sync to hangouts. Only public channels will work
   * **synced_conversations**: The conv_id of the conversation(s) that you want synced. If you supply more than one, be sure that the list of conversations are all synced together using the **syncrooms** plugin.
+  * (optional) **link_names**: makes the Slackbot find and link all #channel and @username mentions from hangouts
 
 * Navigate to your Slack team and implement an [Outgoing Webhook](https://api.slack.com/outgoing-webhooks). Set up the Webhook according to the Slack instructions, with the URL pointing to:
 `https://{SERVER_NAME}:{PORT}/{CONV_ID}` where conv_id is the conversation that you want to forward messages to (if you're using a Syncout, just put any conv_id that's in the Syncout).
