@@ -1,8 +1,7 @@
 '''Releases:'''
 
 * [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7 2.7]''' via [https://github.com/hangoutsbot/hangoutsbot/pull/300 #300] (2015-08-17 GMT+8)
-* [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7.1 2.7.1]''' via 
-[https://github.com/hangoutsbot/hangoutsbot/pull/328 #328] (2015-08-17 GMT+8)
+* [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7.1 2.7.1]''' via [https://github.com/hangoutsbot/hangoutsbot/pull/328 #328] (2015-08-17 GMT+8)
 
 This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the [https://github.com/hangoutsbot/hangoutsbot/pull/300 related pull request].
 
