@@ -1,6 +1,8 @@
-'''Release Status: [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7 First Release 2015-08-17 GMT+8]'''
+'''Releases:'''
 
-'''Related Pull Request: https://github.com/hangoutsbot/hangoutsbot/pull/300'''
+* [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7 2.7]''' via [https://github.com/hangoutsbot/hangoutsbot/pull/300 #300] (2015-08-17 GMT+8)
+* [https://github.com/hangoutsbot/hangoutsbot/releases/tag/2.7.1 2.7.1]''' via 
+[https://github.com/hangoutsbot/hangoutsbot/pull/328 #328] (2015-08-17 GMT+8)
 
 This page summarises the most important changes that are implemented in Framework 2.7. For further information, please refer to the [https://github.com/hangoutsbot/hangoutsbot/pull/300 related pull request].
 
@@ -53,52 +55,70 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 * The '''[[Plugin-Authoring-(2.3.4-and-below)|Pre-2.4 Plugin Pattern]]''' is '''hard-deprecated''' and continued usage will raise <code>[DEPRECATED]</code> WARNINGS in the logger and on console if they are used
 ** '''PLUGIN DEVELOPERS: Please [[Migrating-Pre-2.4-Plugins|migrate plugins]] that are older than the 2.4 pattern.'''
 
-=== Plugins ===
+=== 2.7.2 and above ===
 
-==== System Plugins ====
+==== Retrieving Hangups Conversation ====
+
+[[Permanent-Memory#retrieve-most-complete-conversation-record|<code>bot.get_hangups_conversation()</code>]] has been implemented as a complementary function to [[Permanent-Memory#retrieve-most-complete-single-user-record|bot.get_hangups_user()]]
+
+This change enhances the output of [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/hangupsbot.py#L239 bot.list_conversations()], which is no longer subject to the hangups protocol limitation of returning only 35 most recent conversations.
+
+==== Unknown/Blocked Command Responses ====
+
+To facilitate greater customisation of the bot response to unknown/blocked commands, the decorators <code>@command.register_unknown<code> and <code>@command.register_blocked<code> can be used to register alternate commands to handle the default responses.
+
+The default responses are registered via the <code>commands.basic</code> module for [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/commands/basic.py#L136 unknown commands] and [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/commands/basic.py#L143 blocked commands]
+
+To override the defaults, use these decorators in a plugin - note: these default responses are not subject to de-registration even if the original plugin is unloaded/reloaded.
+
+=== 2.7 and above ===
+
+==== Plugins ====
+
+===== System Plugins =====
 
 [[Core-Commands|Core Commands]] are implemented via the same functionality as standard plugins. [[Permanent-Memory#permamem-diagnostics--repair|Permamem]] and [[Users-and-Conversations-Tagging#basic-tag-manipulation|Tagging]] are now an integral part of the framework.
 
-==== Controlled Shutdown ====
+===== Controlled Shutdown =====
 
 During bot exit/disconnection, the bot will attempt to unload all plugins sequentially - this includes de-registering commands, handlers, shared objects and cancelling running <code>asyncio</code>-related tasks.
 
-==== Unittests and Examples ====
+===== Unittests and Examples =====
 
 All <code>unittest_*</code> and <code>example_*</code> plugins are deactivated by default.
 
-=== Testing Tools ===
+==== Testing Tools ====
 
 Framework 2.7 contains several enhancements suitable for plugin and framework developers.
 
-==== Runtime Control of Plugins ====
+===== Runtime Control of Plugins =====
 
 The introduction of '''[[Plugin-Control-Commands|Plugin Control Commands]]''' allows developers to dynamically load and unload plugins while the bot is running. This can be used to test plugins without having to restart the bot.
 
-==== Customisable Python Logging ====
+===== Customisable Python Logging =====
 
 You can override the default python logging handlers by specifying a customised [https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig logging configuration dictionary] in <code>config["logging.system"]</code>.
 
 A working example is provided [https://github.com/hangoutsbot/hangoutsbot/pull/324#issue-101278849 in this comment] on the original pull request.
 
-==== Redirection of Logs to Chat ====
+===== Redirection of Logs to Chat =====
 
 In an effort to reduce the usage of the <code>print</code> command, plugins have been standardised to rely on the internal python logging facilities, which offers a consistently-formatted output that can be further modified by the use of log handlers and filters. This is demonstrated in the '''[[Logger-to-Chat-Message|Logger to Chat Message]]''' feature that allows log messages from specific modules to be sent to Hangouts conversations as a message.
 
-=== Users and Conversations Tagging ===
+==== Users and Conversations Tagging ====
 
 The new framework officially introduces the functionality and commands for [[Users and Conversations Tagging]]
 
-=== Single-threaded Parallelism ===
+==== Single-threaded Parallelism ====
 
 The new framework introduces more <code>asyncio</code>-friendly mechanisms for implementing web listeners and scheduled tasks.
 
-==== Long-running asyncio.task ====
+===== Long-running asyncio.task =====
 
 * A long-running function can be decorated with <code>@asyncio.coroutine</code> and supplied to  <code>plugins.register_asyncio_task(coroutine_function, [<extra arguments>])</code> - a reference to <code>bot</code> is always the first argument passed to the coroutine.
 * The [https://github.com/hangoutsbot/hangoutsbot/blob/e6dd08d212f18385a4bb892aad06dc698e9a7153/hangupsbot/plugins/botalive.py#L35 latest source code] for the '''[[Botalive-Plugin|BotAlive plugin]]''' can used as a reference for implementing this feature - this plugin [https://github.com/hangoutsbot/hangoutsbot/blob/591c6b9899021721022810256eb1ad4fa7540bbf/hangupsbot/plugins/botalive.py#L14 previously used threads], so it can also serve as an upgrade guide.
 
-==== aiohttp.web-based Sinks ====
+===== aiohttp.web-based Sinks =====
 
 * Previously, [https://github.com/hangoutsbot/hangoutsbot/blob/e89ff254ccaf36813a0a32dc0a7381aa878ca929/hangupsbot/sinks/base_bot_request_handler.py#L11 <code>BaseBotRequestHandler</code>] was the de-facto standard class to inherit from to implement a sink. It relied on a threaded web-server model to implement http listeners to receive incoming request. The interaction between the <code>asyncio</code> event loop and threads made this a slow (1-2 seconds) process per request. This is resolved via the drop-in replacement [https://github.com/hangoutsbot/hangoutsbot/blob/e89ff254ccaf36813a0a32dc0a7381aa878ca929/hangupsbot/sinks/base_bot_request_handler.py#L127 <code>AsyncRequestHandler</code>] which runs in the same event loop as the bot, making request processing much more responsive.
 * The calling convention differs slightly, whereas old request handlers based on <code>BaseBotRequestHandler</code> relied on the [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-978eca6b160200863f9de580e66a3719R83 <code>threadmanager</code> and <code>start_listening</code>], a customised request handler class that inherits from <code>AsyncRequestHandler</code> simply needs to be passed to [https://github.com/hangoutsbot/hangoutsbot/commit/6492d7f28ebc743db21b4c256a5aa4b17e30b75c#diff-978eca6b160200863f9de580e66a3719R72 <code>aiohttp_start</code>]
@@ -112,13 +132,13 @@ The new framework introduces more <code>asyncio</code>-friendly mechanisms for i
 ** '''Github Push Listener''' - [https://github.com/hangoutsbot/hangoutsbot/commit/0fce5e9050aa56f8e77fc5145a734907e1bdabc9#diff-5232c19980ead3668e262697e1d58cba code diff]
 ** '''GitLab Push Listener''' - [https://github.com/hangoutsbot/hangoutsbot/commit/0fce5e9050aa56f8e77fc5145a734907e1bdabc9#diff-cedf9ca0dfa55113ee00c6d3d0802163 code diff]
 
-=== HTML Response via API Plugin ===
+==== HTML Response via API Plugin ====
 
 The new API plugin supports the return of a custom html-formatted response from commands that support it. The command must <code>return</code> a suitable response to be sent to the remote client. As shown in this [https://github.com/hangoutsbot/hangoutsbot/commit/32542ee013725e24168a33b481384d8017c75326 code diff], add the line after the command completes:
 <pre>
 return { "api.response" : "<content>" }
 </pre>
 
-=== Documentation ===
+==== Documentation ====
 
 Some pages on the wiki has been renamed, and/or converted into MediaWiki format (which has auto-generated TOCs). please refer to the '''Documentation''' section on the [https://github.com/hangoutsbot/hangoutsbot/pull/300 linked pull request].
