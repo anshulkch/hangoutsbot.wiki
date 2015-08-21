@@ -64,7 +64,7 @@ This change enhances the output of [https://github.com/hangoutsbot/hangoutsbot/b
 
 ==== Unknown/Blocked Command Responses ====
 
-To facilitate greater customisation of the bot response to unknown/blocked commands, the decorators <code>@command.register_unknown<code> and <code>@command.register_blocked<code> can be used to register alternate commands to handle the default responses.
+To facilitate greater customisation of the bot response to unknown/blocked commands, the decorators <code>@command.register_unknown</code> and <code>@command.register_blocked</code> can be used to register alternate commands to handle the default responses.
 
 The default responses are registered via the <code>commands.basic</code> module for [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/commands/basic.py#L136 unknown commands] and [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/commands/basic.py#L143 blocked commands]
 
