@@ -58,7 +58,7 @@ Please see the '''Plugins and Sinks''' section on the [https://github.com/hangou
 
 ==== Retrieving Hangups Conversation ====
 
-[[Permanent-Memory#retrieve-most-complete-conversation-record|<code>bot.get_hangups_conversation()</code>]] has been implemented as a complementary function to [[Permanent-Memory#retrieve-most-complete-single-user-record|bot.get_hangups_user()]]
+[[Permanent-Memory#retrieve-most-complete-conversation-record|<code>bot.get_hangups_conversation()</code>]] has been implemented as a complementary function to [[Permanent-Memory#retrieve-most-complete-single-user-record|<code>bot.get_hangups_user()</code>]]
 
 This change enhances the output of [https://github.com/hangoutsbot/hangoutsbot/blob/staging/hangupsbot/hangupsbot.py#L239 bot.list_conversations()], which is no longer subject to the hangups protocol limitation of returning only 35 most recent conversations.
 
