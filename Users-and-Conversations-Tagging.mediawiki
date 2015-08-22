@@ -25,11 +25,11 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 <code>tagset <type> <id> <tag></code>
 
-* Adds a specific <code>type</code> of <code><tag></code> to the <id>
+* Adds a specific <code>type</code> of <code><tag></code> to an <code><id></code>
 * <type> can be:
 ** <code>conv</code>ersation, <code><id></code> should be a conversation id
 ** <code>user</code>, <code><id></code> should be a user chat id
-** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code> - 
+** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code>
 *** This creates a  '''per-conversation-user-override''' - the tag will only apply to the user when the user is in the specified conversation
 *** <code>convuser</code> tags always override any global user tags
 * '''<code>[ver>=2.7]</code>''' <code><conv id></code> supports wildcard types <code>GROUP</code> and <code>ONE_TO_ONE</code>, which matches any group chat or the user's one-to-one conversation with the bot, respectively. Additionally the <code>*</code> wildcard is supported in <code><user id></code>, which matches any user in the given conversation. These wildcards can be combined with each other e.g. <code>ONE_TO_ONE:*</code> matches all users in their one-to-one conversations.
@@ -208,4 +208,3 @@ To help plugin developers implement tagging support into their code while mainta
 ** [https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/restrictedadd.py#L29]
 * <code>bot.tags.useractive</code> used to check whether a specific user in a conversation has a specific tag:
 ** [https://github.com/hangoutsbot/hangoutsbot/blob/10bcfbbe06ab116c23ea4f749f018d05c36b5821/hangupsbot/plugins/autoreply.py#L16]
-
