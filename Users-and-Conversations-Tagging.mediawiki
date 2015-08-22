@@ -37,6 +37,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 * '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> <code><id><code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
 ** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
 ** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
+** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
 * Usage examples:
 
 ```text
@@ -55,7 +56,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 === remove single tag ===
 
-<code>tagdel <"conv"|"user"|"convuser"> <id> <tag></code>
+<code>tagdel <type> <id> <tag></code>
 
 * Removes a specific <code>type</code> of <code><tag></code> from an <code><id></code>
 * <code><type></code> can be:
@@ -66,6 +67,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 * '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> <code><id><code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
 ** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
 ** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
+** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
 * Usage examples:
 
 ```text
@@ -87,6 +89,10 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 ** <code>conv</code> will '''not''' purge per-conversation-user-overrides
 ** <code>tag</code> will purge matching tags in users, conversations and per-conversation-user-overrides - use <code>usertag</code> and <code>convtag</code> if you only intend to purge one or the other
 ** <code>ALL</code> must be specified in ALL-CAPS and will clear all objects of the specified type
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> <code><id><code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
+** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
+** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
 
 === view applicable command tags ===
 
