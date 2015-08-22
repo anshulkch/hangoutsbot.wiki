@@ -26,6 +26,10 @@ For the preliminary guide on how to add and remove tags from users and conversat
   (https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin) -
   Botkeepers are authorised to add new users into a hangout
 
+# `ignore`
+
+This disables bot command responses for users tagged with it. The behaviour is experimental and may change over time (e.g. expanded for custom triggers, etc)
+
 # `mod`
 
 [monitor adds]
