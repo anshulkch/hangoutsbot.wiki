@@ -18,7 +18,7 @@ Note: This plugin uses an unofficial method to request Cleverbot replies and the
 
 `/bot chatreset [<optional conv id>]`
 
-* Removes an API instance for a supplied <conv id> or the current conversation, if it exists
+* Removes an API instance for a supplied `<conv id>` or the current conversation, if it exists
 * Effectively restarts a cleverbot conversation from a blank slate
 
 # Settings in `config.json`
