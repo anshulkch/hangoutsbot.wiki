@@ -34,7 +34,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 *** <code>convuser</code> tags always override any global user tags
 * '''<code>[ver>=2.7]</code>''' <code><conv id></code> supports wildcard types <code>GROUP</code> and <code>ONE_TO_ONE</code>, which matches any group chat or the user's one-to-one conversation with the bot, respectively. Additionally the <code>*</code> wildcard is supported in <code><user id></code>, which matches any user in the given conversation. These wildcards can be combined with each other e.g. <code>ONE_TO_ONE:*</code> matches all users in their one-to-one conversations.
 * '''<code>[ver>=2.7]</code>''' Allowed characters in <code><tag></code>: letters, numbers, underscore <code>_</code>, dash <code>-</code> and the [https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix deny prefix] (default: <code>!</code>)
-* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation id:
 ** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
 ** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
 ** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
@@ -64,7 +64,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 ** <code>user</code>, <code><id></code> should be a user chat id
 ** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code>
 * The <code><tag></code>, <code><type></code>, and <code><id></code> must previously exist before they can be removed
-* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation id:
 ** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
 ** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
 ** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
@@ -89,7 +89,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 ** <code>conv</code> will '''not''' purge per-conversation-user-overrides
 ** <code>tag</code> will purge matching tags in users, conversations and per-conversation-user-overrides - use <code>usertag</code> and <code>convtag</code> if you only intend to purge one or the other
 ** <code>ALL</code> must be specified in ALL-CAPS and will clear all objects of the specified type
-* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> can be specified in place of the <code><id></code> if you intend to use the current conversation id:
 ** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
 ** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
 ** Specifying "here" for any other <code>type</code> will raise a <code>TypeError</code>
