@@ -23,13 +23,20 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 === add single tag ===
 
-<code>tagset <"conv"|"user"|"convuser"> <id> <tag></code>
+<code>tagset <type> <id> <tag></code>
 
-* Adds <code><tag></code> to specified <code>conv</code>ersation or <code>user</code> <code><id></code>
-* If <code>convuser</code> is specified, then <code><id></code> must be of format: <code><conv id>|<user id></code> - this creates a  '''per-conversation-user-override''' - the tag will only apply to the user when the user is in the  specified conversation
-* <code>convuser</code> tags always override any global user tags
+* Adds a specific <code>type</code> of <code><tag></code> to the <id>
+* <type> can be:
+** <code>conv</code>ersation, <code><id></code> should be a conversation id
+** <code>user</code>, <code><id></code> should be a user chat id
+** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code> - 
+*** This creates a  '''per-conversation-user-override''' - the tag will only apply to the user when the user is in the specified conversation
+*** <code>convuser</code> tags always override any global user tags
 * '''<code>[ver>=2.7]</code>''' <code><conv id></code> supports wildcard types <code>GROUP</code> and <code>ONE_TO_ONE</code>, which matches any group chat or the user's one-to-one conversation with the bot, respectively. Additionally the <code>*</code> wildcard is supported in <code><user id></code>, which matches any user in the given conversation. These wildcards can be combined with each other e.g. <code>ONE_TO_ONE:*</code> matches all users in their one-to-one conversations.
 * '''<code>[ver>=2.7]</code>''' Allowed characters in <code><tag></code>: letters, numbers, underscore <code>_</code>, dash <code>-</code> and the [https://github.com/hangoutsbot/hangoutsbot/wiki/Customising-Access-Control#commandstagsdeny-prefix deny prefix] (default: <code>!</code>)
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> <code><id><code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
+** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
 * Usage examples:
 
 ```text
