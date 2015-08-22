@@ -57,8 +57,15 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 <code>tagdel <"conv"|"user"|"convuser"> <id> <tag></code>
 
-* Removes <code><tag></code> from specified <code>conv</code>ersation or <code>user</code> <code><id></code>
-* If <code>convuser</code> is specified, then <code><id></code> must be of format: <code><conv id>|<chat id></code> - this removes a  '''per-conversation-user-override'''
+* Removes a specific <code>type</code> of <code><tag></code> from an <code><id></code>
+* <code><type></code> can be:
+** <code>conv</code>ersation, <code><id></code> should be a conversation id
+** <code>user</code>, <code><id></code> should be a user chat id
+** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code>
+* The <code><tag></code>, <code><type></code>, and <code><id></code> must previously exist before they can be removed
+* '''<code>[ver>=2.7.3]</code>''' The shortcut string <code>here</code> <code><id><code> can be specified in place of the <code><id></code> if you intend to use the current conversation:
+** When <code>type</code> is <code>conv</code>, the id <code>here</code> expands to current <code>conv id</code>
+** When <code>type</code> is <code>convuser</code>, the id <code>here</code> expands to current <code>conv id|*</code>
 * Usage examples:
 
 ```text
