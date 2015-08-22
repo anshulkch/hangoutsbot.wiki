@@ -109,12 +109,14 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 <code>tagsuser <user id> [<conv id>]</code>
 
 * Outputs all applicable tags for <code><user id></code> for specified <code><conv id></code> or globally - the extra  context of <code><conv id></code> is important, as a user may have an active '''per-conversation-user-override''',  which can override global tags
+* Specifying string "<code>here</code>" in place of <code><conv id></code> will use the current conversation id
 
 === user list with active tags ===
 
 <code>tagsuserlist <conv id> [<tag> [<tag>] ...]</code>
 
 * Returns a list of all user ids and any active tags for <code><conv id></code>, filtered by <code><tag></code> if supplied -  if multiple <code><tag></code> parameters are supplied, then the user must have all matching <code><tag></code> items.
+* Specifying string "<code>here</code>" in place of <code><conv id></code> will use the current conversation id
 
 === view raw tags ===
 
