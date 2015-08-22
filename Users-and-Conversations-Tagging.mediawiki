@@ -26,7 +26,7 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 <code>tagset <type> <id> <tag></code>
 
 * Adds a specific <code>type</code> of <code><tag></code> to an <code><id></code>
-* <type> can be:
+* <code><type></code> can be:
 ** <code>conv</code>ersation, <code><id></code> should be a conversation id
 ** <code>user</code>, <code><id></code> should be a user chat id
 ** <code>convuser</code>, <code><id></code> must be of format: <code><conv id>|<user id></code>
