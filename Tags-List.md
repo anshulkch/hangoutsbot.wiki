@@ -28,7 +28,9 @@ For the preliminary guide on how to add and remove tags from users and conversat
 
 # `ignore`
 
-This disables bot command responses for users tagged with it. The behaviour is experimental and may change over time (e.g. expanded for custom triggers, etc)
+This disables bot command responses for users tagged with it. The behaviour is experimental and may change over time (e.g. expanded for custom triggers, etc). 
+
+[Configured admins](https://github.com/hangoutsbot/hangoutsbot/wiki/Configuration#admins) will always override this behaviour.
 
 # `mod`
 
