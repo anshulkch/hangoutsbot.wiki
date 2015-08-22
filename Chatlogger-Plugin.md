@@ -9,7 +9,7 @@ This is the modernised plugin version of the old chatlogger hook.
 In `config.json`, add the following keys:
 
 ```
-"chatlogger.path": "/path/to/storage/folder/"
+"chatlogger.path": "/path/to/storage/folder"
 ```
 
-Replace `/path/to/storage/folder/` with the folder of your choice
+Replace `/path/to/storage/folder` with the folder of your choice
