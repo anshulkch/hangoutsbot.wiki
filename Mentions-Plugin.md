@@ -62,7 +62,8 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 * `<name fragment>` cannot contain spaces.
 * Adding optional second parameter `test` will show additional log information inside the current conversation when attempting to alert users. This can be used to check for any @mention errors with specific users.
 
-# Admins: Configuration
+# Configuration
+###### Admins: Configuration
 
 `mentions.enabled`
 
