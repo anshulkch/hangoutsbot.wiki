@@ -1,11 +1,9 @@
 Requires plugin: **mentions**
 
-# Users: Quickstart
+# Quickstart
 
-1. You need to open a 1-on-1 conversation with the bot first and say "hello"
-   (or anything!)
-2. Then give yourself a @mention in another HO where the bot is participating
-   as a group member
+1. You need to open a 1-on-1 conversation with the bot first and say "hello" (or anything!)
+2. Then give yourself a @mention in another HO where the bot is participating as a group member
 
 This procedure is necessary to let the bot know you're alive ;P
 No seriously, the above steps are **required** to authorise two-way
@@ -31,7 +29,7 @@ A @mention matches the following:
   previously `/bot set nickname abc`
   e.g. `@abc` matches nickname `abc` but NOT nicknames `abcd` or `zabc`
 
-# User: Commands
+# User Commands
 
 All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 
@@ -46,14 +44,6 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 * `/whoami` will return the current nickname
 * Call it again to re-set the `<nickname>` as preferred
 
-`mention <name fragment> [test]`
-* Alias for @<name fragment>.
-* Triggers the same mechanism for @mentions.
-* `<name fragment>` cannot contain spaces.
-* Adding optional second parameter `test` will show additional log information
-  inside the current conversation when attempting to alert users. This
-  can be used to check for any @mention errors with specific users.
-
 `bemorespecific`
 * Toggles the "be more specific" guide message if the user inadvertently 
   matches multiple users with their mentions.
@@ -62,6 +52,15 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
   due to multiple users if this is toggled OFF.
 * The state of this toggle can be temporarily overridden with 
   `/bot mention <name fragment> test` 
+
+# Admin Commands
+
+`mention <name fragment> [test]`
+
+* Alias for @<name fragment>.
+* Triggers the same mechanism for @mentions.
+* `<name fragment>` cannot contain spaces.
+* Adding optional second parameter `test` will show additional log information inside the current conversation when attempting to alert users. This can be used to check for any @mention errors with specific users.
 
 # Admins: Configuration
 
