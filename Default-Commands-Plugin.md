@@ -49,7 +49,7 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`:
 
 `user <string name>`
 * Bot searches for users whose names contain `<string name>` in internal user list.
-* Spaces are allowed: `abc x` will match user names `abc xyz` or `abcxyz`, but not `x abc`
+* Spaces allowed: `abc x` will match user names `abc xyz` or `abcxyz`, but not `x abc`
 * The bot will search all users in all participating conversations.
 
 `hangouts`
