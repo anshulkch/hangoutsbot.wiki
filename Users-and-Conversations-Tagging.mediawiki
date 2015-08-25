@@ -42,7 +42,7 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 ! convuser
 |
 ```text
-GROUP|<chat id></code>
+GROUP|<chat id>
   or
 ONE_2_ONE|<chat id>
 ```
@@ -51,7 +51,7 @@ ONE_2_ONE|<chat id>
 ! convuser
 |
 ```text
-GROUP|*</code>
+GROUP|*
   or
 ONE_2_ONE|<chat id>
 ```
