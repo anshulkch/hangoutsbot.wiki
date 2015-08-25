@@ -42,9 +42,9 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 ! rowspan="2" | convuser
 | <code>GROUP|<chat id></code>
 |-
-| <code>ONE_2_ONE|<chat id></code>
-|-
 | rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| <code>ONE_2_ONE|<chat id></code>
 |-
 ! convuser
 |
