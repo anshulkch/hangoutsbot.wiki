@@ -21,8 +21,8 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 
 {|
 |-
-! tag <code><type></code>
-! tag definition
+! type
+! definition
 ! remarks
 |-
 ! convuser
