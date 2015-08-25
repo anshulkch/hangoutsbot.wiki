@@ -28,27 +28,27 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 ! convuser
 | colspan="2" | <code><conv id>|<chat id></code>
 | 
-* applies to a single specific user in a single specific conversation
+* single user in a conversation
 * '''highest-priority'''
 |-
 ! convuser
 | colspan="2" | <code><conv id>|*</code>
-| applies to all users in a single specific conversation
+| all users in a conversation
 |-
 ! convuser
 | <code>GROUP|<chat id></code>
 | <code>ONE_2_ONE|<chat id></code>
-| applies to single specific user in any conversation type matching <code>GROUP<code> or <code>ONE_2_ONE</code>
+| single user in any conversation matching type
 |-
 ! convuser
 | <code>GROUP|*</code>
 | <code>ONE_2_ONE|<chat id></code>
-| applies to all users in any conversation type matching <code>GROUP<code> or <code>ONE_2_ONE</code>
+| all users in any conversation matching type
 |-
 ! user
 | colspan="2" | <code><chat id></code>
 | 
-* applies to specific user in all conversations
+* single user in all conversations
 * '''lowest-priority'''
 |}		
 
