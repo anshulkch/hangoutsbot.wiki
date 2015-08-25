@@ -45,14 +45,11 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 |-
 | <code>ONE_2_ONE|<chat id></code>
 |-
-! convuser
-|
-```text
-GROUP|*
-  or
-ONE_2_ONE|<chat id>
-```
-| all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+! rowspan="2" | convuser
+| <code>GROUP|*</code>
+| rowspan="2" | all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| <code>ONE_2_ONE|<chat id></code>
 |-
 ! user
 | 
