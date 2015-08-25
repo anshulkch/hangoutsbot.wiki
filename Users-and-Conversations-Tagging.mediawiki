@@ -27,9 +27,7 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 |-
 ! convuser
 | <code><conv id>|<chat id></code>
-| 
-* single user in a conversation
-* '''highest-priority'''
+| single user in a conversation ('''highest-priority''')
 |-
 ! convuser
 | <code><conv id>|*</code>
@@ -49,9 +47,7 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 |-
 ! user
 | <code><chat id></code>
-| 
-* single user in all conversations
-* '''lowest-priority'''
+| single user in all conversations ('''lowest-priority''')
 |}		
 
 == Basic Tag Manipulation ==
