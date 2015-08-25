@@ -29,10 +29,10 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 | colspan="2" | <code><conv id>|<chat id></code>
 | 
 * applies to a single specific user in a single specific conversation
-* **highest-priority**
+* '''highest-priority'''
 |-
 ! convuser
-| colspan=2 | <code><conv id>|*</code>
+| colspan="2" | <code><conv id>|*</code>
 | applies to all users in a single specific conversation
 |-
 ! convuser
@@ -46,10 +46,10 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 | applies to all users in any conversation type matching <code>GROUP<code> or <code>ONE_2_ONE</code>
 |-
 ! user
-| colspan=2 | <code><chat id></code>
+| colspan="2" | <code><chat id></code>
 | 
-* applies to specific user everywhere
-* **lowest-priority**
+* applies to specific user in all conversations
+* '''lowest-priority'''
 |}		
 
 == Basic Tag Manipulation ==
