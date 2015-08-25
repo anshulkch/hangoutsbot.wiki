@@ -21,17 +21,22 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 
 {|
 |-
-| colspan=2 | convuser <conv id>|<chat id>
+| convuser
+| colspan=2 | <code><conv id>|<chat id></code>
 |-
-| colspan=2 | convuser <conv id>|*
+| convuser
+| colspan=2 | <code><conv id>|*</code>
 |-
-| convuser GROUP|<chat id>
-| convuser ONE_2_ONE|<chat id>
+| convuser
+| <code>GROUP|<chat id></code>
+| <code>ONE_2_ONE|<chat id></code>
 |-
-| convuser GROUP|*
-| convuser ONE_2_ONE|<chat id>
+| convuser
+| <code>GROUP|*</code>
+| <code>ONE_2_ONE|<chat id></code>
 |-
-| colspan=2 | user <chat id>
+! user
+| colspan=2 | <code><chat id></code>
 |}		
 
 == Basic Tag Manipulation ==
