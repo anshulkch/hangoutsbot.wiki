@@ -17,7 +17,7 @@ The tagging backend supports 3 scopes of tagging:
 
 === User Tag Priority ===
 
-A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conversation-user-override) tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
+A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''' ('''per-conversation-user-override''') tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
 
 {|
 |-
