@@ -15,6 +15,25 @@ The tagging backend supports 3 scopes of tagging:
 * '''''per-conversation-user-override''''' tags: tag any user for a specific conversation. These tags only apply to the user in that specific conversation, otherwise global per-user tags will be used. This is why these tags are considered a ''subset of per-user tagging''
 ** '''Important:''' Tags assigned via per-conversation-user-override will supersede any per-user tags that the user might have globally, when inside the specified conversation.
 
+=== User Tag Priority ===
+
+A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conversation-user-override) tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
+
+{|
+|-
+| colspan=2 | convuser <conv id>|<chat id>
+|-
+| colspan=2 | convuser <conv id>|*
+|-
+| convuser GROUP|<chat id>
+| convuser ONE_2_ONE|<chat id>
+|-
+| convuser GROUP|*
+| convuser ONE_2_ONE|<chat id>
+|-
+| colspan=2 | user <chat id>
+|}		
+
 == Basic Tag Manipulation ==
 
 '''<code>[ver<2.7]</code>''' Requires plugin: '''unittest_tags''', '''<code>[ver>=2.7]</code>''' no plugin dependency
