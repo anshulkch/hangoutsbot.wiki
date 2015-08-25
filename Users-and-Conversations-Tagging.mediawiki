@@ -35,16 +35,20 @@ A user can be tagged via a <code>user</code> or <code>convuser</code> (per-conve
 |-
 ! convuser
 |
-```
+```text
 GROUP|<chat id></code>
+
 ONE_2_ONE|<chat id>
 ```
 | single user in any conversation matching type
 |-
 ! convuser
 |
-<code>GROUP|*</code><br />
-<code>ONE_2_ONE|<chat id></code>
+```text
+GROUP|*</code>
+
+ONE_2_ONE|<chat id>
+```
 | all users in any conversation matching type
 |-
 ! user
