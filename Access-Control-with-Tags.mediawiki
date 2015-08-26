@@ -109,7 +109,7 @@ To remove a per-conversation user tag:
 /bot tagdel convuser <conv id>|<user id> default-rename
 ```
 
-: Tags assigned to users are prioritised based on their specificity - per-conversation user tags override any global tags. Please see the reference article on [[Users-and-Conversations-Tagging#tagging-users|Tagging Users]]
+: '''Note:''' Tags assigned to users are prioritised based on their specificity: per-conversation user tags override any global tags. Please see the reference article on [[Users-and-Conversations-Tagging#tagging-users|Tagging Users]]
 
 : Command Reference: [[Users-and-Conversations-Tagging#basic-tag-manipulation|Basic Tag Manipulation]]
 
