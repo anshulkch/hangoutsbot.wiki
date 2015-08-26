@@ -124,9 +124,11 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 
 * Dumps the state of <code>bot.tags.indices</code>, mainly for debugging
 
-== User Tag Priority ==
+== Tagging Users ==
 
 A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''' ('''per-conversation-user-override''') tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
+
+=== User Tag Priority ===
 
 {|
 |-
@@ -167,7 +169,7 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 * <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
 * <code>user *</code> is only available in '''bot version >= 2.7.3'''
 
-=== Behaviour ===
+=== Working Example ===
 
 Given the following example:
 
