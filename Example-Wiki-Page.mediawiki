@@ -1,18 +1,30 @@
-
-<pre>
-"admins": []
-</pre>
-
-This key defines bot administrators and is an empty list for new bots. During [https://github.com/hangoutsbot/hangoutsbot/blob/master/INSTALL.md#initial-configuration Initial Configuration], the starter plugin will add the first administrator "chat id" to this list automatically.
-
-:Note: XYZ
-
-It can also be configured manually, by editing the file and adding chat ids to the list. A bot can have unlimited administrators. Example:
-
-```json
-"admins": [
-  "111111111111111111111",
-  "111111111111111111112",
-  "111111111111111111113"
-]
-```
+{|
+|-
+! type
+! definition
+! remarks
+|-
+! convuser
+| <code><convid>|<chatid></code>
+| single user in a conversation ('''highest-priority''')
+|-
+! convuser
+| <code><convid>|*</code>
+| all users in a conversation
+|-
+! rowspan="2" | convuser
+| <code>GROUP|<chatid></code>
+| rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| style=white-space:nowrap | <code>ONE_2_ONE|<chatid></code>
+|-
+! rowspan="2" | convuser
+| <code>GROUP|*</code>
+| rowspan="2" | all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| <code>ONE_2_ONE|*</code>
+|-
+! user
+| <code><chatid></code>
+| single user in all conversations ('''lowest-priority''')
+|}	
