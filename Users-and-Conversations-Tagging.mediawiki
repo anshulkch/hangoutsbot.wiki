@@ -26,18 +26,18 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 ! remarks
 |-
 ! convuser
-| <code><conv id>|<chat id></code>
+| <code><convid>|<chatid></code>
 | single user in a conversation ('''highest-priority''')
 |-
 ! convuser
-| <code><conv id>|*</code>
+| <code><convid>|*</code>
 | all users in a conversation
 |-
 ! rowspan="2" | convuser
-| <code>GROUP|<chat id></code>
+| <code>GROUP|<chatid></code>
 | rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
 |-
-| <code>ONE_2_ONE|<chat id></code>
+| <code>ONE_2_ONE|<chatid></code>
 |-
 ! rowspan="2" | convuser
 | <code>GROUP|*</code>
@@ -46,9 +46,12 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 | <code>ONE_2_ONE|*</code>
 |-
 ! user
-| <code><chat id></code>
+| <code><chatid></code>
 | single user in all conversations ('''lowest-priority''')
 |}		
+
+* <code><convid></code> is a specific '''conv'''ersation '''id''' as returned by commands such as <code>/bot whereami</code> or <code>/bot convfilter</code>
+* <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
 
 == Basic Tag Manipulation ==
 
