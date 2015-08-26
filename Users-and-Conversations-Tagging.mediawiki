@@ -37,7 +37,7 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 | <code>GROUP|<chatid></code>
 | rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
 |-
-| style="white-space: nowrap;" | <code>ONE_2_ONE|<chatid></code>
+| style=white-space:nowrap | <code>ONE_2_ONE|<chatid></code>
 |-
 ! rowspan="2" | convuser
 | <code>GROUP|*</code>
