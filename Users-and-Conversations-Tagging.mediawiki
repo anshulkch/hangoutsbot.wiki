@@ -26,29 +26,29 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 ! remarks
 |-
 ! convuser
-| <code><convid>|<chatid></code>
+| <pre><convid>|<chatid></pre>
 | single user in a conversation ('''highest-priority''')
 |-
 ! convuser
-| <code><convid>|*</code>
+| <pre><convid>|*</pre>
 | all users in a conversation
 |-
 ! rowspan="2" | convuser
-| <code>GROUP|<chatid></code>
+| <pre>GROUP|<chatid></pre>
 | rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
 |-
-| style=white-space:nowrap | <code>ONE_2_ONE|<chatid></code>
+| <pre>ONE_2_ONE|<chatid></pre>
 |-
 ! rowspan="2" | convuser
-| <code>GROUP|*</code>
+| <pre>GROUP|*</pre>
 | rowspan="2" | all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
 |-
-| <code>ONE_2_ONE|*</code>
+| <pre>ONE_2_ONE|*</pre>
 |-
 ! user
-| <code><chatid></code>
+| <pre><chatid></pre>
 | single user in all conversations ('''lowest-priority''')
-|}		
+|}	
 
 * <code><convid></code> is a specific '''conv'''ersation '''id''' as returned by commands such as <code>/bot whereami</code> or <code>/bot convfilter</code>
 * <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
