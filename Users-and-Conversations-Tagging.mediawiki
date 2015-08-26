@@ -47,11 +47,47 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 |-
 ! user
 | <pre><chatid></pre>
-| single user in all conversations ('''lowest-priority''')
+| single user in all conversations
+|-
+! user
+| <pre>*</pre>
+| all users ('''lowest-priority''')
 |}	
 
 * <code><convid></code> is a specific '''conv'''ersation '''id''' as returned by commands such as <code>/bot whereami</code> or <code>/bot convfilter</code>
 * <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
+* <code>user *</code> is only available in version >= 2.7.3
+
+==== Behaviour ====
+
+Given the following example:
+
+```text
+User 100
+  * has 1-to-1 with bot, conversation id: AAA
+  * is member of group, conversation id: BBB
+  * is member of group convesation id: CCC
+
+User 200
+  * has 1-to-1 with bot, conversation id: DDD
+  * is member of group, conversation id: BBB
+  * is member of group convesation id: CCC
+
+/bot tagset user * TAG-BASE
+/bot tagset user 100 TAG-A
+/bot convuser ONE_2_ONE|* TAG-B
+/bot convuser CCC|* TAG-C
+
+Therefore, in conversation:
+  * AAA, user 100 has tag: TAG-B
+  * BBB
+    * user 100 has tag: TAG-A
+    * user 200 has tag: TAG-BASE
+  * CCC
+    * user 100 has tag: TAG-C
+    * user 200 has tag: TAG-C
+  * DDD, user 200 has tag: TAG-B
+```
 
 == Basic Tag Manipulation ==
 
