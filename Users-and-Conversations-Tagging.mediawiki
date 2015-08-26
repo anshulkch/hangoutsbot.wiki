@@ -12,7 +12,7 @@ The tagging backend supports 3 scopes of tagging:
 
 * '''per-conversation''' tagging: tag any conversation
 * '''per-user''' tagging: tag any user
-* '''''per-conversation-user-override''''' tags: tag any user for a specific conversation. '''These tags only apply to the user in that specific conversation''', otherwise global per-user tags will be used. This is why these tags are considered a ''subset of per-user tagging''
+* '''''per-conversation-user-override''''' tags: tag any user for a specific conversation. '''These tags only apply to the user in that specific conversation''', otherwise global per-user tags will be used.
 ** '''Important:''' Tags assigned via per-conversation-user-override will supersede any per-user tags that the user might have globally, when inside the specified conversation.
 
 === User Tag Priority ===
