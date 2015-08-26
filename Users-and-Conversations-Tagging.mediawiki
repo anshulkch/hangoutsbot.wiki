@@ -66,12 +66,12 @@ Given the following example:
 User 100
   * has 1-to-1 with bot, conversation id: AAA
   * is member of group, conversation id: BBB
-  * is member of group convesation id: CCC
+  * is member of group conversation id: CCC
 
 User 200
   * has 1-to-1 with bot, conversation id: DDD
   * is member of group, conversation id: BBB
-  * is member of group convesation id: CCC
+  * is member of group conversation id: CCC
 
 Given the following /bot commands:
 /bot tagset user * TAG-BASE
