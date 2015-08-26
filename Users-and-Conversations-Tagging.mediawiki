@@ -171,8 +171,6 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 
 === Working Example ===
 
-Given the following example:
-
 ```text
 User 100
   * has 1-to-1 with bot, conversation id: AAA
