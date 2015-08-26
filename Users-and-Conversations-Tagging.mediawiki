@@ -15,81 +15,6 @@ The tagging backend supports 3 scopes of tagging:
 * '''''per-conversation-user-override''''' tags: tag any user for a specific conversation. '''These tags only apply to the user in that specific conversation''', otherwise global per-user tags will be used.
 ** '''Important:''' Tags assigned via per-conversation-user-override will supersede any per-user tags that the user might have globally, when inside the specified conversation.
 
-=== User Tag Priority ===
-
-A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''' ('''per-conversation-user-override''') tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
-
-{|
-|-
-! type
-! definition
-! remarks
-|-
-! convuser
-| <pre><convid>|<chatid></pre>
-| single user in a conversation ('''highest-priority''')
-|-
-! convuser
-| <pre><convid>|*</pre>
-| all users in a conversation
-|-
-! rowspan="2" | convuser
-| <pre>GROUP|<chatid></pre>
-| rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
-|-
-| <pre>ONE_2_ONE|<chatid></pre>
-|-
-! rowspan="2" | convuser
-| <pre>GROUP|*</pre>
-| rowspan="2" | all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
-|-
-| <pre>ONE_2_ONE|*</pre>
-|-
-! user
-| <pre><chatid></pre>
-| single user in all conversations
-|-
-! user
-| <pre>*</pre>
-| all users ('''lowest-priority''')
-|}	
-
-* <code><convid></code> is a specific '''conv'''ersation '''id''' as returned by commands such as <code>/bot whereami</code> or <code>/bot convfilter</code>
-* <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
-* <code>user *</code> is only available in '''bot version >= 2.7.3'''
-
-==== Behaviour ====
-
-Given the following example:
-
-```text
-User 100
-  * has 1-to-1 with bot, conversation id: AAA
-  * is member of group, conversation id: BBB
-  * is member of group conversation id: CCC
-
-User 200
-  * has 1-to-1 with bot, conversation id: DDD
-  * is member of group, conversation id: BBB
-  * is member of group conversation id: CCC
-
-Given the following /bot commands:
-/bot tagset user * TAG-BASE
-/bot tagset user 100 TAG-A
-/bot convuser ONE_2_ONE|* TAG-B
-/bot convuser CCC|* TAG-C
-
-Therefore, in conversation:
-  * AAA, user 100 has tag: TAG-B
-  * BBB
-    * user 100 has tag: TAG-A
-    * user 200 has tag: TAG-BASE
-  * CCC
-    * user 100 has tag: TAG-C
-    * user 200 has tag: TAG-C
-  * DDD, user 200 has tag: TAG-B
-```
-
 == Basic Tag Manipulation ==
 
 '''<code>[ver<2.7]</code>''' Requires plugin: '''unittest_tags''', '''<code>[ver>=2.7]</code>''' no plugin dependency
@@ -198,6 +123,81 @@ This section lists common tasks that can be performed with tag-related <code>/bo
 <code>tagindexdump</code>
 
 * Dumps the state of <code>bot.tags.indices</code>, mainly for debugging
+
+== User Tag Priority ==
+
+A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''' ('''per-conversation-user-override''') tag. User tags are assigned by specificity - higher-specificity tags definitions will completely override lower-specificity definitions.
+
+{|
+|-
+! type
+! definition
+! remarks
+|-
+! convuser
+| <pre><convid>|<chatid></pre>
+| single user in a conversation ('''highest-priority''')
+|-
+! convuser
+| <pre><convid>|*</pre>
+| all users in a conversation
+|-
+! rowspan="2" | convuser
+| <pre>GROUP|<chatid></pre>
+| rowspan="2" | single user in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| <pre>ONE_2_ONE|<chatid></pre>
+|-
+! rowspan="2" | convuser
+| <pre>GROUP|*</pre>
+| rowspan="2" | all users in any <code>GROUP</code> or <code>ONE_2_ONE</code> conversation
+|-
+| <pre>ONE_2_ONE|*</pre>
+|-
+! user
+| <pre><chatid></pre>
+| single user in all conversations
+|-
+! user
+| <pre>*</pre>
+| all users ('''lowest-priority''')
+|}	
+
+* <code><convid></code> is a specific '''conv'''ersation '''id''' as returned by commands such as <code>/bot whereami</code> or <code>/bot convfilter</code>
+* <code><chatid></code> is a specific user '''chat id''' as returned by commands such as <code>/bot whoami</code> or <code>/bot convusers</code>
+* <code>user *</code> is only available in '''bot version >= 2.7.3'''
+
+=== Behaviour ===
+
+Given the following example:
+
+```text
+User 100
+  * has 1-to-1 with bot, conversation id: AAA
+  * is member of group, conversation id: BBB
+  * is member of group conversation id: CCC
+
+User 200
+  * has 1-to-1 with bot, conversation id: DDD
+  * is member of group, conversation id: BBB
+  * is member of group conversation id: CCC
+
+Given the following /bot commands:
+/bot tagset user * TAG-BASE
+/bot tagset user 100 TAG-A
+/bot convuser ONE_2_ONE|* TAG-B
+/bot convuser CCC|* TAG-C
+
+Therefore, in conversation:
+  * AAA, user 100 has tag: TAG-B
+  * BBB
+    * user 100 has tag: TAG-A
+    * user 200 has tag: TAG-BASE
+  * CCC
+    * user 100 has tag: TAG-C
+    * user 200 has tag: TAG-C
+  * DDD, user 200 has tag: TAG-B
+```
 
 == Framework Documentation ==
 
