@@ -97,6 +97,8 @@ To see which tags are available for commands, you can use [[Users-and-Conversati
 
 === grant/block per-conversation ===
 
+'''Note:''' Tags assigned to users are prioritised based on their specificity: per-conversation user tags override any global tags. Please see the reference article on [[Users-and-Conversations-Tagging#tagging-users|Tagging Users]]
+
 You can grant a per-conversation user tag:
 
 ```text
@@ -108,8 +110,6 @@ To remove a per-conversation user tag:
 ```text
 /bot tagdel convuser <conv id>|<user id> default-rename
 ```
-
-: '''Note:''' Tags assigned to users are prioritised based on their specificity: per-conversation user tags override any global tags. Please see the reference article on [[Users-and-Conversations-Tagging#tagging-users|Tagging Users]]
 
 : Command Reference: [[Users-and-Conversations-Tagging#basic-tag-manipulation|Basic Tag Manipulation]]
 
