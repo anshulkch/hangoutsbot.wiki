@@ -26,17 +26,11 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 ! remarks
 |-
 ! convuser
-|
-```text
-<conv id>|<chat id>
-```
+| <code><conv id>|<chat id></code>
 | single user in a conversation ('''highest-priority''')
 |-
 ! convuser
-| 
-```text
-<conv id>|*
-```
+| <code><conv id>|*</code>
 | all users in a conversation
 |-
 ! rowspan="2" | convuser
@@ -52,10 +46,7 @@ A user can be tagged via a '''<code>user</code>''' or '''<code>convuser</code>''
 | <code>ONE_2_ONE|*</code>
 |-
 ! user
-| 
-```text
-<chat id>
-```
+| <code><chat id></code>
 | single user in all conversations ('''lowest-priority''')
 |}		
 
