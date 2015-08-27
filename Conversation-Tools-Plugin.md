@@ -50,6 +50,7 @@ plugin implements a basic set of (admin-only) commands to manage users and chats
   [with|add <user id> [<user id>]*]
   [quietly]
   [norename]
+  [test]
 ```
 
 * Creates a new group conversation based on the list of users from the specified conversation
