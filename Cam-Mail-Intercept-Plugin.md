@@ -41,11 +41,18 @@ Conversation to which the plugin listens and to which notifications are sent
 Alarm (Domotics) system parameters
 ```
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
+"alarmsysoffregexp" : "value=\"0\""
+```
+Format of the mail subject (regexp and index in the regexp where the camera/location name can be found)
+```
+"alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 } # second word of subject is location
+````
+Url and credentials for notifying the domotics or alarm system
+<location> will be substituted by the camera (location) name
+```
 "alarmnoturl"       : "http://10.10.10.32/%(location)s/pulse"
 "alarmsysusr"       : "camera",
 "alarmsyspwd"       : "mypassword",
-"alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 } # second word of subject is location
-"alarmsysoffregexp" : "value=\"0\""
 ```
 Camera credentials for grabbing camera sapshots (assuming basic authentication)
 ```
