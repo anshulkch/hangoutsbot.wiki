@@ -37,7 +37,7 @@ Some notifications can trigger an action on a Domotics system (currently only ht
 "campwd"            : "myCAMpassword"
 "camusr"            : "CAMdmin"
                        # list of direct camera url's for grabbing life jpeg snapshots
-"camurls"           : { 'achter' : 'http://10.10.10.31:27116/snapshot.cgi',
-                        'zij'    : 'http://10.10.10.33:27118/snapshot.cgi'
-```
+"camurls"           : { 'backcam'   : 'http://10.10.10.31:27116/snapshot.cgi',
+                        'frontcam'  : 'http://10.10.10.33:27118/snapshot.cgi'
                       }
+```
