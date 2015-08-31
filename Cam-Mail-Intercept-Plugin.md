@@ -9,7 +9,7 @@ These systems will typically generate email notifications. This plugin acts as a
 * **Trigger actions**: when connected to a domotics system, the plugin can send http/https messages to trigger actions on the domotics system. Currently we only support the PUT method, we believe POST methods should also be supported in the future 
 * **Mail relay**: some devices like printers, cams, scanners and routers may want to send out mail messages. It is considered dangerous to enter your gmail or other provider's credentials in these 'untrusted' devices. The plugin acts as a mail relay on your local network. Your devices can deliver their mail to the plugin's smtp interface without requiring credentials.  The mails are then forwarded over the internet using your bot's gmail credentials. We recommend to create an app-specific password (part of Google's 2-factor authentication scheme).
 
-This plugin has been tested only with a Synology Surveillance station, together with Apexis J webcams. It should however work with any system that generates email notifications.
+This plugin has been tested only with a Synology Surveillance station, together with Apexis J webcams. It should however work with any system that generates email notifications. You can run the bot on the Synology system itself.
 
 # Limitations
 * Only the subject of an email is inserted in a conversation (besides the image attachment). The rationale for this is that the systems that send messages send these in an automatic way, so the body of the mail does not add much value in most cases.
@@ -77,4 +77,23 @@ List of camera url's (also conversation keywords for grabbing live snapshots):
 "camurls"           : { 'backcam'   : 'http://10.10.10.31:27116/snapshot.cgi',
                         'frontcam'  : 'http://10.10.10.33:27118/snapshot.cgi'
                       }
+```
+
+# Startup script for Synology
+If you decide to install hangoutsbot on the Synology station itself, create a user 'botty' and create a `/etc/init/hangoutsbot.conf`file with following content:
+```
+# only start this service after the httpd user process has started
+start on started httpd-user
+
+# stop the service gracefully if the runlevel changes to 'reboot'
+stop on runlevel [06]
+
+# run the scripts as the 'botty' (or a name of your choice) user. Running as root (the default) is a bad idea.
+# you need to create this user first !
+setuid botty
+
+# exec the process. Use fully formed path names so that there is no reliance on $PATH
+# the 'www' file is a node.js script which starts the foobar application.
+exec /usr/bin/python3 /volume1/homes/botty/hangoutsbot/hangupsbot/hangupsbot.py
+
 ```
