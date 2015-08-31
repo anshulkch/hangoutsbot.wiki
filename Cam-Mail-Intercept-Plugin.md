@@ -44,7 +44,7 @@ Conversation to which the plugin listens and to which notifications are sent
 "cammailcid"        : "Umyconversationid45dsseAQ"
 ```
 
-Alarm (Domotics) system parameters. Alarmsysurl is the url that will be fetched to determine whether the alarm system is active or not. If the alarm system is not activated, alarm messages will not be inserted in the conversation. "alarmsysoffregexp" is the pattern that must be found in the reply in order to conclude that the alarm system is disabled.
+Alarm (Domotics) system parameters. Alarmsysurl is the url that will be fetched to determine whether the alarm system is active or not. If the alarm system is not activated, alarm messages will not be inserted in the conversation. "alarmsysoffregexp" is the pattern that must be found in the reply in order to conclude that the alarm system is disabled. The "alarmsysusr" and "alarmsyspwd" credentials will be used in the GET request.
 ```
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
 "alarmsysoffregexp" : "value=\"0\""
