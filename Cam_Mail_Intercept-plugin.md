@@ -27,9 +27,11 @@ This plugin has been tested only with a Synology Surveillance station, together 
 
 # Settings in `config.json`
 
+SMTP communication credentials for forwarding to external provider on Internet.
+For Google, please consider the use of application-specific passwords (part of 2 factor authentication mechanism)
 ```
 "extsmtpuser"       : "name_of_mybot@gmail.com"
-"extsmtppwd"        : "botsmtppassword" # recommend to use an app password (and 2 factor authentication)
+"extsmtppwd"        : "botsmtppassword" # recommend to use an app password
 ````
 Conversation to which the plugin listens and to which notifications are sent
 ```
