@@ -32,7 +32,13 @@ For Google, please consider the use of application-specific passwords (part of 2
 ```
 "extsmtpuser"       : "name_of_mybot@gmail.com"
 "extsmtppwd"        : "botsmtppassword" # recommend to use an app password
-````
+```
+Plugin's internal SMTP listener address and port
+```
+"intsmtpaddress"    : "127.0.0.1"
+"intsmtpport"       : "10025"
+```
+
 Conversation to which the plugin listens and to which notifications are sent
 ```
 "cammailcid"        : "Umyconversationid45dsseAQ"
@@ -43,9 +49,9 @@ Alarm (Domotics) system parameters
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
 "alarmsysoffregexp" : "value=\"0\""
 ```
-Format of the mail subject (regexp and index in the regexp where the camera/location name can be found)
+Format of the mail subject (regexp and index in the regexp where the camera/location name can be found). In the exaple regexp below, the second word represents the location/camera name.
 ```
-"alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 } # second word of subject is location
+"alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 } 
 ````
 Url and credentials for notifying the domotics or alarm system
 <location> will be substituted by the camera (location) name
