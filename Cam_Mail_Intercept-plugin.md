@@ -1,3 +1,5 @@
+Attention: work in progress, software not yet uploaded
+
 Plugin that can be useful for integrating surveillance systems, webcams and domotics systems into hangoutsbot.
 These systems will typically generate email notifications. This plugin acts as a simple local smtp relay and intercepts messages in order to insert them (and their attached pictures) in the hangouts conversation.
 
@@ -22,7 +24,7 @@ Some notifications can trigger an action on a Domotics system (currently only ht
 
 # Settings in `config.json`
 
-"extsmtpuser"       : "name_of_mybot@gmail.com"
+`"extsmtpuser"       : "name_of_mybot@gmail.com"
 "extsmtppwd"        : "botsmtppassword" # recommend to use an app password (and 2 factor authentication)
 "cammailcid"        : "Umyconversationid45dsseAQ"
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
@@ -36,4 +38,5 @@ Some notifications can trigger an action on a Domotics system (currently only ht
                        # list of direct camera url's for grabbing life jpeg snapshots
 "camurls"           : { 'achter' : 'http://10.10.10.31:27116/snapshot.cgi',
                         'zij'    : 'http://10.10.10.33:27118/snapshot.cgi'
+`
                       }
