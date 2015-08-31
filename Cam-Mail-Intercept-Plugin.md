@@ -11,6 +11,8 @@ These systems will typically generate email notifications. This plugin acts as a
 
 This plugin has been tested only with a Synology Surveillance station, together with Apexis J webcams. It should however work with any system that generates email notifications.
 
+# Limitations
+* Only the subject of an email is inserted in a conversation (besides the image attachmentà. The rationale for this is that the systems that send messages send these in an automatic way, so the body of the mail does not add much value in most cases.
 
 # User Commands
 
