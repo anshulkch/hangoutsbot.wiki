@@ -32,6 +32,8 @@ For Google, please consider the use of application-specific passwords (part of 2
 ```
 "extsmtpuser"       : "name_of_mybot@gmail.com"
 "extsmtppwd"        : "botsmtppassword" # recommend to use an app password
+"extsmtpserver"     : "smtp.gmail.com" (optional default value gmail server) 
+"extsmtpport"       : "587" (optional, default value 587)
 ```
 Plugin's internal SMTP listener address and port. Use the real address or name of the system on which the bot is installed instead of the loopback address in case the service needs to be reached from another system on your lan.
 ```
