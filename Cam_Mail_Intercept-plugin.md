@@ -30,16 +30,29 @@ This plugin has been tested only with a Synology Surveillance station, together 
 ```
 "extsmtpuser"       : "name_of_mybot@gmail.com"
 "extsmtppwd"        : "botsmtppassword" # recommend to use an app password (and 2 factor authentication)
+````
+Conversation to which the plugin listens and to which notifications are sent
+```
 "cammailcid"        : "Umyconversationid45dsseAQ"
+```
+
+Alarm (Domotics) system parameters
+```
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
 "alarmnoturl"       : "http://10.10.10.32/%(location)s/pulse"
 "alarmsysusr"       : "camera",
 "alarmsyspwd"       : "mypassword",
 "alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 } # second word of subject is location
 "alarmsysoffregexp" : "value=\"0\""
+```
+Camera credentials for grabbing camera sapshots (assuming basic authentication)
+```
 "campwd"            : "myCAMpassword"
 "camusr"            : "CAMdmin"
-                       # list of direct camera url's for grabbing life jpeg snapshots
+```
+
+List of camera url's (also conversation keywords for grabbing live snapshots):
+```                   
 "camurls"           : { 'backcam'   : 'http://10.10.10.31:27116/snapshot.cgi',
                         'frontcam'  : 'http://10.10.10.33:27118/snapshot.cgi'
                       }
