@@ -5,7 +5,7 @@ These systems will typically generate email notifications. This plugin acts as a
 
 #Functions:
 * **Notification**: intercept notification emails (like motion detection mails with attached snapshot image) and insert the notification and snapshot image in the conversation.
-* **Grab snapshots from cameras**: User request to insert a new snapshot: typing the name of the camera will let the plugin grab a new snapshot and insert it into the conversation
+* **Grab snapshots from cameras**: typing the name of the camera in the conversation will let the plugin grab a new snapshot and insert it into the conversation
 * **Trigger actions**: when connected to a domotics system, the plugin can send http/https messages to trigger actions on the domotics system. Currently we only support the PUT method, we believe POST methods should also be supported in the future 
 * **Mail relay**: some devices like printers, cams, scanners and routers may want to send out mail messages. It is considered dangerous to enter your gmail or other provider's credentials in these 'untrusted' devices. The plugin acts as a mail relay on your local network. Your devices can deliver their mail to the plugin's smtp interface without requiring credentials.  The mails are then forwarded over the internet using your bot's gmail credentials. We recommend to create an app-specific password (part of Google's 2-factor authentication scheme).
 
