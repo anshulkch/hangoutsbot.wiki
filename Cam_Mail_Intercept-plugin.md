@@ -4,9 +4,10 @@ Plugin that can be used for integrating surveillance systems, webcams and domoti
 These systems will typically generate email notifications. This plugin acts as a simple local smtp relay and intercepts messages in order to insert them (and their attached pictures) in the hangouts conversation.
 
 Functions:
-* Notification: intercept notification emails (like motion detection mails with attached snapshot image) and insert the notification and snapshot image in the conversation.
-* Grab snapshots from cameras: User request to insert a new snapshot: typing the name of the camera will let the plugin grab a new snapshot and insert it into the conversation
-* Trigger actions: when connected to a domotics system, the plugin can send http/https messages to trigger actions on the domotics system. Currently we only support the PUT method, we believe POST methods should also be supported in the future 
+* **Notification**: intercept notification emails (like motion detection mails with attached snapshot image) and insert the notification and snapshot image in the conversation.
+* **Grab snapshots from cameras**: User request to insert a new snapshot: typing the name of the camera will let the plugin grab a new snapshot and insert it into the conversation
+* **Trigger actions**: when connected to a domotics system, the plugin can send http/https messages to trigger actions on the domotics system. Currently we only support the PUT method, we believe POST methods should also be supported in the future 
+* **Mail relay**: some devices like printers and routers may want to send out mail messages. It is considered dangerous to enter your gmail or other provider's credentials in these 'untrusted' devices. The plugin acts as a mail relay on your local network that does not require any credentials. The mails are forwarded using your bot's credentials. 
 
 This plugin has been tested only with a Synology Surveillance station, together with Apexis J webcams. It should however work with any system that generates email notifications.
 
