@@ -80,7 +80,7 @@ List of camera url's (also conversation keywords for grabbing live snapshots):
 ```
 
 # Startup script for Synology
-If you decide to install hangoutsbot on the Synology station itself, create a user 'botty' and create a `/etc/init/hangoutsbot.conf` file with following content:
+If you decide to install hangoutsbot on the Synology station itself, create a user 'botty' (or whatever name you want) and create a `/etc/init/hangoutsbot.conf` file with following content:
 ```
 # only start this service after the httpd user process has started
 start on started httpd-user
@@ -97,3 +97,4 @@ setuid botty
 exec /usr/bin/python3 /volume1/homes/botty/hangoutsbot/hangupsbot/hangupsbot.py
 
 ```
+For debugging, it may be required to give this user a /bin/sh shell at login (e.g by editing `/etc/passwd`)
