@@ -4,6 +4,8 @@ Plugin that can be used for integrating surveillance systems, webcams and domoti
 These systems will typically generate email notifications. This plugin acts as a simple local smtp relay and intercepts messages in order to insert them (and their attached pictures) in the hangouts conversation.
 
 #Functions:
+This plugin provides several functions, but its most important merit is that it separates your internal home network from the Internet. No incoming flows into your home network need to be allowed on your firewall. No messing with NAT translations, ... 
+
 * **Notification**: intercept notification emails (like motion detection mails with attached snapshot image) and insert the notification and snapshot image in the conversation.
 * **Grab snapshots from cameras**: typing the name of the camera in the conversation will let the plugin grab a new snapshot and insert it into the conversation
 * **Trigger actions**: when connected to a domotics system, the plugin can send http/https messages to trigger actions on the domotics system. Currently we only support the PUT method, we believe POST methods should also be supported in the future 
