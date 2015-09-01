@@ -27,7 +27,7 @@ Taking a snapshot image from a connected cam is not done through a `/bot` comman
 
 `/bot interceptCamMail`
 
-* Let the current conversation `<convid>` receive alarms from the surveillance system
+* Let the current conversation `<convid>` receive alarms from the surveillance system. ATTENTION: does not work in this version, configure the conversation id in `config.json`for now.
 
 # Admin Commands
 
