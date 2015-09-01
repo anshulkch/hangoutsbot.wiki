@@ -18,6 +18,9 @@ This plugin has been tested only with a Synology Surveillance station, together 
 
 # User Commands
 
+Taking a snapshot image from a connected cam is not done through a `/bot` command, but is part of the normal conversation. Just type the name of a camera as defined in `camurls`at the beginning of a message(case insensitive).
+`backcam``
+
 `/bot interceptCamMail`
 
 * Let the current conversation `<convid>` receive alarms from the surveillance system
