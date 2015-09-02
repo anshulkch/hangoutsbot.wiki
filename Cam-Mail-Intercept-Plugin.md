@@ -67,7 +67,7 @@ Format of the mail subject (regexp and index in the regexp where the camera/loca
 "alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 }  # (optional) 
 ````
 Url and credentials for notifying the domotics or alarm system
-<location> will be substituted by the camera (location) name
+`<location>` will be substituted by the camera (location) name
 ```
 "alarmnoturl"       : "http://10.10.10.32/%(location)s/pulse"
 "alarmsysusr"       : "camera",
