@@ -46,23 +46,23 @@ For Google, please consider the use of application-specific passwords (part of 2
 "extsmtpserver"     : "smtp.gmail.com" (optional default value gmail server) 
 "extsmtpport"       : "587" (optional, default value 587)
 ```
-Plugin's internal SMTP listener address and port. Use the real address or name of the system on which the bot is installed instead of the loopback address in case the service needs to be reached from another system on your lan.
+Plugin's internal SMTP listener address and port. Use the real address or name of the system on which the bot is installed instead of the loopback address in case the service needs to be reached from another system on your lan. If these parameters are missing, the hostname of your bot system will be used and the smtp service will run on port 10025:
 ```
 "intsmtpaddress"    : "127.0.0.1" # (optional) default is your hostname
 "intsmtpport"       : "10025"     # (optional) default "10025"
 ```
 
-Conversation to which the plugin listens and to which notifications are sent
+Conversation to which the plugin listens and to which notifications are sent:
 ```
 "cammailcid"        : "Umyconversationid45dsseAQ"
 ```
 
-Alarm (Domotics) system parameters. Alarmsysurl is the url that will be fetched to determine whether the alarm system is active or not. If the alarm system is not activated, alarm messages will not be inserted in the conversation. "alarmsysoffregexp" is the pattern that must be found in the reply in order to conclude that the alarm system is disabled. The "alarmsysusr" and "alarmsyspwd" credentials will be used in the GET request. These parameters are optional.
+Alarm (Domotics) system parameters. Alarmsysurl is the url that will be fetched to determine whether the alarm system is active or not. If the alarm system is not activated, alarm messages will not be inserted in the conversation. "alarmsysoffregexp" is the pattern that must be found in the reply in order to conclude that the alarm system is disabled. The "alarmsysusr" and "alarmsyspwd" credentials will be used in the GET request. These parameters are optional:
 ```
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
 "alarmsysoffregexp" : "value=\"0\""
 ```
-Format of the mail subject (regexp and index in the regexp where the camera/location name can be found). In the exaple regexp below, the second word represents the location/camera name. The location/camera name is used as an index in the `camurls` dictionary.
+Format of the mail subject (regexp and index in the regexp where the camera/location name can be found). In the exaple regexp below, the second word represents the location/camera name. The location/camera name is used as an index in the `camurls` dictionary:
 ```
 "alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 }  # (optional) 
 ````
@@ -73,7 +73,7 @@ Url and credentials for notifying the domotics or alarm system
 "alarmsysusr"       : "camera",
 "alarmsyspwd"       : "mypassword",
 ```
-Camera credentials for grabbing camera sapshots (assuming basic authentication)
+Camera credentials for grabbing camera sapshots (assuming basic authentication):
 ```
 "campwd"            : "myCAMpassword"
 "camusr"            : "CAMdmin"
