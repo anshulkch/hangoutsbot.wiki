@@ -1,6 +1,6 @@
 Attention: work in progress, software not yet uploaded
 
-Plugin that can be used for integrating surveillance systems, webcams and domotics systems into hangoutsbot.
+Plugin that can be used for integrating surveillance systems, webcams and home automation systems into hangoutsbot.
 These systems will typically generate email notifications. This plugin acts as a simple local smtp relay and intercepts messages in order to insert them (and their attached pictures) in the hangouts conversation.
 
 #Functions:
