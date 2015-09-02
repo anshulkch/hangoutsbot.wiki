@@ -62,7 +62,7 @@ Alarm (Domotics) system parameters. Alarmsysurl is the url that will be fetched 
 "alarmsysurl"       : "http://10.10.10.32/AlarmLoadedFlag"
 "alarmsysoffregexp" : "value=\"0\""
 ```
-Format of the mail subject (regexp and index in the regexp where the camera/location name can be found). In the exaple regexp below, the second word represents the location/camera name.
+Format of the mail subject (regexp and index in the regexp where the camera/location name can be found). In the exaple regexp below, the second word represents the location/camera name. The location/camera name is used as an index in the `camurls` dictionary.
 ```
 "alarmsubjectformat": { "regexp": "(.*) (.*)( (.*))*", "locationindex": 2 }  # (optional) 
 ````
