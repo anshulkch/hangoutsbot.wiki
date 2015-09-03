@@ -17,6 +17,7 @@ This plugin has been tested only with a Synology Surveillance station, together 
 * Only the subject of an email is inserted in a conversation (besides the image attachment). The rationale for this is that the systems that send messages send these in an automatic way, so the body of the mail does not add much value in most cases.
 * Only basic authentication is supported for Cams, Domotics/Alarm systems
 * HTTP/HTTPS communication is currently limited to GET requests. POST is currently not supported 
+* The current version only supports notification mails with exactly one image attachment. Messages without attachment will not be inserted in this first version. 
 
 # User Commands
 
