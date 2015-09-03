@@ -14,10 +14,10 @@ This plugin provides several functions, but its most important merit is that it 
 This plugin has been tested only with a Synology Surveillance station, together with Apexis J233 webcams. It should however work with any system that generates email notifications. You can run the bot on the Synology system itself.
 
 # Limitations
-* Only the subject of an email is inserted in a conversation (besides the image attachment). The rationale for this is that the systems that send messages send these in an automatic way, so the body of the mail does not add much value in most cases.
+* If there is an image attachment in the mail, only the subject of an email is inserted in a conversation (besides the image attachment). The rationale for this is that the systems that send messages send these in an automatic way, so the body of the mail does not add much value in most cases. A picture says more than a thousand words.
 * Only basic authentication is supported for Cams, Domotics/Alarm systems
 * HTTP/HTTPS communication is currently limited to GET requests. POST is currently not supported 
-* The current version only supports notification mails with exactly one image attachment. Messages without attachment will not be inserted in this first version. 
+* The current version only supports notification mails with exactly one image attachment. 
 
 # User Commands
 
