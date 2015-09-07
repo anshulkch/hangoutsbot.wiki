@@ -82,12 +82,12 @@ Hint: You can use <code>convfilter</code> from [https://github.com/hangoutsbot/h
 # data retrieval examples
 
 ## single conversation returned
-[(convid, convdata)] = bot.conversations.get(<conversation id>).items()<br />
+[(convid, convdata)] = bot.conversations.get(<conversation id>).items()
 [convdata] = bot.conversations.get(<conversation id>).values()
 
 ## multiple conversations returned
-for convid, convdata in bot.conversations.get("text:something").items():<br />
-    # ...do something<br />
+for convid, convdata in bot.conversations.get("text:something").items():
+    # ...do something
 ```
 
 ==== example: boolean operations ====
