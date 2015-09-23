@@ -60,7 +60,8 @@ These are user-centric plugins.
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
 * [**simplytranslate**](https://github.com/hangoutsbot/hangoutsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
-* [**slack**](https://github.com/hangoutsbot/hangoutsbot/wiki/Slack-Plugin): Sync hangouts messages with slack messages (including Syncouts)
+* [**slack**](https://github.com/hangoutsbot/hangoutsbot/wiki/Slack-Plugin): sync hangouts messages with slack messages (including Syncouts)
+* [**spotify**](https://github.com/hangoutsbot/hangoutsbot/wiki/Spotify-Plugin): adds music links to a Spotify playlist
 * **starter**: basic set of tools and functionality to get the bot running
 * [**subscribe**](https://github.com/hangoutsbot/hangoutsbot/wiki/Subscribe-Plugin):
   receive alerts when specific keywords are said in a chat
