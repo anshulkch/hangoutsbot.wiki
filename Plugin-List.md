@@ -55,6 +55,8 @@ These are user-centric plugins.
   warn non-admin/*mod* users who add others into group hangouts 
 * [**namelock**](https://github.com/hangoutsbot/hangoutsbot/wiki/Namelock-Plugin):
   lock the title of any group conversation and prevent users from changing it
+* [**remind**](https://github.com/hangoutsbot/hangoutsbot/wiki/Remind-Plugin):
+  set a reminder for yourself or a group X minutes from now
 * [**restrictedadd**](https://github.com/hangoutsbot/hangoutsbot/wiki/Restricted-Add-Plugin): 
   only authorised users can add the bot into a conversation
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
