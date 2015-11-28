@@ -14,6 +14,9 @@ Automatically adds songs to a Spotify playlist by listening for YouTube, Soundcl
 * Spotify
   * [Sign up](https://www.spotify.com/us/signup/) for a new Spotify account for your bot – this user will own all of the chat playlists
   * [Create an application](https://developer.spotify.com/my-applications/#!/applications) on the Spotify bot account in order to get the Client ID and Client Secret, and to set the Redirect URI
+    * The Client ID is provided by Spotify when you register an application
+    * The Client Secret is provided by Spotify when you register an application
+    * The Redirect URI can be set to anything in this case (e.g. `https://www.google.com`), since it's not client-facing; you must enter the exact URI in the Redirect URI whitelist specified when you register an application
 * YouTube
   * In the [Google Developers Console](https://console.developers.google.com/) of your Google bot account, create a new project
   * Enable the YouTube Data API in the project (APIs & auth > APIs > YouTube Data API > Enable API)
