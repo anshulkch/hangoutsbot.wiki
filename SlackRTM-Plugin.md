@@ -13,14 +13,6 @@ with hangoutsbot, but has a number of advantages to the classic plugin.
 * Can sync thousands of channels and multiple slack teams
 * Can sync one channel/group to into more than one Hangout
 
-## Installation
-
-Besides hangupsbot's default dependencies, the slackrtm plugin needs:
-
-* python-slackclient >= 0.16 (must be python3 compatible!)
-* websocket >= 0.34 (should come automatically as dependency of python-slackclient)
-* emoji >= 0.3.8
-
 ## Configuration
 
 Add the following section into hangoutsbot's `config.json`
