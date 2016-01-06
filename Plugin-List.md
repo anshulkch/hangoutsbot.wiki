@@ -62,7 +62,8 @@ These are user-centric plugins.
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
 * [**simplytranslate**](https://github.com/hangoutsbot/hangoutsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
-* [**slack**](https://github.com/hangoutsbot/hangoutsbot/wiki/Slack-Plugin): sync hangouts messages with slack messages (including Syncouts)
+* [**slack**](https://github.com/hangoutsbot/hangoutsbot/wiki/Slack-Plugin): Webhook based legacy plugin, sync hangouts messages with slack messages (including Syncouts)
+* [**slackrtm**](https://github.com/hangoutsbot/hangoutsbot/wiki/SlackRTM-Plugin): Updated Slack sync plugin using their RTM interface - faster, easier to bridge many channels, and better security support
 * [**spotify**](https://github.com/hangoutsbot/hangoutsbot/wiki/Spotify-Plugin): adds music links to a Spotify playlist
 * **starter**: basic set of tools and functionality to get the bot running
 * [**subscribe**](https://github.com/hangoutsbot/hangoutsbot/wiki/Subscribe-Plugin):
