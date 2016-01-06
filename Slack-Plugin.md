@@ -41,6 +41,10 @@
 
 * Make sure that everything works!
 
+#### Commands
+
+`/bot slackusers` - Will list the users of the channel who is synced to the current room.
+
 ## Other Slack plugins
-At the time of writing, there are some other notable slack plugins that are not yet officially supported, however are worth mentioning
-* SlackRTM implementation at [errror/hangupsbot](https://github.com/errror/hangupsbot)
+At the time of writing, there are some other notable slack plugins:
+* SlackRTM implementation (now implemented at slackrtm.py)
