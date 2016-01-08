@@ -73,6 +73,20 @@ When set to <code>false</code>, the bot will ignore all commands except those or
 
 This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
 
+=== silentmode === 
+
+```json
+"silentmode": true
+```
+
+''Silentmode is disabled by default''
+
+This key determines whether the bot will respond to unknown or blocked commands.
+When set to <code>true</code>, the bot will not respond to invalid commands.
+
+This key is supported as a '''[[Configuration#conversations|per-conversation setting]]'''
+
+
 === conversations ===
 
 ```json
