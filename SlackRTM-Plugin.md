@@ -21,12 +21,12 @@ Add the following section into hangoutsbot's `config.json`
         {
           "name": "slack-team-name",
           "key": "xoxb-xxxx-Bot-API-Key-From-Slack",
-          “admins”: [ “U0123456”, “U234567”, … ]
+          "admins": [ "U0123456", "U234567", … ]
         },
         {
           "name": "other-slack-team"
           "key": "xoxb-xxxx-Bot-API-Key-From-Slack",
-          “admins”: [ “U4567890”, “U8675309”, … ]
+          "admins": [ "U4567890", "U8675309", … ]
         }
     ]
 
