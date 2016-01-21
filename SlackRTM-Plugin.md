@@ -68,6 +68,6 @@ The commands, provided by this plugin from Hangouts follow the hangupsbot comman
 * `/bot slack_listsyncs` list of all current conversations we are syncing
 * `/bot slack_syncto <teamname> <channelid>` start syncing the current hangout to a given slack team/channel (specified by Slack channel-id (use the `slack_channels` command to get channel/group IDs)
 * `/bot slack_disconnect <teamname> <channelid>` stop syncing the current hangout with given slack team and channel
-* `/bot slack_setsyncjoinmsgs <teamname> <channelid> {true|false}` enable or disable sending notifications any time someone joins/leaves/adds/invites/kicks
-* `/bot slack_setimageupload <teamname> <channelid> {true|false}` enable/disable image upload between the synced conversations
+* `/bot slack_setsyncjoinmsgs <teamname> <channelid> {true|false}` enable or disable sending notifications any time someone joins/leaves/adds/invites/kicks, default is true
+* `/bot slack_setimageupload <teamname> <channelid> {true|false}` enable/disable image upload between the synced conversations, default is true
 * `/bot slack_sethotag <teamname> <channelid> {<tag>|none}` sets the identity of current hangout when syncing this conversation (default: title of this hangout when sync was set up, use 'none' to disable tagging)
