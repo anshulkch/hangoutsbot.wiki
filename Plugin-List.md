@@ -10,7 +10,7 @@ These are user-centric plugins.
   API to allow external services to run commands on the bot.
 * [**autoreply**](https://github.com/hangoutsbot/hangoutsbot/wiki/Autoreply-Plugin):
   bot will automatically reply to some keyword it sees in chats
-* **botaliases**: allows custom aliases for bot (e.g. `/bot`, `!bot`, `!xyz`, etc) 
+* **botaliases**: allows custom aliases for bot (e.g. `/bot`, `!bot`, `!xyz`, etc)
 * [**botalive**](https://github.com/hangoutsbot/hangoutsbot/wiki/Botalive-Plugin): 
   advances the bot's last read status (watermark) every 15 minutes for global admins
   1-to-1s, and groups every 3 hours - so that you know the bot is working
@@ -51,6 +51,7 @@ These are user-centric plugins.
   administrators can create and run "lucky draws" for users
 * [**mentions**](https://github.com/hangoutsbot/hangoutsbot/wiki/Mentions-Plugin):
   receive an alert when somebody @mentions your name or nickname
+* **metar**: display aviation weather reports (e.g. `/bot {metar|taf} <icao-airport-code>`)
 * [**monitoradds**](https://github.com/hangoutsbot/hangoutsbot/wiki/Monitoradds-Plugin):
   warn non-admin/*mod* users who add others into group hangouts 
 * [**namelock**](https://github.com/hangoutsbot/hangoutsbot/wiki/Namelock-Plugin):
