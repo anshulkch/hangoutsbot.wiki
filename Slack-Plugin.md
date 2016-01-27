@@ -24,7 +24,8 @@
       "channel": "#SLACK_CHANNEL_NAME",
       "synced_conversations": ["CONV_ID1", "CONV_ID2"],
       "link_names": true,
-      "otr_privacy": false
+      "otr_privacy": false,
+      "multi_hooks": false
     }
   ]
   ```
