@@ -36,7 +36,7 @@ All of these commands must be prefixed with `/bot` e.g. `/bot <command>`
 `pushbulletapi <Token|false|0|-1>`
 * Sets/unsets the pushbullet api key for current user.
 * When user is @mentioned, bot will alert user through PushBullet.
-* The user needs to provide their Token from Pushbullet from here: https://www.pushbullet.com/#settings
+* The user needs to provide their Token from Pushbullet from here: [https://www.pushbullet.com/#settings/account](https://www.pushbullet.com/#settings/account)
 * If the push fails, bot will revert to normal hangouts-based alert.
 * `false`, `0` or `-1` Disables pushbullet integration for current user.
 
