@@ -35,7 +35,8 @@ These are user-centric plugins.
   delight (annoy) users with ponies and pitchforks!
 * [**image_linker_reddit**](Reddit-Image-Linker-Plugin):
   detects keywords and displays meme-related images (based on [Reddit Image Linker Bot]
-    (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/)) 
+    (http://www.reddit.com/r/image_linker_bot/comments/2znbrg/image_suggestion_thread_20/))
+* [**forecast**](https://github.com/hangoutsbot/hangoutsbot/wiki/Forecast-Plugin): gets current weather for a given location 
 * [**forwarding**](Forwarding-Plugin): forward messages from one conversation to another
 * **humor_hangoutcalls**: detects video/voice calls and displays an amusing message after the call ends - 
   also useful as working example for video/voice call handling
