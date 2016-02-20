@@ -10,6 +10,7 @@ The GitLab-compatible sink will post push messages into a Hangout
      {
        "module": "sinks.gitlab.simplepush.webhookReceiver",
        "certfile": "<location of .pem file>",
+       "name": "",
        "port": <port number>
      }
    ],
