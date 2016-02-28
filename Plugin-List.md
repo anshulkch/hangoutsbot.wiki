@@ -61,6 +61,7 @@ These are user-centric plugins.
   set a reminder for yourself or a group X minutes from now
 * [**restrictedadd**](https://github.com/hangoutsbot/hangoutsbot/wiki/Restricted-Add-Plugin): 
   only authorised users can add the bot into a conversation
+* **showme**: Plugin to retrieve images stored in hangoutsbot server (README in plugin)
 * **simplewikipedia**: retrieve info from wikipedia with `/bot wiki <term>`
 * [**simplytranslate**](https://github.com/hangoutsbot/hangoutsbot/wiki/Simply-Translate-Plugin): 
   translate any sentence with Google Translate integration
