@@ -31,7 +31,7 @@ Store your Forecast.io API key in config.json:
 
 `/bot forecast`
 
-* Get  upcoming 24 hour and week forecast for the default location of the hangout, if set.
+* Get the upcoming 24 hour and week forecast for the default location of the hangout, if set.
 
 # Admin Commands
 
