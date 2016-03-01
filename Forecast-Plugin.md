@@ -15,16 +15,26 @@ Store your Forecast.io API key in config.json:
 "forecast_api_key": "FORECAST_API_KEY"
 ```
 
-# Commands
+# User Commands
+
+`/bot weather <location>`
+
+* Get `<location>'s` current weather. The `<location>` can be an address, city-state/province pair, zip/postal code or latitude,longitude coordinates. 
+
+`/bot weather`
+
+* Get current weather for the default location of the hangout, if set.
 
 `/bot forecast <location>`
 
-* Get <location>'s current weather. <location> can be a ZIP code, a city-state pair, or even just a city (if unique). 
+* Get `<location>'s` upcoming 24 hour and week forecast. The `<location>` can be an address, city-state/province pair, zip/postal code or latitude,longitude coordinates. 
 
 `/bot forecast`
 
-* Get current weather of last used location.
+* Get  upcoming 24 hour and week forecast for the default location of the hangout, if set.
 
-`/bot forecast unit <unit>`
+# Admin Commands
 
-* Set unit by which to display degrees (toggles unit for the entire hangout).
+`/bot setweatherlocation <location>`
+
+* Sets the default `<location>` for the hangout. The `<location>` can be an address, city-state/province pair, zip/postal code or latitude,longitude coordinates.
