@@ -13,6 +13,10 @@ This plugin can sync 1 Telegram group with 1 Hangouts group.
 
 * Set ```"telegram_bot_api_key"``` in hangoutsbot config.json to Telegram Bot API key (see [Telegram Bot Guide](https://core.telegram.org/bots) to learn how to get your Telegram Bot API key). config.json should have a member like ```"telegram_bot_api_key": "TELEGRAM_BOT_API_KEY_HERE"```
 
+* You need to add at least 1 Telegram bot admin in order to use syncs properly (non-admin users can't create syncs). To do that, open ```config.json``` (preferably in ```~/.local/share/hangupsbot``` ) and add your Telegram User ID into ```"telegram_admins":[]```. (eg. ```"telegram_admins":["999999999"]```) and restart the bot.
+
+* You can add or remove more than one admins by editing ```config.json``` manually or using ```/addadmin``` and ```/removeadmin``` commands
+
 ## 2. Advanced
 * Set ```"telesync_do_not_keep_photos"``` to ```false``` in config.json if you want to keep synced photos on server (where bot runs) after sync completed.
 
@@ -33,3 +37,7 @@ All commands must be issues by Bot Admins.
 * ```/setsyncho <Hangouts group ID>``` Sets sync between Hangouts Group with given Hangouts Group ID and current Telegram group (The Telegram group where command issued). You can use ```/bot whereami``` command on Hangouts group to learn groups Hangouts group id.
 
 * ```/clearsyncho```  Stops syncing groups. To restart sync, you need to use ````/setsyncho <Hangouts group ID>``` command again
+
+* ```/addadmin <Telegram User ID>``` Adds given Telegram user into Telegram Bot admins list
+
+* ```/removeadmin <Telegram User ID>``` Removes given Telegram user from Telegram Bot admins list
