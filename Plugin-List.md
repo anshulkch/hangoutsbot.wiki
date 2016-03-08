@@ -79,6 +79,7 @@ These are user-centric plugins.
   * [**syncrooms_autotranslate**]
       (https://github.com/hangoutsbot/hangoutsbot/wiki/Syncouts-Plugin#automatic-translation-in-syncout-rooms): 
     automatic translation of chats between conversation groups
+* [**telesync**](https://github.com/hangoutsbot/hangoutsbot/wiki/telesync-Plugin): Syncronize Telegram and Hangouts groups
 * [**tldr**](https://github.com/hangoutsbot/hangoutsbot/wiki/TLDR-Plugin): store a message (a "TLDR") for later retrieval
 * **urbandict**: get definitions from the creative users at http://www.urbandictionary.com 
   with `/bot urbandict <term>`
