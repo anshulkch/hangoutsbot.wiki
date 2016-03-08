@@ -22,15 +22,15 @@ This plugin can sync 1 Telegram group with 1 Hangouts group.
 
 # Commands
 
-All commands must be issues by Bot Admins.
+## 1. Admin Commands
 
-## 1. Hangouts Bot Commands
+#### 1.a. Hangouts Bot Commands
 
 * ```/bot telesync <Telegram group ID>``` Sets sync between Telegram Group with given Telegram Group ID and current Hangouts group (The Hangouts group where command issued). You can use ```/whereami``` command on Telegram group to learn groups Telegram chat id.
 
 * ```/bot telesync``` Stops syncing groups. To restart sync, you need to use ```/bot telesync <Telegram group ID>``` command again
 
-## 2. Telegram Bot Commands
+#### 1.b. Telegram Bot Commands
 
 * ```/whereami``` Shows current chat's telegram id, just like hangoutsbot's ```/bot whereami``` command
 
@@ -41,3 +41,9 @@ All commands must be issues by Bot Admins.
 * ```/addadmin <Telegram User ID>``` Adds given Telegram user into Telegram Bot admins list
 
 * ```/removeadmin <Telegram User ID>``` Removes given Telegram user from Telegram Bot admins list
+
+## 2. User Commands
+
+#### 1.a. Telegram Bot Commands
+
+* ```/tldr``` Uses HangoutsBot's TLDR plugin, so TLDR must me loaded to use this command. For more detailed info about how to use this command please see [TLDR Plugin](https://github.com/hangoutsbot/hangoutsbot/wiki/TLDR-Plugin)
