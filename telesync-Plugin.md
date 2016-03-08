@@ -46,4 +46,4 @@ This plugin can sync 1 Telegram group with 1 Hangouts group.
 
 #### 1.a. Telegram Bot Commands
 
-* ```/tldr``` Uses HangoutsBot's TLDR plugin, so TLDR must me loaded to use this command. For more detailed info about how to use this command please see [TLDR Plugin](https://github.com/hangoutsbot/hangoutsbot/wiki/TLDR-Plugin)
+* ```/tldr``` Uses HangoutsBot's TLDR plugin, so TLDR plugin must me loaded to use this command. Also keeps synced groups tldr's synced. For more detailed info about how to use this command please see [TLDR Plugin](https://github.com/hangoutsbot/hangoutsbot/wiki/TLDR-Plugin)
