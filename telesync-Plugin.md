@@ -17,6 +17,8 @@ This plugin can sync 1 Telegram group with 1 Hangouts group.
 
 * You can add or remove more than one admins by editing ```config.json``` manually or using ```/addadmin``` and ```/removeadmin``` commands
 
+* You need to disable privacy mode for Telegram Bot, otherwise bot can't read messages from Telegram groups hence making syncs useless (again, see [Telegram Bot Guide](https://core.telegram.org/bots))
+
 ## 2. Advanced
 * Set ```"telesync_do_not_keep_photos"``` to ```false``` in config.json if you want to keep synced photos on server (where bot runs) after sync completed.
 
