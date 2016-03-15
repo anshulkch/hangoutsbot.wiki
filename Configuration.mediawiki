@@ -155,6 +155,30 @@ This key is supported as a '''[[Configuration#conversations|per-conversation set
 
 For more information, please see '''[[Mentions-Plugin#admins-configuration|Mentions plugin configuration]]''' section.
 
+=== whitelist / blacklist  ===
+
+'' Starting from version 2.7.8 hangoutsbot supports whitelist and blacklist. ''
+
+```json
+  "users_whitelisted" : [
+    "11111111111111111111",
+    "11111111111111111112"
+  ],
+    "users_blacklisted" : [
+    "11111111111111111113",
+    "11111111111111111114"
+  ],
+```
+
+When configured bot will only respond to commands from whitelisted users or ignore users who are in blacklist.
+When whitelist is configured blacklist is ignored as whitelist has priority.
+
+```json
+"control_debug": false
+```
+
+When this directive is set to true debug messages will be printed in STDOUT 
+
 === plugins ===
 
 ```json
