@@ -11,16 +11,25 @@ This plugin can sync 1 Telegram group with 1 Hangouts group.
 
 ## 1. Basics
 
-* Set ```"telegram_bot_api_key"``` in hangoutsbot config.json to Telegram Bot API key (see [Telegram Bot Guide](https://core.telegram.org/bots) to learn how to get your Telegram Bot API key). config.json should have a member like ```"telegram_bot_api_key": "TELEGRAM_BOT_API_KEY_HERE"```
+* Required data in Config:
+```json
+"telesync" : {"api_key": "PUT_YOUR_TELEGRAM_API_KEY_HERE",
+              "enabled": true,
+              "admins": [],
+              "do_not_keep_photos": true}
+```
+* Rest of the instructions will explain what should you do to setup your telesync plugin.
 
-* You need to add at least 1 Telegram bot admin in order to use syncs properly (non-admin users can't create syncs). To do that, open ```config.json``` (preferably in ```~/.local/share/hangupsbot``` ) and add your Telegram User ID into ```"telegram_admins":[]```. (eg. ```"telegram_admins":["999999999"]```) and restart the bot.
+   * Set `"api_key"` to Telegram Bot API key (see [Telegram Bot Guide](https://core.telegram.org/bots) to learn how to get your Telegram Bot API key).
 
-* You can add or remove more than one admins by editing ```config.json``` manually or using ```/addadmin``` and ```/removeadmin``` commands
+   * You need to add at least 1 Telegram bot admin in order to use syncs properly (non-admin users can't create syncs). To do that, add a Telegrom user id to `"admins"`. (eg. `"admins":["99999999"]`)
 
-* You need to disable privacy mode for Telegram Bot, otherwise bot can't read messages from Telegram groups hence making syncs useless (again, see [Telegram Bot Guide](https://core.telegram.org/bots))
+   * You can add or remove more than one admins by editing ```config.json``` manually or using `/addadmin` and `/removeadmin` commands. you need to issue bot commands on a private chat with bot otherwise it will give error
+
+  * You need to disable privacy mode for Telegram Bot, otherwise bot can't read messages from Telegram groups hence making syncs useless (again, see [Telegram Bot Guide](https://core.telegram.org/bots))
 
 ## 2. Advanced
-* Set ```"telesync_do_not_keep_photos"``` to ```false``` in config.json if you want to keep synced photos on server (where bot runs) after sync completed.
+* Set `"do_not_keep_photos"` to `false` in config.json if you want to keep synced photos on server (where bot runs) after sync completed. you can find saved photos on `plugins/telesync/telesync_photos` folder
 
 # Commands
 
